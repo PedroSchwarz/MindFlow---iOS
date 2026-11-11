@@ -1,0 +1,41 @@
+# MindFlow for iOS
+
+Native SwiftUI rewrite of MindFlow: private, on-device first, synced through
+the learner's own iCloud.
+
+- **UI:** SwiftUI with Liquid Glass (iOS 26+)
+- **Storage:** SwiftData, synced with CloudKit (private database)
+- **AI:** Apple FoundationModels on device; Gemini for full lessons,
+  pronunciation and devices without Apple Intelligence
+
+## Setup
+
+1. Open `MindFlow.xcodeproj` in Xcode 26 or newer.
+2. Optional, to try cloud AI: `cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig`
+   and add a Gemini key. This is for development only; release builds go
+   through a proxy (see below).
+3. For iCloud sync on a device: in Signing & Capabilities, make sure the
+   container `iCloud.com.pedroschwarz.mindflow` exists for the team.
+
+Source files live in `MindFlow/`, a folder-synced group: add files on disk and
+Xcode picks them up.
+
+## How AI requests are routed
+
+`AIRouter` picks the model with explicit rules:
+
+1. New lessons go to Gemini when cloud AI is allowed.
+2. Everything else (quick answers, follow-ups, quizzes, explanations) stays
+   on device when Apple Intelligence is available and the input fits its
+   ~4k-token window.
+3. Otherwise Gemini if allowed, else an error asking to enable it.
+
+Every answer shows where it was written.
+
+## Before release
+
+- [ ] Gemini proxy (App Attest + StoreKit transaction check + monthly cap);
+      remove the key from the app
+- [ ] StoreKit 2 subscription replaces the "Cloud AI" toggle
+- [ ] Onboarding (interests), with the flag in `NSUbiquitousKeyValueStore`
+- [ ] One-time import of the Flutter app's Drift database

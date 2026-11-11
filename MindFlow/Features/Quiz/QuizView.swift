@@ -1,0 +1,257 @@
+import SwiftUI
+
+/// A focused, full-screen quiz on a conversation. Glass stays on the
+/// controls; the questions are solid content.
+struct QuizView: View {
+    let conversation: Conversation
+
+    @Environment(\.dismiss) private var dismiss
+    @Environment(AIRouter.self) private var router
+    @State private var model = QuizViewModel()
+
+    var body: some View {
+        NavigationStack {
+            content
+                .navigationTitle("Quiz")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button(role: .close) { dismiss() }
+                    }
+                    if let source = model.source, model.phase != .loading {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            SourceBadge(source: source)
+                                .padding(.horizontal, 8)
+                        }
+                    }
+                }
+        }
+        .task { await model.load(conversation: conversation, router: router) }
+        .sensoryFeedback(trigger: model.selectedIndex) { _, selected in
+            guard let selected, let current = model.current else { return nil }
+            return selected == current.correctIndex ? .success : .error
+        }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch model.phase {
+        case .loading:
+            VStack(spacing: 16) {
+                ProgressView()
+                    .controlSize(.large)
+                Text("Writing your quiz…")
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+        case .failed(let error):
+            ContentUnavailableView {
+                Label("No quiz this time", systemImage: "exclamationmark.triangle")
+            } description: {
+                Text(error.localizedDescription)
+            } actions: {
+                Button("Try again") {
+                    Task { await model.load(conversation: conversation, router: router) }
+                }
+                .buttonStyle(.glassProminent)
+            }
+
+        case .question(let index):
+            QuestionPage(
+                question: model.questions[index],
+                number: index + 1,
+                total: model.questions.count,
+                progress: model.progress,
+                selectedIndex: model.selectedIndex,
+                onSelect: model.select,
+                onNext: { withAnimation(.smooth) { model.next() } }
+            )
+            .id(index)
+            .transition(.asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)).combined(with: .opacity))
+
+        case .finished:
+            ResultPage(score: model.score, total: model.questions.count) { dismiss() }
+                .transition(.opacity.combined(with: .scale(scale: 0.95)))
+        }
+    }
+}
+
+private struct QuestionPage: View {
+    let question: QuizQuestion
+    let number: Int
+    let total: Int
+    let progress: Double
+    let selectedIndex: Int?
+    let onSelect: (Int) -> Void
+    let onNext: () -> Void
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                VStack(alignment: .leading, spacing: 10) {
+                    ProgressView(value: progress)
+                        .animation(.smooth, value: progress)
+                    Text("Question \(number) of \(total)")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+
+                Text(question.question)
+                    .font(.title2.bold())
+
+                VStack(spacing: 12) {
+                    ForEach(Array(question.options.enumerated()), id: \.offset) { index, option in
+                        OptionButton(
+                            text: option,
+                            state: state(of: index),
+                            action: { onSelect(index) }
+                        )
+                    }
+                }
+
+                if selectedIndex != nil, !question.explanation.isEmpty {
+                    Label(question.explanation, systemImage: "lightbulb")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .transition(.opacity.combined(with: .move(edge: .top)))
+                }
+            }
+            .padding(20)
+            .animation(.smooth, value: selectedIndex)
+        }
+        .safeAreaInset(edge: .bottom) {
+            if selectedIndex != nil {
+                Button(action: onNext) {
+                    Text(number == total ? "See results" : "Next question")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                }
+                .buttonStyle(.glassProminent)
+                .controlSize(.large)
+                .padding(.horizontal, 20)
+                .padding(.bottom, 8)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+    }
+
+    private func state(of index: Int) -> OptionButton.State {
+        guard let selectedIndex else { return .idle }
+        if index == question.correctIndex { return .correct }
+        if index == selectedIndex { return .wrong }
+        return .dimmed
+    }
+}
+
+private struct OptionButton: View {
+    enum State { case idle, correct, wrong, dimmed }
+
+    let text: String
+    let state: State
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                Text(text)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                if let symbol {
+                    Image(systemName: symbol)
+                        .font(.title3)
+                        .symbolEffect(.bounce, value: state)
+                }
+            }
+            .padding(.horizontal, 18)
+            .padding(.vertical, 16)
+            .foregroundStyle(foreground)
+            .background(background, in: .rect(cornerRadius: 18))
+            .overlay {
+                RoundedRectangle(cornerRadius: 18)
+                    .strokeBorder(border, lineWidth: 1.5)
+            }
+            .opacity(state == .dimmed ? 0.55 : 1)
+        }
+        .buttonStyle(.plain)
+        .disabled(state != .idle)
+        .accessibilityValue(accessibilityValue)
+    }
+
+    private var symbol: String? {
+        switch state {
+        case .correct: "checkmark.circle.fill"
+        case .wrong: "xmark.circle.fill"
+        default: nil
+        }
+    }
+
+    private var foreground: Color {
+        switch state {
+        case .correct: .green
+        case .wrong: .red
+        default: .primary
+        }
+    }
+
+    private var background: AnyShapeStyle {
+        switch state {
+        case .correct: AnyShapeStyle(.green.opacity(0.12))
+        case .wrong: AnyShapeStyle(.red.opacity(0.12))
+        default: AnyShapeStyle(.fill.quinary)
+        }
+    }
+
+    private var border: Color {
+        switch state {
+        case .correct: .green.opacity(0.6)
+        case .wrong: .red.opacity(0.6)
+        default: .clear
+        }
+    }
+
+    private var accessibilityValue: Text {
+        switch state {
+        case .correct: Text("Correct answer")
+        case .wrong: Text("Your answer, incorrect")
+        default: Text("")
+        }
+    }
+}
+
+private struct ResultPage: View {
+    let score: Int
+    let total: Int
+    let onDone: () -> Void
+
+    private var ratio: Double { total == 0 ? 0 : Double(score) / Double(total) }
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Spacer()
+            Image(systemName: ratio >= 0.8 ? "star.circle.fill" : ratio >= 0.5 ? "hand.thumbsup.circle.fill" : "arrow.clockwise.circle.fill")
+                .font(.system(size: 72))
+                .foregroundStyle(.tint)
+                .symbolEffect(.bounce, options: .nonRepeating)
+            Text("\(score) of \(total)")
+                .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                .contentTransition(.numericText())
+            Text(ratio >= 0.8 ? "You've got this." : ratio >= 0.5 ? "Nice work. Review the misses and try again." : "Worth another read. You'll get there.")
+                .font(.title3)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Spacer()
+            Button(action: onDone) {
+                Text("Done")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+            }
+            .buttonStyle(.glassProminent)
+            .controlSize(.large)
+        }
+        .padding(20)
+        .sensoryFeedback(.success, trigger: true)
+    }
+}

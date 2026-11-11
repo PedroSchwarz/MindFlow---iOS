@@ -1,0 +1,105 @@
+import Foundation
+import Observation
+import SwiftData
+
+/// Writes answers for a conversation and stores them when they're complete.
+@Observable
+final class LessonViewModel {
+    let conversation: Conversation
+
+    /// The answer while it's written; `nil` when nothing is streaming.
+    private(set) var streamingText: String?
+    private(set) var streamingSource: AIProviderKind?
+    private(set) var error: AIError?
+    /// Bumped when an answer starts, to scroll to it.
+    private(set) var answerStarted = 0
+
+    private var task: Task<Void, Never>?
+
+    init(conversation: Conversation) {
+        self.conversation = conversation
+    }
+
+    var isGenerating: Bool { task != nil }
+
+    var canQuiz: Bool {
+        !isGenerating && conversation.orderedMessages.contains { $0.role == .model }
+    }
+
+    /// Answers the question left waiting, e.g. right after it was asked.
+    func answerPendingQuestion(router: AIRouter, context: ModelContext) {
+        guard !isGenerating, conversation.pendingQuestion != nil else { return }
+        generate(router: router, context: context)
+    }
+
+    func send(_ text: String, router: AIRouter, context: ModelContext) {
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty, !isGenerating else { return }
+        let message = Message(role: .user, text: text)
+        message.conversation = conversation
+        context.insert(message)
+        conversation.updatedAt = .now
+        generate(router: router, context: context)
+    }
+
+    func cancel() {
+        task?.cancel()
+        task = nil
+        streamingText = nil
+    }
+
+    private func generate(router: AIRouter, context: ModelContext) {
+        let messages = conversation.orderedMessages
+        guard let question = messages.last, question.role == .user else { return }
+        let history = messages.dropLast().map {
+            ChatTurn(role: $0.role == .user ? .user : .model, text: $0.text)
+        }
+        let isFollowUp = !history.isEmpty
+        let inputLength = messages.reduce(0) { $0 + $1.text.count }
+
+        let provider: any AIProvider
+        do {
+            provider = try router.provider(
+                for: isFollowUp ? .followUp : .answer(conversation.mode),
+                inputLength: inputLength
+            )
+        } catch {
+            self.error = error as? AIError ?? .network(error.localizedDescription)
+            return
+        }
+
+        error = nil
+        streamingText = ""
+        streamingSource = provider.kind
+        answerStarted += 1
+
+        let instructions = Prompts.answer(conversation.mode, on: provider.kind)
+        task = Task {
+            defer { task = nil }
+            do {
+                var answer = ""
+                for try await partial in provider.streamText(
+                    instructions: instructions,
+                    history: Array(history),
+                    prompt: question.text
+                ) {
+                    answer = partial
+                    streamingText = partial
+                }
+                let reply = Message(
+                    role: .model,
+                    text: answer.trimmingCharacters(in: .whitespacesAndNewlines),
+                    source: provider.kind
+                )
+                reply.conversation = conversation
+                context.insert(reply)
+                conversation.updatedAt = .now
+            } catch is CancellationError {
+                // Left the lesson: the question stays, ready to be answered.
+            } catch {
+                self.error = error as? AIError ?? .network(error.localizedDescription)
+            }
+            streamingText = nil
+        }
+    }
+}

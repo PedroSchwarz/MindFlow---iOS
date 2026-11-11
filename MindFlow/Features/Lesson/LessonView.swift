@@ -1,0 +1,168 @@
+import SwiftData
+import SwiftUI
+
+struct LessonView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(AIRouter.self) private var router
+
+    @State private var model: LessonViewModel
+    @State private var followUp = ""
+    @State private var showsQuiz = false
+    @State private var scroll = ScrollPosition()
+
+    private static let streamingID = "streaming"
+
+    init(conversation: Conversation) {
+        _model = State(initialValue: LessonViewModel(conversation: conversation))
+    }
+
+    private var conversation: Conversation { model.conversation }
+
+    var body: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 28) {
+                ForEach(Array(conversation.orderedMessages.enumerated()), id: \.element.id) { index, message in
+                    MessageView(message: message, isFirst: index == 0)
+                        .id(message.id)
+                }
+
+                if let text = model.streamingText {
+                    StreamingAnswer(text: text, source: model.streamingSource)
+                        .id(Self.streamingID)
+                }
+
+                if let error = model.error {
+                    ErrorCard(error: error) {
+                        model.answerPendingQuestion(router: router, context: modelContext)
+                    }
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 8)
+            .padding(.bottom, 24)
+            .scrollTargetLayout()
+        }
+        .scrollPosition($scroll)
+        .navigationTitle(conversation.mode.label)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarVisibility(.hidden, for: .tabBar)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Quiz", systemImage: "checklist") { showsQuiz = true }
+                    .disabled(!model.canQuiz)
+            }
+            ToolbarSpacer(.fixed, placement: .topBarTrailing)
+            ToolbarItem(placement: .topBarTrailing) {
+                ShareLink(item: Prompts.transcript(conversation.orderedMessages)) {
+                    Label("Share", systemImage: "square.and.arrow.up")
+                }
+                .disabled(model.isGenerating)
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            ComposeBar(
+                text: $followUp,
+                placeholder: "Ask a follow-up",
+                isBusy: model.isGenerating
+            ) {
+                model.send(followUp, router: router, context: modelContext)
+                followUp = ""
+            }
+        }
+        .fullScreenCover(isPresented: $showsQuiz) {
+            QuizView(conversation: conversation)
+        }
+        .onChange(of: model.answerStarted) {
+            // Read the new answer from its top while it streams in, rather
+            // than chasing its last line.
+            withAnimation(.smooth) {
+                scroll.scrollTo(id: Self.streamingID, anchor: .top)
+            }
+        }
+        .sensoryFeedback(.success, trigger: conversation.orderedMessages.count) { old, new in
+            new > old && conversation.orderedMessages.last?.role == .model
+        }
+        .task {
+            model.answerPendingQuestion(router: router, context: modelContext)
+        }
+        .onDisappear {
+            model.cancel()
+        }
+    }
+}
+
+private struct MessageView: View {
+    let message: Message
+    let isFirst: Bool
+
+    var body: some View {
+        switch message.role {
+        case .user where isFirst:
+            Text(message.text)
+                .font(.largeTitle.bold())
+                .fontDesign(.serif)
+                .textSelection(.enabled)
+        case .user:
+            HStack {
+                Spacer(minLength: 48)
+                Text(message.text)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 11)
+                    .background(.tint.opacity(0.14), in: .rect(cornerRadius: 20))
+                    .textSelection(.enabled)
+            }
+        case .model:
+            VStack(alignment: .leading, spacing: 12) {
+                MarkdownView(text: message.text)
+                if let source = message.source {
+                    SourceBadge(source: source)
+                }
+            }
+        }
+    }
+}
+
+private struct StreamingAnswer: View {
+    let text: String
+    let source: AIProviderKind?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if text.isEmpty {
+                VStack(alignment: .leading, spacing: 10) {
+                    ForEach(0..<4, id: \.self) { line in
+                        Text(String(repeating: "placeholder ", count: line == 3 ? 4 : 9))
+                    }
+                }
+                .redacted(reason: .placeholder)
+                .phaseAnimator([0.35, 0.8]) { content, opacity in
+                    content.opacity(opacity)
+                } animation: { _ in .easeInOut(duration: 0.9) }
+            } else {
+                MarkdownView(text: text)
+            }
+            if let source {
+                SourceBadge(source: source)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Answer being written")
+    }
+}
+
+private struct ErrorCard: View {
+    let error: AIError
+    let retry: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label(error.localizedDescription, systemImage: "exclamationmark.triangle")
+                .foregroundStyle(.secondary)
+            Button("Try again", systemImage: "arrow.clockwise", action: retry)
+                .buttonStyle(.bordered)
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.fill.quinary, in: .rect(cornerRadius: 20))
+    }
+}

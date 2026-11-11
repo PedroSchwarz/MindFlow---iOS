@@ -1,0 +1,106 @@
+import Foundation
+import FoundationModels
+
+/// Apple's on-device model: private, free and offline, but small. Its
+/// context window is about 4k tokens, so history is trimmed to a budget.
+struct OnDeviceProvider: AIProvider {
+    let kind: AIProviderKind = .onDevice
+
+    /// Rough input budget in characters (≈4 per token), leaving room in the
+    /// context window for instructions and the answer.
+    static let inputBudget = 6_000
+
+    enum Status: Equatable {
+        case available
+        case deviceNotEligible
+        case appleIntelligenceOff
+        case modelNotReady
+        case unsupportedLanguage
+        case unavailable
+    }
+
+    static var status: Status {
+        let model = SystemLanguageModel.default
+        switch model.availability {
+        case .available:
+            return model.supportsLocale() ? .available : .unsupportedLanguage
+        case .unavailable(.deviceNotEligible): return .deviceNotEligible
+        case .unavailable(.appleIntelligenceNotEnabled): return .appleIntelligenceOff
+        case .unavailable(.modelNotReady): return .modelNotReady
+        case .unavailable: return .unavailable
+        }
+    }
+
+    static var isAvailable: Bool { status == .available }
+
+    func streamText(
+        instructions: String,
+        history: [ChatTurn],
+        prompt: String
+    ) -> AsyncThrowingStream<String, Error> {
+        let fullPrompt = Self.prompt(prompt, after: history)
+        return AsyncThrowingStream { continuation in
+            let task = Task {
+                do {
+                    let session = LanguageModelSession(instructions: instructions)
+                    var latest = ""
+                    for try await snapshot in session.streamResponse(to: fullPrompt) {
+                        latest = snapshot.content
+                        continuation.yield(latest)
+                    }
+                    if latest.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        throw AIError.emptyAnswer
+                    }
+                    continuation.finish()
+                } catch let error as LanguageModelSession.GenerationError {
+                    continuation.finish(throwing: Self.mapped(error))
+                } catch {
+                    continuation.finish(throwing: error)
+                }
+            }
+            continuation.onTermination = { _ in task.cancel() }
+        }
+    }
+
+    func quiz(instructions: String, transcript: String) async throws -> QuizDraft {
+        let session = LanguageModelSession(instructions: instructions)
+        do {
+            let response = try await session.respond(
+                to: Self.trimmed(transcript, to: Self.inputBudget),
+                generating: QuizDraft.self
+            )
+            return response.content
+        } catch let error as LanguageModelSession.GenerationError {
+            throw Self.mapped(error)
+        }
+    }
+
+    /// The model sees one prompt: the most recent turns that fit the budget,
+    /// then the new message.
+    private static func prompt(_ prompt: String, after history: [ChatTurn]) -> String {
+        guard !history.isEmpty else { return prompt }
+        var budget = inputBudget - prompt.count
+        var lines: [String] = []
+        for turn in history.reversed() {
+            let speaker = turn.role == .user ? "Learner" : "Tutor"
+            let line = "\(speaker): \(turn.text)"
+            guard line.count <= budget else { break }
+            budget -= line.count
+            lines.insert(line, at: 0)
+        }
+        guard !lines.isEmpty else { return prompt }
+        return "Conversation so far:\n\(lines.joined(separator: "\n\n"))\n\nLearner: \(prompt)"
+    }
+
+    /// Keeps the end of [text]: in a transcript, the latest part matters most.
+    private static func trimmed(_ text: String, to limit: Int) -> String {
+        text.count <= limit ? text : String(text.suffix(limit))
+    }
+
+    private static func mapped(_ error: LanguageModelSession.GenerationError) -> Error {
+        switch error {
+        case .guardrailViolation, .refusal: AIError.blocked
+        default: error
+        }
+    }
+}

@@ -21,13 +21,16 @@ struct SourceBadge: View {
 struct ConversationRow: View {
     let conversation: Conversation
 
+    private var topic: Topic? { conversation.topic }
+    private var tint: Color { topic?.color ?? .accentColor }
+
     var body: some View {
         HStack(spacing: 14) {
-            Image(systemName: conversation.mode.symbol)
+            Image(systemName: topic?.symbol ?? conversation.mode.symbol)
                 .font(.title3)
-                .foregroundStyle(.tint)
+                .foregroundStyle(tint)
                 .frame(width: 40, height: 40)
-                .background(.tint.opacity(0.12), in: .circle)
+                .background(tint.opacity(0.12), in: .circle)
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(conversation.title)
@@ -35,6 +38,10 @@ struct ConversationRow: View {
                     .foregroundStyle(.primary)
                     .lineLimit(2)
                 HStack(spacing: 4) {
+                    if let topic {
+                        Text(topic.name)
+                        Text("·")
+                    }
                     Text(conversation.mode.shortLabel)
                     Text("·")
                     Text(conversation.updatedAt, format: .relative(presentation: .named))

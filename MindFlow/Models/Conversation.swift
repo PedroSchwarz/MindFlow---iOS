@@ -10,8 +10,10 @@ final class Conversation {
     var id: UUID = UUID()
     /// The first question, used as the conversation's title.
     var title: String = ""
-    /// `nil` for a quick question; a `LessonMode` raw value for a lesson.
+    /// A `LessonMode` raw value.
     var modeRaw: String = LessonMode.quick.rawValue
+    /// The `Topic` it's about; `nil` when asked without one.
+    var interestID: String?
     var createdAt: Date = Date.now
     /// Bumped by every new message, to sort by recent activity.
     var updatedAt: Date = Date.now
@@ -19,12 +21,15 @@ final class Conversation {
     @Relationship(deleteRule: .cascade, inverse: \Message.conversation)
     var messages: [Message]? = []
 
-    init(title: String, mode: LessonMode) {
+    init(title: String, mode: LessonMode, topic: Topic? = nil) {
         self.title = title
         self.modeRaw = mode.rawValue
+        self.interestID = topic?.id
     }
 
     var mode: LessonMode { LessonMode(rawValue: modeRaw) ?? .quick }
+
+    var topic: Topic? { Topic.find(interestID) }
 
     /// Messages oldest first.
     var orderedMessages: [Message] {

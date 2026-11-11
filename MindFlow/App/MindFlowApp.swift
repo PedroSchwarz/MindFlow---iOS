@@ -4,6 +4,7 @@ import SwiftUI
 @main
 struct MindFlowApp: App {
     @State private var router = AIRouter()
+    @State private var profile = ProfileStore()
 
     private let container: ModelContainer = {
         let schema = Schema([Conversation.self, Message.self])
@@ -21,6 +22,7 @@ struct MindFlowApp: App {
         WindowGroup {
             RootView()
                 .environment(router)
+                .environment(profile)
         }
         .modelContainer(container)
     }

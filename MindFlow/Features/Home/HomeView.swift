@@ -3,46 +3,72 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(ProfileStore.self) private var profile
     @Query(sort: \Conversation.updatedAt, order: .reverse) private var conversations: [Conversation]
 
     @State private var path: [Conversation] = []
     @State private var draft = ""
     @State private var mode: LessonMode = .student
+    @State private var selectedTopicID: String?
     @State private var showsSettings = false
     @Namespace private var zoom
 
-    private static let starters: [(LocalizedStringResource, String)] = [
-        ("How do black holes form?", "sparkles"),
-        ("Why is the sky blue?", "sun.max"),
-        ("What makes a good argument?", "text.bubble"),
-        ("How does compound interest work?", "chart.line.uptrend.xyaxis"),
-    ]
+    /// The topic filter, while it's still one of the learner's interests.
+    private var selectedTopic: Topic? {
+        profile.interests.first { $0.id == selectedTopicID }
+    }
+
+    private var recentConversations: [Conversation] {
+        let matching = selectedTopic.map { topic in
+            conversations.filter { $0.interestID == topic.id }
+        } ?? conversations
+        return Array(matching.prefix(5))
+    }
+
+    private var starters: [Starter] {
+        Topic.starters(for: selectedTopic.map { [$0] } ?? profile.interests)
+    }
 
     var body: some View {
         NavigationStack(path: $path) {
             // A list rather than a scroll view, so recent rows get native
             // swipe actions.
+            // Plain, so rows span the full width: the topic chips scroll edge
+            // to edge, which inset grouped rows (clipped to their section's
+            // rounded shape) can't.
             List {
-                Section {
-                    starters
-                        .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
+                if profile.interests.count > 1 {
+                    TopicFilterBar(topics: profile.interests, selection: $selectedTopicID)
+                        .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
                 }
-                if !conversations.isEmpty {
+                if !starters.isEmpty {
+                    startersGrid
+                        .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16))
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+                }
+                if !recentConversations.isEmpty {
                     recent
                 }
             }
-            .listStyle(.insetGrouped)
+            .listStyle(.plain)
             .scrollContentBackground(.hidden)
-            .navigationTitle("MindFlow")
+            .navigationTitle(profile.displayName.isEmpty ? "MindFlow" : "Hi, \(profile.displayName)")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Settings", systemImage: "gearshape") { showsSettings = true }
                 }
             }
             .safeAreaInset(edge: .bottom) {
-                ComposeBar(text: $draft, mode: $mode, onSend: start)
+                ComposeBar(
+                    text: $draft,
+                    mode: $mode,
+                    placeholder: selectedTopic.map { "Ask about \(String(localized: $0.name))" } ?? "Ask anything"
+                ) {
+                    start(draft, topic: selectedTopic)
+                }
             }
             .navigationDestination(for: Conversation.self) { conversation in
                 LessonView(conversation: conversation)
@@ -54,44 +80,33 @@ struct HomeView: View {
         }
     }
 
-    private var starters: some View {
+    private var startersGrid: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("What do you want to learn?")
                 .font(.title2.bold())
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                ForEach(Self.starters, id: \.1) { starter in
+                ForEach(starters) { starter in
                     Button {
-                        draft = String(localized: starter.0)
-                        start()
+                        start(String(localized: starter.question), topic: starter.topic)
                     } label: {
-                        VStack(alignment: .leading, spacing: 10) {
-                            Image(systemName: starter.1)
-                                .font(.title3)
-                                .foregroundStyle(.tint)
-                            Text(starter.0)
-                                .font(.subheadline.weight(.medium))
-                                .foregroundStyle(.primary)
-                                .multilineTextAlignment(.leading)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            Spacer(minLength: 0)
-                        }
-                        .padding(16)
-                        .frame(minHeight: 112)
-                        .background(.fill.quinary, in: .rect(cornerRadius: 22))
+                        StarterCard(starter: starter)
                     }
                     .buttonStyle(.plain)
                 }
             }
         }
+        .animation(.smooth, value: starters)
     }
 
     private var recent: some View {
         Section {
-            ForEach(conversations.prefix(5)) { conversation in
+            ForEach(recentConversations) { conversation in
                 NavigationLink(value: conversation) {
                     ConversationRow(conversation: conversation)
-                        .padding(.vertical, 4)
+                        .padding(.vertical, 2)
                 }
+                .listRowBackground(Color.clear)
+                .alignmentGuide(.listRowSeparatorLeading) { _ in 54 }
                 .matchedTransitionSource(id: conversation.id, in: zoom)
                 .swipeActions {
                     Button("Delete", systemImage: "trash", role: .destructive) {
@@ -107,9 +122,11 @@ struct HomeView: View {
         } header: {
             Text("Recent")
                 .font(.title3.bold())
-                .foregroundStyle(.primary)
+                .foregroundStyle(Color.primary)
                 .textCase(nil)
+                .padding(.top, 8)
         }
+        .listSectionSeparator(.hidden, edges: .top)
     }
 
     private func delete(_ conversation: Conversation) {
@@ -117,10 +134,10 @@ struct HomeView: View {
     }
 
     /// Saves the question and opens the lesson, which writes the answer.
-    private func start() {
-        let question = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+    private func start(_ text: String, topic: Topic?) {
+        let question = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !question.isEmpty else { return }
-        let conversation = Conversation(title: question, mode: mode)
+        let conversation = Conversation(title: question, mode: mode, topic: topic)
         modelContext.insert(conversation)
         let message = Message(role: .user, text: question)
         message.conversation = conversation
@@ -130,8 +147,73 @@ struct HomeView: View {
     }
 }
 
+/// "All" plus a chip per interest; picking one scopes Home to that topic.
+private struct TopicFilterBar: View {
+    let topics: [Topic]
+    @Binding var selection: String?
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                chip(title: "All", symbol: "square.grid.2x2", color: .accentColor, id: nil)
+                ForEach(topics) { topic in
+                    chip(title: topic.name, symbol: topic.symbol, color: topic.color, id: topic.id)
+                }
+            }
+            // Lined up with the large title.
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+        }
+        .sensoryFeedback(.selection, trigger: selection)
+    }
+
+    private func chip(title: LocalizedStringResource, symbol: String, color: Color, id: String?) -> some View {
+        let isSelected = selection == id
+        return Button {
+            withAnimation(.snappy) { selection = id }
+        } label: {
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: symbol)
+            }
+            .font(.subheadline.weight(.medium))
+            .padding(.horizontal, 14)
+            .padding(.vertical, 9)
+            .foregroundStyle(isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
+            .background(isSelected ? AnyShapeStyle(color) : AnyShapeStyle(.fill.tertiary), in: .capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+private struct StarterCard: View {
+    let starter: Starter
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Image(systemName: starter.topic.symbol)
+                .font(.title3)
+                .foregroundStyle(starter.topic.color)
+            Text(starter.question)
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(.primary)
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Spacer(minLength: 0)
+        }
+        .padding(16)
+        .frame(minHeight: 112)
+        .background(.fill.quinary, in: .rect(cornerRadius: 22))
+    }
+}
+
 #Preview {
-    HomeView()
+    let profile = ProfileStore(defaults: UserDefaults(suiteName: "preview")!, cloud: nil)
+    profile.completeOnboarding(name: "Pedro", interestIDs: ["technology", "music", "food"])
+    return HomeView()
         .environment(AIRouter(cloud: nil))
+        .environment(profile)
         .modelContainer(for: [Conversation.self, Message.self], inMemory: true)
 }

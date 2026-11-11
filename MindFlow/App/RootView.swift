@@ -5,7 +5,25 @@ enum AppTab: Hashable {
     case home, paths, review, library, search
 }
 
+/// Onboarding until the learner finishes it, here or on another device.
 struct RootView: View {
+    @Environment(ProfileStore.self) private var profile
+
+    var body: some View {
+        ZStack {
+            if profile.hasOnboarded {
+                MainTabView()
+                    .transition(.opacity)
+            } else {
+                OnboardingView()
+                    .transition(.opacity)
+            }
+        }
+        .animation(.smooth(duration: 0.4), value: profile.hasOnboarded)
+    }
+}
+
+struct MainTabView: View {
     @State private var selection: AppTab = .home
 
     var body: some View {
@@ -54,5 +72,6 @@ private struct ComingSoonView: View {
 #Preview {
     RootView()
         .environment(AIRouter(cloud: nil))
+        .environment(ProfileStore(defaults: UserDefaults(suiteName: "preview")!, cloud: nil))
         .modelContainer(for: [Conversation.self, Message.self], inMemory: true)
 }

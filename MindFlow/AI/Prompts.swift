@@ -10,7 +10,7 @@ enum Prompts {
         + "it is shown as is. Answer in the language of the question. If you are not sure "
         + "about something, say so instead of guessing."
 
-    static func answer(_ mode: LessonMode, on provider: AIProviderKind) -> String {
+    static func answer(_ mode: LessonMode, topic: Topic? = nil, on provider: AIProviderKind) -> String {
         let role: String
         switch mode {
         case .quick:
@@ -25,7 +25,10 @@ enum Prompts {
         let length = provider == .onDevice
             ? " Keep it under 250 words. Stick to well-established facts."
             : ""
-        return role + length + " " + formatting
+        let about = topic.map {
+            " The conversation is about \($0.promptName): answer from the perspective of this topic."
+        } ?? ""
+        return role + about + length + " " + formatting
     }
 
     static func quiz(_ mode: LessonMode) -> String {

@@ -28,18 +28,27 @@ final class AIRouter {
     /// Whether requests may leave the device. Stands in for the premium
     /// entitlement until StoreKit is wired in.
     var allowsCloud: Bool {
-        didSet { UserDefaults.standard.set(allowsCloud, forKey: Self.allowsCloudKey) }
+        didSet { defaults.set(allowsCloud, forKey: Self.allowsCloudKey) }
     }
 
-    private(set) var onDeviceStatus: OnDeviceProvider.Status = OnDeviceProvider.status
+    private(set) var onDeviceStatus: OnDeviceProvider.Status
 
     private let onDevice = OnDeviceProvider()
     private let cloud: GeminiProvider?
+    private let defaults: UserDefaults
+    private let readOnDeviceStatus: () -> OnDeviceProvider.Status
     private static let allowsCloudKey = "allowsCloudAI"
 
-    init(cloud: GeminiProvider? = .fromBundle()) {
+    init(
+        cloud: GeminiProvider? = .fromBundle(),
+        defaults: UserDefaults = .standard,
+        onDeviceStatus: @escaping () -> OnDeviceProvider.Status = { OnDeviceProvider.status }
+    ) {
         self.cloud = cloud
-        self.allowsCloud = UserDefaults.standard.bool(forKey: Self.allowsCloudKey)
+        self.defaults = defaults
+        self.readOnDeviceStatus = onDeviceStatus
+        self.onDeviceStatus = onDeviceStatus()
+        self.allowsCloud = defaults.bool(forKey: Self.allowsCloudKey)
     }
 
     var isCloudConfigured: Bool { cloud != nil }
@@ -47,7 +56,7 @@ final class AIRouter {
     /// Re-reads on-device availability: the model can finish downloading, or
     /// Apple Intelligence be turned on, while the app runs.
     func refreshStatus() {
-        onDeviceStatus = OnDeviceProvider.status
+        onDeviceStatus = readOnDeviceStatus()
     }
 
     func provider(for task: AITask, inputLength: Int) throws -> any AIProvider {

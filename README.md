@@ -20,6 +20,11 @@ the learner's own iCloud.
 Source files live in `MindFlow/`, a folder-synced group: add files on disk and
 Xcode picks them up.
 
+## Tests
+
+`MindFlowTests` (Swift Testing) runs with the app scheme: Product → Test, or
+`xcodebuild test -scheme MindFlow -destination 'platform=iOS Simulator,name=iPhone 17 Pro'`.
+
 ## How AI requests are routed
 
 `AIRouter` picks the model with explicit rules:
@@ -37,5 +42,7 @@ Every answer shows where it was written.
 - [ ] Gemini proxy (App Attest + StoreKit transaction check + monthly cap);
       remove the key from the app
 - [ ] StoreKit 2 subscription replaces the "Cloud AI" toggle
-- [ ] Onboarding (interests), with the flag in `NSUbiquitousKeyValueStore`
+- [x] Onboarding (interests), with the profile in `NSUbiquitousKeyValueStore`
+- [ ] Custom topics (the Flutter app lets learners make their own)
+- [ ] Translations (es, pt-BR) into a String Catalog
 - [ ] One-time import of the Flutter app's Drift database

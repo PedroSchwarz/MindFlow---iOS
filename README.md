@@ -151,6 +151,6 @@ Every answer shows where it was written.
 - [ ] In App Store Connect, set the Support URL to https://mindflow-faa0f.web.app
   and the Privacy Policy URL to https://mindflow-faa0f.web.app/privacy
 - [x] Onboarding (interests), with the profile in `NSUbiquitousKeyValueStore`
-- [ ] Custom topics (the Flutter app lets learners make their own)
-- [ ] Translations (es, pt-BR) into a String Catalog
+- [x] Custom topics (the Flutter app lets learners make their own)
+- [x] Translations (es, pt-BR) into a String Catalog
 - [ ] One-time import of the Flutter app's Drift database

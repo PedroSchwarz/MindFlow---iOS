@@ -11,6 +11,7 @@ struct QuizView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var model = QuizViewModel()
     @State private var showsPaywall = false
+    @State private var pathOutcome: PathStepOutcome?
 
     var body: some View {
         NavigationStack {
@@ -33,6 +34,7 @@ struct QuizView: View {
         .onChange(of: model.phase) { _, phase in
             guard phase == .finished else { return }
             for card in model.reviewCards(for: conversation) { modelContext.insert(card) }
+            pathOutcome = conversation.pathStep?.recordQuiz(correct: model.score, of: model.questions.count)
         }
         .sensoryFeedback(trigger: model.selectedIndex) { _, selected in
             guard let selected, let current = model.current else { return nil }
@@ -83,7 +85,7 @@ struct QuizView: View {
             .transition(.asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)).combined(with: .opacity))
 
         case .finished:
-            ResultPage(score: model.score, total: model.questions.count) { dismiss() }
+            ResultPage(score: model.score, total: model.questions.count, pathOutcome: pathOutcome) { dismiss() }
                 .transition(.opacity.combined(with: .scale(scale: 0.95)))
         }
     }
@@ -235,6 +237,7 @@ private struct OptionButton: View {
 private struct ResultPage: View {
     let score: Int
     let total: Int
+    let pathOutcome: PathStepOutcome?
     let onDone: () -> Void
 
     private var ratio: Double { total == 0 ? 0 : Double(score) / Double(total) }
@@ -253,6 +256,10 @@ private struct ResultPage: View {
                 .font(.title3)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
+            if let pathOutcome {
+                PathOutcomeView(outcome: pathOutcome)
+                    .padding(.top, 8)
+            }
             Label(
                 total - score == 0
                     ? "Every question is now a card in Review."
@@ -274,5 +281,47 @@ private struct ResultPage: View {
         }
         .padding(20)
         .sensoryFeedback(.success, trigger: true)
+    }
+}
+
+/// What the quiz did for the learning path its lesson belongs to.
+private struct PathOutcomeView: View {
+    let outcome: PathStepOutcome
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 14) {
+            Image(systemName: symbol)
+                .font(.title2)
+                .foregroundStyle(outcome.passed ? .green : .orange)
+                .symbolEffect(.bounce, options: .nonRepeating)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.headline)
+                Text(detail)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(16)
+        .background(.fill.quinary, in: .rect(cornerRadius: 18))
+        .accessibilityElement(children: .combine)
+    }
+
+    private var symbol: String {
+        if outcome.isPathComplete { return "flag.checkered" }
+        return outcome.passed ? "checkmark.circle.fill" : "arrow.clockwise.circle.fill"
+    }
+
+    private var title: LocalizedStringKey {
+        if outcome.isPathComplete { return "Path complete" }
+        return outcome.passed ? "Step passed" : "Not passed yet"
+    }
+
+    private var detail: LocalizedStringKey {
+        if outcome.isPathComplete { return "Every step is done. Nicely finished." }
+        if outcome.passed, let next = outcome.nextStep { return "Up next: \(next)" }
+        if outcome.passed { return "On to the next step." }
+        return "Get \(LearningPath.passScore.formatted(.percent)) right to unlock the next step. Reread the lesson and try again."
     }
 }

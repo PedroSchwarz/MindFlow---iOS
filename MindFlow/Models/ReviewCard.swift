@@ -73,5 +73,7 @@ final class ReviewCard {
 
 /// Every model in the store, for the app and previews alike.
 enum AppSchema {
-    static let models: [any PersistentModel.Type] = [Conversation.self, Message.self, ReviewCard.self]
+    static let models: [any PersistentModel.Type] = [
+        Conversation.self, Message.self, ReviewCard.self, LearningPath.self, PathStep.self,
+    ]
 }

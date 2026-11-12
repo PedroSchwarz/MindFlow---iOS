@@ -41,11 +41,7 @@ struct MainTabView: View {
                 HomeView()
             }
             Tab("Paths", systemImage: "map", value: .paths) {
-                ComingSoonView(
-                    title: "Learning paths",
-                    symbol: "map",
-                    message: "Step-by-step paths through a topic arrive in the next milestone."
-                )
+                PathsView()
             }
             Tab("Review", systemImage: "rectangle.stack", value: .review) {
                 ReviewView()
@@ -68,19 +64,6 @@ struct MainTabView: View {
         #else
         .home
         #endif
-    }
-}
-
-private struct ComingSoonView: View {
-    let title: LocalizedStringKey
-    let symbol: String
-    let message: LocalizedStringKey
-
-    var body: some View {
-        NavigationStack {
-            ContentUnavailableView(title, systemImage: symbol, description: Text(message))
-                .navigationTitle(title)
-        }
     }
 }
 

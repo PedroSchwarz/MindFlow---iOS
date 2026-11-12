@@ -10,7 +10,12 @@ enum Prompts {
         + "it is shown as is. Answer in the language of the question. If you are not sure "
         + "about something, say so instead of guessing."
 
-    static func answer(_ mode: LessonMode, topic: Topic? = nil, on provider: AIProviderKind) -> String {
+    static func answer(
+        _ mode: LessonMode,
+        topic: Topic? = nil,
+        curriculum: String? = nil,
+        on provider: AIProviderKind
+    ) -> String {
         let role: String
         switch mode {
         case .quick:
@@ -28,7 +33,20 @@ enum Prompts {
         let about = topic.map {
             " The conversation is about \($0.promptName): answer from the perspective of this topic."
         } ?? ""
-        return role + about + length + " " + formatting
+        let path = curriculum.map { " \($0)" } ?? ""
+        return role + about + path + length + " " + formatting
+    }
+
+    static func plan(level: LessonMode, topic: Topic?) -> String {
+        let about = topic.map {
+            " The learner is interested in \($0.promptName): draw examples from it where they fit."
+        } ?? ""
+        return "You design learning paths. Break the learner's goal into "
+            + "\(PathPlan.minSteps) to \(PathPlan.maxSteps) lessons taken in order, from the foundations "
+            + "to applying them, for \(level.audience). Each lesson builds on the ones before it and "
+            + "is small enough for one sitting. Give each a short title naming its topic and a "
+            + "one-sentence objective saying what the learner can do after it. Also give the path a "
+            + "short title and a one-sentence summary.\(about) Use the language of the goal."
     }
 
     static func quiz(_ mode: LessonMode) -> String {

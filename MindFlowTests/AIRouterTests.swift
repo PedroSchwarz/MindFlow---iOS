@@ -40,6 +40,16 @@ import Testing
         #expect(provider.kind == .cloud)
     }
 
+    @Test func premiumPlansPathsWithGemini() throws {
+        let provider = try router(onDevice: .available, premium: true).provider(for: .plan, inputLength: 40)
+        #expect(provider.kind == .cloud)
+    }
+
+    @Test func freePlansPathsOnDevice() throws {
+        let provider = try router(onDevice: .available).provider(for: .plan, inputLength: 40)
+        #expect(provider.kind == .onDevice)
+    }
+
     @Test(arguments: [AITask.quiz, .explain, .followUp, .answer(.quick)])
     func premiumKeepsEverythingElseOnDevice(task: AITask) throws {
         let provider = try router(onDevice: .available, premium: true).provider(for: task, inputLength: 100)

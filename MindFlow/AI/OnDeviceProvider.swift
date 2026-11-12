@@ -75,6 +75,15 @@ struct OnDeviceProvider: AIProvider {
         }
     }
 
+    func plan(instructions: String, goal: String) async throws -> PathPlanDraft {
+        let session = LanguageModelSession(instructions: instructions)
+        do {
+            return try await session.respond(to: goal, generating: PathPlanDraft.self).content
+        } catch let error as LanguageModelSession.GenerationError {
+            throw Self.mapped(error)
+        }
+    }
+
     /// The model sees one prompt: the most recent turns that fit the budget,
     /// then the new message.
     private static func prompt(_ prompt: String, after history: [ChatTurn]) -> String {

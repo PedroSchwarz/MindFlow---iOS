@@ -20,6 +20,8 @@ final class Conversation {
 
     @Relationship(deleteRule: .cascade, inverse: \Message.conversation)
     var messages: [Message]? = []
+    /// The learning path step this is the lesson for, if any.
+    var pathStep: PathStep?
 
     init(title: String, mode: LessonMode, topic: Topic? = nil) {
         self.title = title

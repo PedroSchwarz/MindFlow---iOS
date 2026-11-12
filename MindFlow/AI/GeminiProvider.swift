@@ -55,17 +55,32 @@ struct GeminiProvider: AIProvider {
     }
 
     func quiz(instructions: String, transcript: String) async throws -> QuizDraft {
-        let config = GenerationConfig(responseMIMEType: "application/json", responseSchema: Self.quizSchema)
+        try await structured(instructions: instructions, prompt: transcript, schema: Self.quizSchema, invalid: .invalidQuiz)
+    }
+
+    func plan(instructions: String, goal: String) async throws -> PathPlanDraft {
+        try await structured(instructions: instructions, prompt: goal, schema: Self.planSchema, invalid: .invalidPlan)
+    }
+
+    /// A JSON answer in the shape of `schema`, decoded; `invalid` when it
+    /// doesn't decode.
+    private func structured<T: Decodable>(
+        instructions: String,
+        prompt: String,
+        schema: Schema,
+        invalid: AIError
+    ) async throws -> T {
+        let config = GenerationConfig(responseMIMEType: "application/json", responseSchema: schema)
         do {
             let response = try await model(instructions: instructions, config: config)
-                .generateContent(transcript)
+                .generateContent(prompt)
             try Self.checkBlocked(response)
             guard let json = response.text?.data(using: .utf8), !json.isEmpty else {
                 throw AIError.emptyAnswer
             }
-            return try JSONDecoder().decode(QuizDraft.self, from: json)
+            return try JSONDecoder().decode(T.self, from: json)
         } catch is DecodingError {
-            throw AIError.invalidQuiz
+            throw invalid
         } catch {
             throw Self.mapped(error)
         }
@@ -102,6 +117,27 @@ struct GeminiProvider: AIProvider {
             propertyOrdering: ["question", "options", "correctIndex", "explanation"]
         )),
     ])
+
+    /// Mirrors `PathPlanDraft`'s `@Guide`s.
+    private static let planSchema = Schema.object(
+        properties: [
+            "title": .string(description: "The path, under 40 characters"),
+            "summary": .string(description: "What the learner gets out of it, in one sentence"),
+            "steps": .array(
+                items: .object(
+                    properties: [
+                        "title": .string(description: "The lesson topic, under 40 characters"),
+                        "objective": .string(description: "What the learner can do after it, in one sentence"),
+                    ],
+                    propertyOrdering: ["title", "objective"]
+                ),
+                description: "Lessons in order, each building on the ones before it",
+                minItems: PathPlan.minSteps,
+                maxItems: PathPlan.maxSteps
+            ),
+        ],
+        propertyOrdering: ["title", "summary", "steps"]
+    )
 
     // MARK: - Errors
 

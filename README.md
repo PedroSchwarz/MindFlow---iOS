@@ -29,6 +29,17 @@ Debug launch arguments (Scheme → Run → Arguments):
 - `-Tab review` opens on a tab (`home`, `paths`, `review`, `library`, `search`).
 - `-OnboardingStep name` or `-OnboardingStep interests` opens onboarding on a step.
 - `-SeedReviewCards YES` adds three due cards when Review is empty.
+- `-SeedPath YES` adds a four-step path, first step passed, when Paths is empty.
+
+## Paths
+
+A learner names a goal, a level and optionally a topic, and a model plans 3
+to 7 lessons (on device, or Gemini with Premium, through the router). Each
+step's lesson is told where it sits in the path and what earlier steps
+covered. A quiz scoring 70% or more passes the step and unlocks the next; a
+passed step stays passed. Deleting a path keeps its lessons in the Library;
+deleting a step's lesson keeps the step passed, and the step can be taken
+again.
 
 ## Review
 

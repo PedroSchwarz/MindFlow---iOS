@@ -7,11 +7,17 @@ enum AITask {
     case followUp
     case quiz
     case explain
+    case plan
 
-    /// Writing a lesson from scratch leans on world knowledge, which the
-    /// small on-device model lacks: Gemini takes it for Premium learners.
+    /// Writing a lesson or planning a path from scratch leans on world
+    /// knowledge, which the small on-device model lacks: Gemini takes them
+    /// for Premium learners.
     var prefersCloud: Bool {
-        if case .answer(let mode) = self { mode.isLesson } else { false }
+        switch self {
+        case .answer(let mode): mode.isLesson
+        case .plan: true
+        default: false
+        }
     }
 }
 

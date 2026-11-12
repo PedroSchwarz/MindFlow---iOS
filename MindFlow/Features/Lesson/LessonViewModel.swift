@@ -73,7 +73,12 @@ final class LessonViewModel {
         streamingSource = provider.kind
         answerStarted += 1
 
-        let instructions = Prompts.answer(conversation.mode, topic: conversation.topic, on: provider.kind)
+        let instructions = Prompts.answer(
+            conversation.mode,
+            topic: conversation.topic,
+            curriculum: conversation.pathStep?.curriculum,
+            on: provider.kind
+        )
         task = Task {
             defer { task = nil }
             do {

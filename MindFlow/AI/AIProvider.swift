@@ -24,6 +24,8 @@ protocol AIProvider {
     ) -> AsyncThrowingStream<String, Error>
 
     func quiz(instructions: String, transcript: String) async throws -> QuizDraft
+
+    func plan(instructions: String, goal: String) async throws -> PathPlanDraft
 }
 
 enum AIError: LocalizedError, Equatable {
@@ -36,6 +38,7 @@ enum AIError: LocalizedError, Equatable {
     case blocked
     case emptyAnswer
     case invalidQuiz
+    case invalidPlan
     case network(String)
 
     var errorDescription: String? {
@@ -50,6 +53,8 @@ enum AIError: LocalizedError, Equatable {
             String(localized: "The model didn't return an answer. Try again.")
         case .invalidQuiz:
             String(localized: "Couldn't write a quiz for this lesson. Try again.")
+        case .invalidPlan:
+            String(localized: "Couldn't plan a path for this goal. Try describing it differently.")
         case .network(let detail):
             String(localized: "Couldn't reach the AI service. \(detail)")
         }

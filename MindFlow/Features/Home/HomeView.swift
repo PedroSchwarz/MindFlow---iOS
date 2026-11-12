@@ -90,12 +90,18 @@ struct HomeView: View {
                 LessonView(conversation: conversation)
                     .navigationTransition(.zoom(sourceID: conversation.id, in: zoom))
             }
-            .sheet(isPresented: $showsSettings) {
+            .navigationDestination(isPresented: $showsSettings) {
                 SettingsView()
             }
             .sheet(isPresented: $showsPaywall) {
                 PaywallView()
             }
+            #if DEBUG
+            // Launch with `-ShowSettings YES` to open on Settings.
+            .onAppear {
+                if UserDefaults.standard.bool(forKey: "ShowSettings") { showsSettings = true }
+            }
+            #endif
             .task {
                 guard !premiumOffered else { return }
                 premiumOffered = true

@@ -13,106 +13,97 @@ struct SettingsView: View {
 
     var body: some View {
         @Bindable var router = router
-        NavigationStack {
-            Form {
-                Section("Profile") {
-                    TextField("Name", text: Binding(
-                        get: { profile.name },
-                        set: { profile.update(name: $0) }
-                    ))
-                    .textContentType(.givenName)
-                    NavigationLink {
-                        InterestsEditor()
-                    } label: {
-                        LabeledContent("Interests") {
-                            Text(profile.interests.map { String(localized: $0.name) }
-                                .formatted(.list(type: .and, width: .short)))
-                                .lineLimit(1)
-                        }
+        Form {
+            Section("Profile") {
+                TextField("Name", text: Binding(
+                    get: { profile.name },
+                    set: { profile.update(name: $0) }
+                ))
+                .textContentType(.givenName)
+                NavigationLink {
+                    InterestsEditor()
+                } label: {
+                    LabeledContent("Interests") {
+                        Text(profile.interests.map { String(localized: $0.name) }
+                            .formatted(.list(type: .and, width: .short)))
+                            .lineLimit(1)
                     }
-                }
-
-                Section {
-                    if subscriptions.hasPremium {
-                        Label("MindFlow Premium is active", systemImage: "checkmark.seal.fill")
-                            .foregroundStyle(.tint)
-                        Button("Manage Subscription") { showsManageSubscription = true }
-                    } else {
-                        Button {
-                            showsPaywall = true
-                        } label: {
-                            Label("Get MindFlow Premium", systemImage: "sparkles")
-                        }
-                    }
-                } header: {
-                    Text("MindFlow Premium")
-                } footer: {
-                    if !subscriptions.hasPremium {
-                        Text("Unlimited lessons by Gemini. Free: \(router.allowance.remaining) of \(CloudAllowance.monthlyLimit) cloud answers left this month.")
-                    }
-                }
-
-                ReminderSection()
-
-                Section {
-                    LabeledContent {
-                        Text(statusText)
-                            .foregroundStyle(router.onDeviceStatus == .available ? .green : .secondary)
-                    } label: {
-                        Label("On-device AI", systemImage: "iphone")
-                    }
-                } footer: {
-                    Text("Quizzes, explanations and quick answers are written on this device. Nothing leaves it.")
-                }
-
-                Section {
-                    Toggle(isOn: $router.allowsCloud) {
-                        Label("Cloud AI (Gemini)", systemImage: "cloud")
-                    }
-                    .disabled(!router.isCloudConfigured)
-                } footer: {
-                    if router.isCloudConfigured {
-                        Text("When on, full lessons and anything this device can't handle go to Gemini. Only the conversation you're in is sent, and answers show where they were written.")
-                    } else {
-                        Text("Cloud AI isn't set up in this build.")
-                    }
-                }
-
-                Section("About") {
-                    Link(destination: AppLinks.support) {
-                        Label("Help & Support", systemImage: "questionmark.circle")
-                    }
-                    Link(destination: AppLinks.privacy) {
-                        Label("Privacy Policy", systemImage: "hand.raised")
-                    }
-                    Link(destination: AppLinks.terms) {
-                        Label("Terms of Use", systemImage: "doc.text")
-                    }
-                }
-
-            #if DEBUG
-                Section("Debug") {
-                    Button("Restart onboarding", role: .destructive) {
-                        dismiss()
-                        UserDefaults.standard.removeObject(forKey: "premiumOffered")
-                        profile.reset()
-                    }
-                }
-            #endif
-            }
-            .navigationTitle("Settings")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(role: .confirm) { dismiss() }
                 }
             }
-            .onAppear { router.refreshStatus() }
-            .task { await reminders.refreshPermission() }
-            .sheet(isPresented: $showsPaywall) { PaywallView() }
-            .manageSubscriptionsSheet(isPresented: $showsManageSubscription)
+
+            Section {
+                if subscriptions.hasPremium {
+                    Label("MindFlow Premium is active", systemImage: "checkmark.seal.fill")
+                        .foregroundStyle(.tint)
+                    Button("Manage Subscription") { showsManageSubscription = true }
+                } else {
+                    Button {
+                        showsPaywall = true
+                    } label: {
+                        Label("Get MindFlow Premium", systemImage: "sparkles")
+                    }
+                }
+            } header: {
+                Text("MindFlow Premium")
+            } footer: {
+                if !subscriptions.hasPremium {
+                    Text("Unlimited lessons by Gemini. Free: \(router.allowance.remaining) of \(CloudAllowance.monthlyLimit) cloud answers left this month.")
+                }
+            }
+
+            ReminderSection()
+
+            Section {
+                LabeledContent {
+                    Text(statusText)
+                        .foregroundStyle(router.onDeviceStatus == .available ? .green : .secondary)
+                } label: {
+                    Label("On-device AI", systemImage: "iphone")
+                }
+            } footer: {
+                Text("Quizzes, explanations and quick answers are written on this device. Nothing leaves it.")
+            }
+
+            Section {
+                Toggle(isOn: $router.allowsCloud) {
+                    Label("Cloud AI (Gemini)", systemImage: "cloud")
+                }
+                .disabled(!router.isCloudConfigured)
+            } footer: {
+                if router.isCloudConfigured {
+                    Text("When on, full lessons and anything this device can't handle go to Gemini. Only the conversation you're in is sent, and answers show where they were written.")
+                } else {
+                    Text("Cloud AI isn't set up in this build.")
+                }
+            }
+
+            Section("About") {
+                Link(destination: AppLinks.support) {
+                    Label("Help & Support", systemImage: "questionmark.circle")
+                }
+                Link(destination: AppLinks.privacy) {
+                    Label("Privacy Policy", systemImage: "hand.raised")
+                }
+                Link(destination: AppLinks.terms) {
+                    Label("Terms of Use", systemImage: "doc.text")
+                }
+            }
+
+        #if DEBUG
+            Section("Debug") {
+                Button("Restart onboarding", role: .destructive) {
+                    dismiss()
+                    UserDefaults.standard.removeObject(forKey: "premiumOffered")
+                    profile.reset()
+                }
+            }
+        #endif
         }
-        .presentationDetents([.medium, .large])
+        .navigationTitle("Settings")
+        .onAppear { router.refreshStatus() }
+        .task { await reminders.refreshPermission() }
+        .sheet(isPresented: $showsPaywall) { PaywallView() }
+        .manageSubscriptionsSheet(isPresented: $showsManageSubscription)
     }
 
     private var statusText: LocalizedStringKey {

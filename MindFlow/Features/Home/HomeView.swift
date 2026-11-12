@@ -9,10 +9,11 @@ struct HomeView: View {
 
     @State private var path: [Conversation] = []
     @State private var draft = ""
-    @State private var mode: LessonMode = .student
+    @AppStorage(LessonMode.storageKey) private var mode = LessonMode.student
     @State private var selectedTopicID: String?
     @State private var showsSettings = false
     @State private var showsPaywall = false
+    @State private var showsProgress = false
     /// The paywall is offered once, right after onboarding.
     @AppStorage("premiumOffered") private var premiumOffered = false
     @Namespace private var zoom
@@ -61,9 +62,15 @@ struct HomeView: View {
             .scrollContentBackground(.hidden)
             .navigationTitle(profile.displayName.isEmpty ? "MindFlow" : "Hi, \(profile.displayName)")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    StreakChip { showsProgress = true }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Settings", systemImage: "gearshape") { showsSettings = true }
                 }
+            }
+            .sheet(isPresented: $showsProgress) {
+                ProgressScreen()
             }
             .safeAreaInset(edge: .bottom) {
                 ComposeBar(

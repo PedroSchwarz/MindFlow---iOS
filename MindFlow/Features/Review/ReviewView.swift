@@ -84,6 +84,7 @@ struct ReviewView: View {
         let now = Date.now
         withAnimation(.smooth) {
             card.review(grade, now: now)
+            modelContext.insert(ReviewLog(card: card, grade: grade, now: now))
             self.now = now
             isRevealed = false
             reviewedCount += 1

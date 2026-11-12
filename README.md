@@ -30,6 +30,7 @@ Debug launch arguments (Scheme → Run → Arguments):
 - `-OnboardingStep name` or `-OnboardingStep interests` opens onboarding on a step.
 - `-SeedReviewCards YES` adds three due cards when Review is empty.
 - `-SeedPath YES` adds a four-step path, first step passed, when Paths is empty.
+- `-SeedActivity YES` adds a few days of sample quizzes (once) when Progress opens.
 
 ## Paths
 
@@ -40,6 +41,16 @@ covered. A quiz scoring 70% or more passes the step and unlocks the next; a
 passed step stays passed. Deleting a path keeps its lessons in the Library;
 deleting a step's lesson keeps the step passed, and the step can be taken
 again.
+
+## Progress
+
+The streak chip on Home opens Progress: the streak, a daily goal (5, 10 or 20
+actions; questions, quizzes and card reviews each count) over the last 7 days,
+totals, and lessons by topic. Finished quizzes and card reviews are logged
+(`QuizResult`, `ReviewLog`) so progress outlives deleted lessons and cards.
+A level is suggested from the latest lesson quizzes, like the Flutter app:
+two or more at 85% step up (unless review cards keep slipping), under 50%
+step down; it can be applied to new lessons in one tap.
 
 ## Review
 

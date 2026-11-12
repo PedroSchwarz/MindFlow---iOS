@@ -6,6 +6,9 @@ enum LessonMode: String, CaseIterable, Identifiable, Codable {
 
     var id: String { rawValue }
 
+    /// Where Home keeps the mode for new questions.
+    static let storageKey = "lessonMode"
+
     var isLesson: Bool { self != .quick }
 
     var label: LocalizedStringResource {

@@ -20,6 +20,22 @@
         }
       }
     },
+    "No cards are waiting." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay tarjetas pendientes."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum cartão pendente."
+          }
+        }
+      }
+    },
     "Previous 7 days" : {
       "localizations" : {
         "es" : {

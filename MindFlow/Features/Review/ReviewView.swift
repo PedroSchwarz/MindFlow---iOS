@@ -18,6 +18,8 @@ struct ReviewView: View {
         NavigationStack {
             content
                 .readableWidth()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .cardBackground()
                 .navigationTitle("Review")
                 .toolbar {
                     if !cards.isEmpty {
@@ -32,7 +34,11 @@ struct ReviewView: View {
             if phase == .active { now = .now }
         }
         #if DEBUG
-        .onAppear(perform: seedSampleCards)
+        .onAppear {
+            seedSampleCards()
+            // Launch with `-ShowAllCards YES` to open the card list.
+            if UserDefaults.standard.bool(forKey: "ShowAllCards") { showsAllCards = true }
+        }
         #endif
         .task {
             // Brings back cards that came due meanwhile, like a lapse's
@@ -167,13 +173,12 @@ private struct CardFace: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             if let topic = card.topic {
-                Label {
+                HStack(spacing: 10) {
+                    IconTile(symbol: topic.symbol, color: topic.color, size: 32)
                     Text(topic.name)
-                } icon: {
-                    Image(systemName: topic.symbol)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(topic.color)
                 }
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(topic.color)
             }
 
             Text(card.front)
@@ -185,15 +190,13 @@ private struct CardFace: View {
                 MarkdownView(text: card.back)
                     .transition(.opacity.combined(with: .move(edge: .top)))
             } else {
-                Text("Recall the answer, then tap to check.")
+                Label("Recall the answer, then tap to check.", systemImage: "hand.tap")
                     .font(.callout)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.secondary)
             }
         }
-        .padding(22)
-        .frame(maxWidth: .infinity, minHeight: 240, alignment: .topLeading)
-        .background(.fill.quinary, in: .rect(cornerRadius: 24))
-        .contentShape(.rect(cornerRadius: 24))
+        .frame(minHeight: 240, alignment: .topLeading)
+        .card(padding: 22, cornerRadius: 28)
         .accessibilityElement(children: .contain)
         .accessibilityHint(isRevealed ? "" : "Double-tap to show the answer")
     }
@@ -266,43 +269,58 @@ private struct CaughtUpView: View {
     private var masteredCount: Int { cards.count { $0.schedule.isMastered } }
 
     var body: some View {
-        ContentUnavailableView {
-            Label("All caught up", systemImage: "checkmark.seal.fill")
-                .symbolRenderingMode(.hierarchical)
-                .foregroundStyle(.tint)
-        } description: {
-            VStack(spacing: 6) {
-                if reviewedCount > 0 {
-                    Text("^[\(reviewedCount) card](inflect: true) reviewed. Nice work.")
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 14) {
+                    IconTile(symbol: "checkmark.seal.fill", color: .green, size: 56)
+                    Text("All caught up")
+                        .font(.title.bold())
+                    VStack(alignment: .leading, spacing: 4) {
+                        if reviewedCount > 0 {
+                            Text("^[\(reviewedCount) card](inflect: true) reviewed. Nice work.")
+                        }
+                        if let next {
+                            Text("Next card \(next.dueAt, format: .relative(presentation: .named)).")
+                        } else {
+                            Text("No cards are waiting.")
+                        }
+                    }
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
                 }
-                if let next {
-                    Text("Next card \(next.dueAt, format: .relative(presentation: .named)).")
+                .card(padding: 22)
+
+                HStack(spacing: 12) {
+                    Stat(symbol: "rectangle.stack", color: .accentColor, value: cards.count, label: "Cards")
+                    Stat(symbol: "checkmark.seal", color: .green, value: masteredCount, label: "Mastered")
                 }
             }
-        } actions: {
-            HStack(spacing: 28) {
-                Stat(value: cards.count, label: "Cards")
-                Stat(value: masteredCount, label: "Mastered")
-            }
-            .padding(.top, 8)
+            .padding(20)
         }
         .sensoryFeedback(.success, trigger: reviewedCount > 0)
     }
 }
 
 private struct Stat: View {
+    let symbol: String
+    let color: Color
     let value: Int
     let label: LocalizedStringKey
 
     var body: some View {
-        VStack(spacing: 2) {
-            Text(value, format: .number)
-                .font(.system(.title, design: .rounded, weight: .bold))
-                .foregroundStyle(.primary)
-            Text(label)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 12) {
+            IconTile(symbol: symbol, color: color, size: 36)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(value, format: .number)
+                    .font(.system(.title, design: .rounded, weight: .bold))
+                    .foregroundStyle(.primary)
+                    .contentTransition(.numericText())
+                Text(label)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
         }
+        .card(padding: 16, cornerRadius: 20)
         .accessibilityElement(children: .combine)
     }
 }
@@ -328,38 +346,23 @@ private struct CardListView: View {
         NavigationStack {
             List {
                 ForEach(results) { card in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(card.front)
-                            .font(.body.weight(.medium))
-                            .lineLimit(2)
-                        HStack(spacing: 6) {
-                            if card.schedule.isMastered {
-                                Label("Mastered", systemImage: "checkmark.seal.fill")
-                                    .foregroundStyle(.green)
-                            } else if card.schedule.isDue(.now) {
-                                Label("Due now", systemImage: "clock.fill")
-                                    .foregroundStyle(.orange)
-                            } else {
-                                Text("Due \(card.dueAt, format: .relative(presentation: .named))")
+                    CardSummary(card: card)
+                        .cardRow()
+                        .swipeActions {
+                            Button("Delete", systemImage: "trash", role: .destructive) {
+                                withAnimation { modelContext.delete(card) }
                             }
                         }
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .labelStyle(.titleAndIcon)
-                    }
-                    .padding(.vertical, 2)
-                    .swipeActions {
-                        Button("Delete", systemImage: "trash", role: .destructive) {
-                            withAnimation { modelContext.delete(card) }
+                        .contextMenu {
+                            Button("Delete", systemImage: "trash", role: .destructive) {
+                                withAnimation { modelContext.delete(card) }
+                            }
                         }
-                    }
-                    .contextMenu {
-                        Button("Delete", systemImage: "trash", role: .destructive) {
-                            withAnimation { modelContext.delete(card) }
-                        }
-                    }
                 }
             }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            .cardBackground()
             .overlay {
                 if results.isEmpty, !query.isEmpty {
                     ContentUnavailableView.search(text: query)
@@ -374,6 +377,54 @@ private struct CardListView: View {
                 }
             }
         }
+    }
+}
+
+/// A card in the list: its topic, question and when it comes back.
+private struct CardSummary: View {
+    let card: ReviewCard
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 14) {
+            IconTile(symbol: card.topic?.symbol ?? "rectangle.stack", color: card.topic?.color ?? .accentColor, size: 42)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(card.front)
+                    .font(.body.weight(.medium))
+                    .lineLimit(2)
+                status
+                    .font(.caption.weight(.medium))
+            }
+            Spacer(minLength: 0)
+        }
+        .card(padding: 14, cornerRadius: 20)
+    }
+
+    @ViewBuilder
+    private var status: some View {
+        if card.schedule.isMastered {
+            StatusLine(symbol: "checkmark.seal.fill", color: .green) { Text("Mastered") }
+        } else if card.schedule.isDue(.now) {
+            StatusLine(symbol: "clock.fill", color: .orange) { Text("Due now") }
+        } else {
+            StatusLine(symbol: "calendar", color: .secondary) {
+                Text("Due \(card.dueAt, format: .relative(presentation: .named))")
+            }
+        }
+    }
+}
+
+/// A small symbol and text, set tight.
+private struct StatusLine<Title: View>: View {
+    let symbol: String
+    let color: Color
+    @ViewBuilder let title: Title
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Image(systemName: symbol)
+            title
+        }
+        .foregroundStyle(color)
     }
 }
 

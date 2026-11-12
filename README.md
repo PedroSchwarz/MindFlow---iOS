@@ -11,9 +11,10 @@ the learner's own iCloud.
 ## Setup
 
 1. Open `MindFlow.xcodeproj` in Xcode 26 or newer.
-2. Optional, to try cloud AI: `cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig`
-   and add a Gemini key. This is for development only; release builds go
-   through a proxy (see below).
+2. Cloud AI goes through Firebase AI Logic (project `mindflow-faa0f`, config in
+   `MindFlow/GoogleService-Info.plist`). Debug builds use App Check's debug
+   provider: on first run, copy the debug token from the Xcode console into
+   Firebase → App Check → Manage debug tokens. Release builds use App Attest.
 3. In-app purchases run against `Config/MindFlow.storekit` when launched from
    Xcode (set in the scheme), so the paywall can be tested without App Store
    Connect. Debug → StoreKit → Manage Transactions resets purchases.
@@ -32,18 +33,21 @@ Xcode picks them up.
 
 `AIRouter` picks the model with explicit rules:
 
-1. New lessons go to Gemini when cloud AI is allowed.
+1. With Premium, new lessons go to Gemini.
 2. Everything else (quick answers, follow-ups, quizzes, explanations) stays
    on device when Apple Intelligence is available and the input fits its
    ~4k-token window.
-3. Otherwise Gemini if allowed, else an error asking to enable it.
+3. Otherwise Gemini: unlimited with Premium, or from 5 free answers a month.
+4. Otherwise an error offering Premium, or asking to turn cloud AI on.
 
 Every answer shows where it was written.
 
 ## Before release
 
-- [ ] Gemini proxy (App Attest + StoreKit transaction check + monthly cap);
-      remove the key from the app
+- [x] Gemini through Firebase AI Logic with App Check (no key in the app)
+- [ ] Enforce App Check for AI Logic in the Firebase console (not Firestore or Storage: the Flutter app doesn't send tokens)
+- [ ] Revoke the old Gemini key once Flutter iOS users have moved over
+- [ ] Optional: a proxy that checks the StoreKit transaction, so Premium and the free allowance are enforced server-side
 - [x] StoreKit 2 subscription (MindFlow Premium) with a free monthly cloud allowance
 - [x] Premium products in App Store Connect (IDs in `SubscriptionStore.productIDs`; `Config/MindFlow.storekit` is synced from it)
 - [ ] Add terms and privacy policy links to the paywall

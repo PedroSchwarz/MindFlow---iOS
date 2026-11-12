@@ -3,7 +3,7 @@ import SwiftUI
 
 @main
 struct MindFlowApp: App {
-    @State private var router = AIRouter()
+    @State private var router: AIRouter
     @State private var profile = ProfileStore()
     @State private var subscriptions = SubscriptionStore()
     @Environment(\.scenePhase) private var scenePhase
@@ -19,6 +19,12 @@ struct MindFlowApp: App {
             fatalError("Couldn't open the database: \(error)")
         }
     }()
+
+    init() {
+        // Before the router: its Gemini provider talks to Firebase.
+        Firebase.configure()
+        _router = State(initialValue: AIRouter())
+    }
 
     var body: some Scene {
         WindowGroup {

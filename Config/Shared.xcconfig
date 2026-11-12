@@ -1,6 +1,4 @@
-// Shared build settings. Secrets live in Secrets.xcconfig (git-ignored);
-// copy Secrets.example.xcconfig to create it.
+// Shared build settings. No secrets: Gemini is reached through Firebase AI
+// Logic, which holds the key and checks App Check.
 
 GEMINI_MODEL = gemini-3.8-flash
-
-#include? "Secrets.xcconfig"

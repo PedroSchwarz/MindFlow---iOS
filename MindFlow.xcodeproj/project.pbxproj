@@ -8,6 +8,9 @@
 
 /* Begin PBXBuildFile section */
 		216A093C30A543A400A37933 /* MindFlow.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 216A093B30A543A400A37933 /* MindFlow.storekit */; };
+		C10000000000000000000005 /* FirebaseAILogic in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000002 /* FirebaseAILogic */; };
+		C10000000000000000000006 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000003 /* FirebaseAppCheck */; };
+		C10000000000000000000007 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000004 /* FirebaseCore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -21,7 +24,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		216A089A30A52AD400A37933 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
 		216A093B30A543A400A37933 /* MindFlow.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = MindFlow.storekit; sourceTree = "<group>"; };
 		A10000000000000000000004 /* MindFlow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MindFlow.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000010 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
@@ -48,6 +50,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C10000000000000000000005 /* FirebaseAILogic in Frameworks */,
+				C10000000000000000000006 /* FirebaseAppCheck in Frameworks */,
+				C10000000000000000000007 /* FirebaseCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -83,7 +88,6 @@
 		A10000000000000000000011 /* Config */ = {
 			isa = PBXGroup;
 			children = (
-				216A089A30A52AD400A37933 /* Secrets.xcconfig */,
 				A10000000000000000000010 /* Shared.xcconfig */,
 				A10000000000000000000012 /* Info.plist */,
 				A10000000000000000000013 /* MindFlow.entitlements */,
@@ -112,6 +116,9 @@
 			);
 			name = MindFlow;
 			packageProductDependencies = (
+				C10000000000000000000002 /* FirebaseAILogic */,
+				C10000000000000000000003 /* FirebaseAppCheck */,
+				C10000000000000000000004 /* FirebaseCore */,
 			);
 			productName = MindFlow;
 			productReference = A10000000000000000000004 /* MindFlow.app */;
@@ -170,6 +177,9 @@
 			);
 			mainGroup = A10000000000000000000002;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C10000000000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A10000000000000000000003 /* Products */;
 			projectDirPath = "";
@@ -432,6 +442,35 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C10000000000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.1.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C10000000000000000000002 /* FirebaseAILogic */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C10000000000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAILogic;
+		};
+		C10000000000000000000003 /* FirebaseAppCheck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C10000000000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAppCheck;
+		};
+		C10000000000000000000004 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C10000000000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A10000000000000000000001 /* Project object */;
 }

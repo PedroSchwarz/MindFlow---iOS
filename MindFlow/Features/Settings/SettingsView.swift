@@ -71,7 +71,7 @@ struct SettingsView: View {
                     if router.isCloudConfigured {
                         Text("When on, full lessons and anything this device can't handle go to Gemini. Only the conversation you're in is sent, and answers show where they were written.")
                     } else {
-                        Text("Add a Gemini key in Config/Secrets.xcconfig to try cloud AI in development.")
+                        Text("Cloud AI isn't set up in this build.")
                     }
                 }
 

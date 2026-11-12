@@ -47,7 +47,7 @@ final class AIRouter {
     private static let allowsCloudKey = "allowsCloudAI"
 
     init(
-        cloud: GeminiProvider? = .fromBundle(),
+        cloud: GeminiProvider? = GeminiProvider(),
         defaults: UserDefaults = .standard,
         allowance: CloudAllowance? = nil,
         onDeviceStatus: @escaping () -> OnDeviceProvider.Status = { OnDeviceProvider.status }

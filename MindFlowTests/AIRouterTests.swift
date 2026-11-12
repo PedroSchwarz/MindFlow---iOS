@@ -14,7 +14,7 @@ import Testing
         let allowance = CloudAllowance(defaults: defaults)
         for _ in 0..<(CloudAllowance.monthlyLimit - freeLeft) { allowance.consume() }
         let router = AIRouter(
-            cloud: cloudConfigured ? GeminiProvider(apiKey: "test", model: "test") : nil,
+            cloud: cloudConfigured ? GeminiProvider(modelName: "gemini-test") : nil,
             defaults: defaults,
             allowance: allowance,
             onDeviceStatus: { onDevice }

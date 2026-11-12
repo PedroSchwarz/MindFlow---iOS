@@ -17,6 +17,8 @@ struct QuizView: View {
         NavigationStack {
             content
                 .readableWidth()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .cardBackground()
                 .navigationTitle("Quiz")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -120,6 +122,7 @@ private struct QuestionPage: View {
                     ForEach(Array(question.options.enumerated()), id: \.offset) { index, option in
                         OptionButton(
                             text: option,
+                            letter: String(UnicodeScalar(UInt8(65 + index))),
                             state: state(of: index),
                             action: { onSelect(index) }
                         )
@@ -127,10 +130,15 @@ private struct QuestionPage: View {
                 }
 
                 if selectedIndex != nil, !question.explanation.isEmpty {
-                    Label(question.explanation, systemImage: "lightbulb")
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                    HStack(alignment: .top, spacing: 12) {
+                        IconTile(symbol: "lightbulb.fill", color: .yellow, size: 34)
+                        Text(question.explanation)
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .card(padding: 16, cornerRadius: 20)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
                 }
             }
             .padding(20)
@@ -166,12 +174,19 @@ private struct OptionButton: View {
     enum State { case idle, correct, wrong, dimmed }
 
     let text: String
+    let letter: String
     let state: State
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 12) {
+            HStack(spacing: 14) {
+                Text(verbatim: letter)
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(state == .correct ? .green : state == .wrong ? .red : .accentColor)
+                    .frame(width: 30, height: 30)
+                    .background(badge, in: .rect(cornerRadius: 9))
+                    .accessibilityHidden(true)
                 Text(text)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -181,8 +196,8 @@ private struct OptionButton: View {
                         .symbolEffect(.bounce, value: state)
                 }
             }
-            .padding(.horizontal, 18)
-            .padding(.vertical, 16)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 14)
             .foregroundStyle(foreground)
             .background(background, in: .rect(cornerRadius: 18))
             .overlay {
@@ -216,7 +231,15 @@ private struct OptionButton: View {
         switch state {
         case .correct: AnyShapeStyle(.green.opacity(0.12))
         case .wrong: AnyShapeStyle(.red.opacity(0.12))
-        default: AnyShapeStyle(.fill.quinary)
+        default: AnyShapeStyle(Color(.secondarySystemGroupedBackground))
+        }
+    }
+
+    private var badge: Color {
+        switch state {
+        case .correct: .green.opacity(0.15)
+        case .wrong: .red.opacity(0.15)
+        default: .accentColor.opacity(0.12)
         }
     }
 
@@ -248,17 +271,23 @@ private struct ResultPage: View {
     var body: some View {
         VStack(spacing: 20) {
             Spacer()
-            Image(systemName: ratio >= 0.8 ? "star.circle.fill" : ratio >= 0.5 ? "hand.thumbsup.circle.fill" : "arrow.clockwise.circle.fill")
-                .font(.system(size: 72))
-                .foregroundStyle(.tint)
-                .symbolEffect(.bounce, options: .nonRepeating)
-            Text("\(score) of \(total)")
-                .font(.system(.largeTitle, design: .rounded, weight: .bold))
-                .contentTransition(.numericText())
-            Text(ratio >= 0.8 ? "You've got this." : ratio >= 0.5 ? "Nice work. Review the misses and try again." : "Worth another read. You'll get there.")
-                .font(.title3)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+            VStack(spacing: 14) {
+                Image(systemName: ratio >= 0.8 ? "star.fill" : ratio >= 0.5 ? "hand.thumbsup.fill" : "arrow.clockwise")
+                    .font(.system(size: 34, weight: .semibold))
+                    .foregroundStyle(.tint)
+                    .frame(width: 76, height: 76)
+                    .background(.tint.opacity(0.15), in: .rect(cornerRadius: 22))
+                    .symbolEffect(.bounce, options: .nonRepeating)
+                Text("\(score) of \(total)")
+                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                    .contentTransition(.numericText())
+                Text(ratio >= 0.8 ? "You've got this." : ratio >= 0.5 ? "Nice work. Review the misses and try again." : "Worth another read. You'll get there.")
+                    .font(.title3)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            .frame(maxWidth: .infinity)
+            .card(padding: 24, cornerRadius: 28)
             if let pathOutcome {
                 PathOutcomeView(outcome: pathOutcome)
                     .padding(.top, 8)
@@ -308,8 +337,7 @@ private struct PathOutcomeView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(16)
-        .background(.fill.quinary, in: .rect(cornerRadius: 18))
+        .card(padding: 16, cornerRadius: 20)
         .accessibilityElement(children: .combine)
     }
 
@@ -359,9 +387,7 @@ private struct ReminderOffer: View {
                     }
                     .font(.subheadline.weight(.semibold))
                 }
-                .padding(16)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.fill.quinary, in: .rect(cornerRadius: 18))
+                .card(padding: 16, cornerRadius: 20)
                 .transition(.opacity.combined(with: .scale(scale: 0.95)))
             }
         }

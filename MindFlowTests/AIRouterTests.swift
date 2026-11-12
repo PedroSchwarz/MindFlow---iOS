@@ -100,6 +100,25 @@ import Testing
         }
     }
 
+    // MARK: Photos without text
+
+    @Test func aPictureGoesToGeminiEvenWithAppleIntelligence() throws {
+        let router = router(onDevice: .available)
+        #expect(try router.provider(for: .answer(.quick), inputLength: 10, needsVision: true).kind == .cloud)
+        #expect(router.allowance.remaining == CloudAllowance.monthlyLimit - 1, "free learners spend an answer")
+    }
+
+    @Test func aPictureNeedsCloudOn() {
+        #expect(throws: AIError.imageNeedsCloud) {
+            try router(onDevice: .available, allowsCloud: false).provider(for: .answer(.quick), inputLength: 10, needsVision: true)
+        }
+    }
+
+    @Test func aPictureIsUnlimitedWithPremium() throws {
+        let router = router(onDevice: .available, premium: true, freeLeft: 0)
+        #expect(try router.provider(for: .followUp, inputLength: 10, needsVision: true).kind == .cloud)
+    }
+
     // MARK: Pronunciation
 
     @Test func pronunciationIsPremiumOnly() {

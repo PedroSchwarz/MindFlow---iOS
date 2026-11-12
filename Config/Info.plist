@@ -10,5 +10,7 @@
 	</array>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>MindFlow listens while you practice saying a phrase, so it can tell you how close you came. Recordings are sent once and never kept.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Take a photo of a page, a sign or anything you want to learn about.</string>
 </dict>
 </plist>

@@ -9,6 +9,7 @@ struct HomeView: View {
 
     @State private var path: [Conversation] = []
     @State private var draft = ""
+    @State private var attachment: Attachment?
     @AppStorage(LessonMode.storageKey) private var mode = LessonMode.student
     @State private var selectedTopicID: String?
     @State private var showsSettings = false
@@ -76,9 +77,10 @@ struct HomeView: View {
                 ComposeBar(
                     text: $draft,
                     mode: $mode,
+                    attachment: $attachment,
                     placeholder: selectedTopic.map { "Ask about \(String(localized: $0.name))" } ?? "Ask anything"
                 ) {
-                    start(draft, topic: selectedTopic)
+                    start(draft, topic: selectedTopic, file: attachment)
                 }
             }
             .navigationDestination(for: Conversation.self) { conversation in
@@ -155,15 +157,20 @@ struct HomeView: View {
     }
 
     /// Saves the question and opens the lesson, which writes the answer.
-    private func start(_ text: String, topic: Topic?) {
+    /// A file sent with nothing typed is named after the first answer.
+    private func start(_ text: String, topic: Topic?, file: Attachment? = nil) {
         let question = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !question.isEmpty else { return }
-        let conversation = Conversation(title: question, mode: mode, topic: topic)
+        guard !question.isEmpty || file != nil else { return }
+        let title = question.isEmpty ? (file?.name ?? "") : question
+        let conversation = Conversation(title: title, mode: mode, topic: topic)
+        conversation.isUntitled = question.isEmpty
         modelContext.insert(conversation)
         let message = Message(role: .user, text: question)
+        message.attachment = file
         message.conversation = conversation
         modelContext.insert(message)
         draft = ""
+        attachment = nil
         path.append(conversation)
     }
 }

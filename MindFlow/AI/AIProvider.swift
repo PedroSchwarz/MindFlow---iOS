@@ -9,18 +9,23 @@ enum AIProviderKind: String, Codable, Sendable {
 nonisolated struct ChatTurn: Sendable {
     enum Role: Sendable { case user, model }
     let role: Role
+    /// With any attached file's text, for models that can't see it.
     let text: String
+    /// Sent along to models that can see files.
+    var attachment: Attachment? = nil
 }
 
 /// A model that can write answers and quizzes.
 protocol AIProvider {
     var kind: AIProviderKind { get }
 
-    /// Yields the whole answer so far, every time it grows.
+    /// Yields the whole answer so far, every time it grows. A model that
+    /// can't see files reads the `attachment`'s text instead.
     func streamText(
         instructions: String,
         history: [ChatTurn],
-        prompt: String
+        prompt: String,
+        attachment: Attachment?
     ) -> AsyncThrowingStream<String, Error>
 
     func quiz(instructions: String, transcript: String) async throws -> QuizDraft
@@ -43,6 +48,8 @@ enum AIError: LocalizedError, Equatable {
     case invalidPlan
     /// Only Premium includes it, e.g. pronunciation feedback.
     case premiumFeature
+    /// A photo with no text to read needs Gemini, and cloud AI is off.
+    case imageNeedsCloud
     case network(String)
 
     var errorDescription: String? {
@@ -59,6 +66,8 @@ enum AIError: LocalizedError, Equatable {
             String(localized: "Couldn't write a quiz for this lesson. Try again.")
         case .invalidPlan:
             String(localized: "Couldn't plan a path for this goal. Try describing it differently.")
+        case .imageNeedsCloud:
+            String(localized: "This photo has no text to read on this iPhone. Turn on cloud AI in Settings so Gemini can look at it.")
         case .premiumFeature:
             String(localized: "Pronunciation feedback comes with MindFlow Premium.")
         case .network(let detail):

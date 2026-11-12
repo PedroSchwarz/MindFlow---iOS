@@ -36,9 +36,14 @@ struct OnDeviceProvider: AIProvider {
     func streamText(
         instructions: String,
         history: [ChatTurn],
-        prompt: String
+        prompt: String,
+        attachment: Attachment?
     ) -> AsyncThrowingStream<String, Error> {
-        let fullPrompt = Self.prompt(prompt, after: history)
+        // Its text, kept to about half the budget so history still fits.
+        let withFile = attachment.map {
+            [prompt, $0.describedText(limit: Self.inputBudget / 2)].filter { !$0.isEmpty }.joined(separator: "\n\n")
+        } ?? prompt
+        let fullPrompt = Self.prompt(withFile, after: history)
         return AsyncThrowingStream { continuation in
             let task = Task {
                 do {

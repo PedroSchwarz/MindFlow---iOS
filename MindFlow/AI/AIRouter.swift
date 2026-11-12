@@ -91,8 +91,16 @@ final class AIRouter {
     }
 
     /// Spends from the free allowance when it picks Gemini without Premium.
-    func provider(for task: AITask, inputLength: Int) throws -> any AIProvider {
+    /// `needsVision` is a photo with no text to read: only Gemini can see it.
+    func provider(for task: AITask, inputLength: Int, needsVision: Bool = false) throws -> any AIProvider {
         refreshStatus()
+        if needsVision {
+            guard allowsCloud, let cloud else { throw AIError.imageNeedsCloud }
+            if hasPremium { return cloud }
+            guard allowance.remaining > 0 else { throw AIError.needsPremium }
+            allowance.consume()
+            return cloud
+        }
         let isOnDeviceAvailable = onDeviceStatus == .available
         let fitsOnDevice = isOnDeviceAvailable && inputLength <= OnDeviceProvider.inputBudget
         let cloud = allowsCloud ? self.cloud : nil

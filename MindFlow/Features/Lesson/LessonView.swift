@@ -1,3 +1,4 @@
+import PDFKit
 import SwiftData
 import SwiftUI
 
@@ -7,6 +8,7 @@ struct LessonView: View {
 
     @State private var model: LessonViewModel
     @State private var followUp = ""
+    @State private var followUpFile: Attachment?
     @State private var showsQuiz = false
     @State private var scroll = ScrollPosition()
     @State private var practicePhrase: PracticePhrase?
@@ -69,11 +71,13 @@ struct LessonView: View {
         .safeAreaInset(edge: .bottom) {
             ComposeBar(
                 text: $followUp,
+                attachment: $followUpFile,
                 placeholder: "Ask a follow-up",
                 isBusy: model.isGenerating
             ) {
-                model.send(followUp, router: router, context: modelContext)
+                model.send(followUp, attachment: followUpFile, router: router, context: modelContext)
                 followUp = ""
+                followUpFile = nil
             }
         }
         .fullScreenCover(isPresented: $showsQuiz) {
@@ -117,19 +121,31 @@ private struct MessageView: View {
     var body: some View {
         switch message.role {
         case .user where isFirst:
-            Text(message.text)
-                .font(.largeTitle.bold())
-                .fontDesign(.serif)
-                .textSelection(.enabled)
-        case .user:
-            HStack {
-                Spacer(minLength: 48)
-                Text(message.text)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 11)
-                    .background(.tint.opacity(0.14), in: .rect(cornerRadius: 20))
+            VStack(alignment: .leading, spacing: 16) {
+                if let attachment = message.attachment {
+                    AttachmentPreview(attachment: attachment)
+                }
+                // A file sent alone shows the title the answer gave it.
+                Text(message.text.isEmpty ? (message.conversation?.title ?? "") : message.text)
+                    .font(.largeTitle.bold())
+                    .fontDesign(.serif)
                     .textSelection(.enabled)
             }
+        case .user:
+            VStack(alignment: .trailing, spacing: 8) {
+                if let attachment = message.attachment {
+                    AttachmentPreview(attachment: attachment, maxHeight: 160)
+                }
+                if !message.text.isEmpty {
+                    Text(message.text)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 11)
+                        .background(.tint.opacity(0.14), in: .rect(cornerRadius: 20))
+                        .textSelection(.enabled)
+                }
+            }
+            .padding(.leading, 48)
+            .frame(maxWidth: .infinity, alignment: .trailing)
         case .model:
             VStack(alignment: .leading, spacing: 12) {
                 MarkdownView(text: message.text)
@@ -139,6 +155,84 @@ private struct MessageView: View {
             }
         }
     }
+}
+
+/// A sent photo, or a document card; tapping opens it full screen.
+private struct AttachmentPreview: View {
+    let attachment: Attachment
+    var maxHeight: CGFloat = 260
+    @State private var showsFile = false
+
+    var body: some View {
+        Button { showsFile = true } label: {
+            if attachment.kind == .image, let image = UIImage(data: attachment.data) {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxHeight: maxHeight)
+                    .clipShape(.rect(cornerRadius: 18))
+            } else {
+                HStack(spacing: 12) {
+                    AttachmentThumbnail(attachment: attachment, size: 40)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(attachment.name).font(.subheadline.weight(.semibold)).lineLimit(2)
+                        Text("PDF").font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                .padding(12)
+                .background(.fill.quinary, in: .rect(cornerRadius: 16))
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(attachment.kind == .image ? Text("Attached photo") : Text("Attached document \(attachment.name)"))
+        .fullScreenCover(isPresented: $showsFile) {
+            AttachmentViewer(attachment: attachment)
+        }
+    }
+}
+
+/// The photo zoomable, or the PDF, full screen.
+private struct AttachmentViewer: View {
+    let attachment: Attachment
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if attachment.kind == .image, let image = UIImage(data: attachment.data) {
+                    ScrollView([.horizontal, .vertical]) {
+                        Image(uiImage: image)
+                            .resizable()
+                            .scaledToFit()
+                            .containerRelativeFrame([.horizontal, .vertical])
+                    }
+                } else {
+                    PDFPreview(data: attachment.data)
+                        .ignoresSafeArea(edges: .bottom)
+                }
+            }
+            .navigationTitle(attachment.name)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button(role: .close) { dismiss() }
+                }
+            }
+        }
+    }
+}
+
+private struct PDFPreview: UIViewRepresentable {
+    let data: Data
+
+    func makeUIView(context: Context) -> PDFView {
+        let view = PDFView()
+        view.autoScales = true
+        view.document = PDFDocument(data: data)
+        return view
+    }
+
+    func updateUIView(_ view: PDFView, context: Context) {}
 }
 
 private struct StreamingAnswer: View {

@@ -24,12 +24,21 @@ struct GeminiProvider: AIProvider {
     func streamText(
         instructions: String,
         history: [ChatTurn],
-        prompt: String
+        prompt: String,
+        attachment: Attachment?
     ) -> AsyncThrowingStream<String, Error> {
         let model = model(instructions: instructions)
+        var parts: [any Part] = [TextPart(prompt)]
+        if let attachment {
+            parts.append(InlineDataPart(data: attachment.data, mimeType: attachment.mimeType))
+        }
         let contents = history.map { turn in
-            ModelContent(role: turn.role == .user ? "user" : "model", parts: turn.text)
-        } + [ModelContent(role: "user", parts: prompt)]
+            var turnParts: [any Part] = [TextPart(turn.text)]
+            if let file = turn.attachment {
+                turnParts.append(InlineDataPart(data: file.data, mimeType: file.mimeType))
+            }
+            return ModelContent(role: turn.role == .user ? "user" : "model", parts: turnParts)
+        } + [ModelContent(role: "user", parts: parts)]
 
         return AsyncThrowingStream { continuation in
             let task = Task {

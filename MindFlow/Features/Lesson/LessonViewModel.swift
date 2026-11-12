@@ -32,10 +32,11 @@ final class LessonViewModel {
         generate(router: router, context: context)
     }
 
-    func send(_ text: String, router: AIRouter, context: ModelContext) {
+    func send(_ text: String, attachment: Attachment? = nil, router: AIRouter, context: ModelContext) {
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty, !isGenerating else { return }
+        guard !text.isEmpty || attachment != nil, !isGenerating else { return }
         let message = Message(role: .user, text: text)
+        message.attachment = attachment
         message.conversation = conversation
         context.insert(message)
         conversation.updatedAt = .now
@@ -52,16 +53,25 @@ final class LessonViewModel {
         let messages = conversation.orderedMessages
         guard let question = messages.last, question.role == .user else { return }
         let history = messages.dropLast().map {
-            ChatTurn(role: $0.role == .user ? .user : .model, text: $0.text)
+            ChatTurn(role: $0.role == .user ? .user : .model, text: $0.textWithAttachment, attachment: $0.attachment)
         }
         let isFollowUp = !history.isEmpty
-        let inputLength = messages.reduce(0) { $0 + $1.text.count }
+        let inputLength = messages.reduce(0) { $0 + $1.textWithAttachment.count }
+        let attachment = question.attachment
+        // A file sent with nothing typed still needs a question.
+        // Its opening heading becomes the conversation's title.
+        let prompt = question.text.isEmpty
+            ? (attachment?.kind == .pdf ? "Teach me what this document is about." : "Teach me about what's in this photo.")
+                + " Start with a level-1 Markdown heading naming its subject in a few words."
+            : question.text
 
         let provider: any AIProvider
         do {
             provider = try router.provider(
                 for: isFollowUp ? .followUp : .answer(conversation.mode),
-                inputLength: inputLength
+                inputLength: inputLength,
+                // A conversation about a picture keeps needing eyes on it.
+                needsVision: messages.contains { $0.attachment?.needsVision == true }
             )
         } catch {
             self.error = error as? AIError ?? .network(error.localizedDescription)
@@ -87,7 +97,8 @@ final class LessonViewModel {
                 for try await partial in provider.streamText(
                     instructions: instructions,
                     history: Array(history),
-                    prompt: question.text
+                    prompt: prompt,
+                    attachment: attachment
                 ) {
                     answer = partial
                     streamingText = partial
@@ -100,6 +111,7 @@ final class LessonViewModel {
                 reply.conversation = conversation
                 context.insert(reply)
                 conversation.updatedAt = .now
+                conversation.takeTitle(from: reply.text)
             } catch is CancellationError {
                 // Left the lesson: the question stays, ready to be answered.
             } catch {

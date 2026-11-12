@@ -42,6 +42,18 @@ interests; `TopicCatalog` makes them visible to `Topic.find` everywhere. Four
 starter questions for Home are written when one is made: on device, or
 Gemini with Premium, never from the free cloud allowance.
 
+## Attachments
+
+A photo (camera or library) or a PDF can go with any question or follow-up,
+or alone to start a lesson about it. Its text is read on the device (Vision
+for photos, PDFKit for PDFs) and given to the on-device model; Gemini also
+gets the file itself, and earlier files ride along in follow-ups. A photo with
+almost no text is a picture only Gemini can see, so that conversation goes to
+Gemini (from the free allowance without Premium). Photos are scaled to
+1600 px JPEG; files are stored with the message (external storage, synced as
+CloudKit assets). A lesson started from a file alone is named by the first
+answer's heading.
+
 ## Paths
 
 A learner names a goal, a level and optionally a topic, and a model plans 3

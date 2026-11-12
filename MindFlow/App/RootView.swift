@@ -73,5 +73,6 @@ private struct ComingSoonView: View {
     RootView()
         .environment(AIRouter(cloud: nil))
         .environment(ProfileStore(defaults: UserDefaults(suiteName: "preview")!, cloud: nil))
+        .environment(SubscriptionStore(listen: false))
         .modelContainer(for: [Conversation.self, Message.self], inMemory: true)
 }

@@ -5,64 +5,140 @@ import Testing
 @Suite struct AIRouterTests {
     private func router(
         onDevice: OnDeviceProvider.Status,
+        premium: Bool = false,
+        allowsCloud: Bool = true,
         cloudConfigured: Bool = true,
-        allowsCloud: Bool
+        freeLeft: Int = CloudAllowance.monthlyLimit
     ) -> AIRouter {
-        let suite = "AIRouterTests-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: "AIRouterTests-\(UUID().uuidString)")!
+        let allowance = CloudAllowance(defaults: defaults)
+        for _ in 0..<(CloudAllowance.monthlyLimit - freeLeft) { allowance.consume() }
         let router = AIRouter(
             cloud: cloudConfigured ? GeminiProvider(apiKey: "test", model: "test") : nil,
-            defaults: UserDefaults(suiteName: suite)!,
+            defaults: defaults,
+            allowance: allowance,
             onDeviceStatus: { onDevice }
         )
+        router.hasPremium = premium
         router.allowsCloud = allowsCloud
         return router
     }
 
-    @Test func lessonsGoToGeminiWhenCloudIsAllowed() throws {
-        let provider = try router(onDevice: .available, allowsCloud: true)
-            .provider(for: .answer(.student), inputLength: 100)
+    @Test func cloudIsAllowedByDefault() {
+        let router = AIRouter(
+            cloud: nil,
+            defaults: UserDefaults(suiteName: "AIRouterTests-\(UUID().uuidString)")!,
+            onDeviceStatus: { .available }
+        )
+        #expect(router.allowsCloud)
+    }
+
+    // MARK: Premium
+
+    @Test func premiumLessonsGoToGemini() throws {
+        let provider = try router(onDevice: .available, premium: true).provider(for: .answer(.student), inputLength: 100)
         #expect(provider.kind == .cloud)
     }
 
-    @Test func lessonsStayOnDeviceWhenCloudIsOff() throws {
-        let provider = try router(onDevice: .available, allowsCloud: false)
-            .provider(for: .answer(.student), inputLength: 100)
-        #expect(provider.kind == .onDevice)
-    }
-
     @Test(arguments: [AITask.quiz, .explain, .followUp, .answer(.quick)])
-    func everythingElseStaysOnDevice(task: AITask) throws {
-        let provider = try router(onDevice: .available, allowsCloud: true)
-            .provider(for: task, inputLength: 100)
+    func premiumKeepsEverythingElseOnDevice(task: AITask) throws {
+        let provider = try router(onDevice: .available, premium: true).provider(for: task, inputLength: 100)
         #expect(provider.kind == .onDevice)
     }
 
-    @Test func longInputGoesToGeminiWhenAllowed() throws {
-        let provider = try router(onDevice: .available, allowsCloud: true)
+    @Test func premiumSendsLongInputToGemini() throws {
+        let provider = try router(onDevice: .available, premium: true)
             .provider(for: .quiz, inputLength: OnDeviceProvider.inputBudget + 1)
         #expect(provider.kind == .cloud)
     }
 
-    @Test func longInputStaysOnDeviceWhenCloudIsOff() throws {
-        let provider = try router(onDevice: .available, allowsCloud: false)
+    @Test func premiumWithoutAppleIntelligenceUsesGeminiWithoutSpending() throws {
+        let router = router(onDevice: .deviceNotEligible, premium: true)
+        #expect(try router.provider(for: .quiz, inputLength: 100).kind == .cloud)
+        #expect(router.allowance.remaining == CloudAllowance.monthlyLimit)
+    }
+
+    @Test func premiumRespectsCloudBeingOff() throws {
+        let provider = try router(onDevice: .available, premium: true, allowsCloud: false)
+            .provider(for: .answer(.expert), inputLength: 100)
+        #expect(provider.kind == .onDevice)
+    }
+
+    // MARK: Free
+
+    @Test func freeLessonsStayOnDevice() throws {
+        let router = router(onDevice: .available)
+        #expect(try router.provider(for: .answer(.student), inputLength: 100).kind == .onDevice)
+        #expect(router.allowance.remaining == CloudAllowance.monthlyLimit)
+    }
+
+    @Test func freeLongInputStaysOnDevice() throws {
+        let provider = try router(onDevice: .available)
             .provider(for: .followUp, inputLength: OnDeviceProvider.inputBudget * 3)
-        #expect(provider.kind == .onDevice, "it trims history rather than failing")
+        #expect(provider.kind == .onDevice, "it trims history rather than spending cloud answers")
     }
 
-    @Test func fallsBackToGeminiWithoutAppleIntelligence() throws {
-        let provider = try router(onDevice: .deviceNotEligible, allowsCloud: true)
-            .provider(for: .quiz, inputLength: 100)
-        #expect(provider.kind == .cloud)
+    @Test func freeWithoutAppleIntelligenceSpendsTheAllowance() throws {
+        let router = router(onDevice: .deviceNotEligible)
+        #expect(try router.provider(for: .quiz, inputLength: 100).kind == .cloud)
+        #expect(router.allowance.remaining == CloudAllowance.monthlyLimit - 1)
     }
 
-    @Test func failsWhenNoModelCanTakeIt() {
+    @Test func freeAllowanceUsedUpNeedsPremium() {
+        #expect(throws: AIError.needsPremium) {
+            try router(onDevice: .deviceNotEligible, freeLeft: 0).provider(for: .quiz, inputLength: 100)
+        }
+    }
+
+    // MARK: Nothing can take it
+
+    @Test func failsWhenCloudIsOffOrMissing() {
         #expect(throws: AIError.unavailable) {
-            try router(onDevice: .appleIntelligenceOff, allowsCloud: false)
-                .provider(for: .quiz, inputLength: 100)
+            try router(onDevice: .appleIntelligenceOff, allowsCloud: false).provider(for: .quiz, inputLength: 100)
         }
         #expect(throws: AIError.unavailable) {
-            try router(onDevice: .deviceNotEligible, cloudConfigured: false, allowsCloud: true)
+            try router(onDevice: .deviceNotEligible, premium: true, cloudConfigured: false)
                 .provider(for: .answer(.expert), inputLength: 100)
         }
+    }
+}
+
+@Suite struct CloudAllowanceTests {
+    final class Clock {
+        var now: Date
+        init(_ now: Date) { self.now = now }
+    }
+
+    private let calendar = Calendar(identifier: .gregorian)
+
+    private func date(_ year: Int, _ month: Int, _ day: Int) -> Date {
+        calendar.date(from: DateComponents(year: year, month: month, day: day))!
+    }
+
+    @Test func countsDownAndPersists() {
+        let defaults = UserDefaults(suiteName: "CloudAllowanceTests-\(UUID().uuidString)")!
+        let clock = Clock(date(2026, 11, 3))
+        let allowance = CloudAllowance(defaults: defaults, now: { clock.now }, calendar: calendar)
+
+        allowance.consume()
+        allowance.consume()
+
+        #expect(allowance.remaining == CloudAllowance.monthlyLimit - 2)
+        let reopened = CloudAllowance(defaults: defaults, now: { clock.now }, calendar: calendar)
+        #expect(reopened.remaining == CloudAllowance.monthlyLimit - 2)
+    }
+
+    @Test func startsOverInANewMonth() {
+        let defaults = UserDefaults(suiteName: "CloudAllowanceTests-\(UUID().uuidString)")!
+        let clock = Clock(date(2026, 11, 30))
+        let allowance = CloudAllowance(defaults: defaults, now: { clock.now }, calendar: calendar)
+        for _ in 0..<CloudAllowance.monthlyLimit { allowance.consume() }
+        #expect(allowance.remaining == 0)
+
+        clock.now = date(2026, 12, 1)
+        #expect(allowance.remaining == CloudAllowance.monthlyLimit)
+
+        allowance.consume()
+        #expect(allowance.remaining == CloudAllowance.monthlyLimit - 1)
     }
 }

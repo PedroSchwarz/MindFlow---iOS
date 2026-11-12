@@ -1,9 +1,14 @@
+import StoreKit
 import SwiftUI
 
 struct SettingsView: View {
     @Environment(AIRouter.self) private var router
     @Environment(ProfileStore.self) private var profile
+    @Environment(SubscriptionStore.self) private var subscriptions
     @Environment(\.dismiss) private var dismiss
+
+    @State private var showsPaywall = false
+    @State private var showsManageSubscription = false
 
     var body: some View {
         @Bindable var router = router
@@ -27,6 +32,26 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    if subscriptions.hasPremium {
+                        Label("MindFlow Premium is active", systemImage: "checkmark.seal.fill")
+                            .foregroundStyle(.tint)
+                        Button("Manage Subscription") { showsManageSubscription = true }
+                    } else {
+                        Button {
+                            showsPaywall = true
+                        } label: {
+                            Label("Get MindFlow Premium", systemImage: "sparkles")
+                        }
+                    }
+                } header: {
+                    Text("MindFlow Premium")
+                } footer: {
+                    if !subscriptions.hasPremium {
+                        Text("Unlimited lessons by Gemini. Free: \(router.allowance.remaining) of \(CloudAllowance.monthlyLimit) cloud answers left this month.")
+                    }
+                }
+
+                Section {
                     LabeledContent {
                         Text(statusText)
                             .foregroundStyle(router.onDeviceStatus == .available ? .green : .secondary)
@@ -44,7 +69,7 @@ struct SettingsView: View {
                     .disabled(!router.isCloudConfigured)
                 } footer: {
                     if router.isCloudConfigured {
-                        Text("Full lessons, and anything this device can't handle, are sent to Gemini. Only the conversation you're in is sent, and answers show where they were written.")
+                        Text("When on, full lessons and anything this device can't handle go to Gemini. Only the conversation you're in is sent, and answers show where they were written.")
                     } else {
                         Text("Add a Gemini key in Config/Secrets.xcconfig to try cloud AI in development.")
                     }
@@ -54,6 +79,7 @@ struct SettingsView: View {
                 Section("Debug") {
                     Button("Restart onboarding", role: .destructive) {
                         dismiss()
+                        UserDefaults.standard.removeObject(forKey: "premiumOffered")
                         profile.reset()
                     }
                 }
@@ -67,6 +93,8 @@ struct SettingsView: View {
                 }
             }
             .onAppear { router.refreshStatus() }
+            .sheet(isPresented: $showsPaywall) { PaywallView() }
+            .manageSubscriptionsSheet(isPresented: $showsManageSubscription)
         }
         .presentationDetents([.medium, .large])
     }

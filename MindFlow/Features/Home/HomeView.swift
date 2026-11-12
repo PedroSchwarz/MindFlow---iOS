@@ -4,6 +4,7 @@ import SwiftUI
 struct HomeView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(ProfileStore.self) private var profile
+    @Environment(SubscriptionStore.self) private var subscriptions
     @Query(sort: \Conversation.updatedAt, order: .reverse) private var conversations: [Conversation]
 
     @State private var path: [Conversation] = []
@@ -11,6 +12,9 @@ struct HomeView: View {
     @State private var mode: LessonMode = .student
     @State private var selectedTopicID: String?
     @State private var showsSettings = false
+    @State private var showsPaywall = false
+    /// The paywall is offered once, right after onboarding.
+    @AppStorage("premiumOffered") private var premiumOffered = false
     @Namespace private var zoom
 
     /// The topic filter, while it's still one of the learner's interests.
@@ -76,6 +80,16 @@ struct HomeView: View {
             }
             .sheet(isPresented: $showsSettings) {
                 SettingsView()
+            }
+            .sheet(isPresented: $showsPaywall) {
+                PaywallView()
+            }
+            .task {
+                guard !premiumOffered else { return }
+                premiumOffered = true
+                // Let the move from onboarding to Home finish first.
+                try? await Task.sleep(for: .seconds(0.6))
+                if !subscriptions.hasPremium { showsPaywall = true }
             }
         }
     }
@@ -215,5 +229,6 @@ private struct StarterCard: View {
     return HomeView()
         .environment(AIRouter(cloud: nil))
         .environment(profile)
+        .environment(SubscriptionStore(listen: false))
         .modelContainer(for: [Conversation.self, Message.self], inMemory: true)
 }

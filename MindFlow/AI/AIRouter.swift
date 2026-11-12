@@ -9,8 +9,7 @@ enum AITask {
     case explain
 
     /// Writing a lesson from scratch leans on world knowledge, which the
-    /// small on-device model lacks: Gemini takes it when the learner allows
-    /// cloud AI.
+    /// small on-device model lacks: Gemini takes it for Premium learners.
     var prefersCloud: Bool {
         if case .answer(let mode) = self { mode.isLesson } else { false }
     }
@@ -19,17 +18,25 @@ enum AITask {
 /// Picks the model for each request with explicit rules, never by asking a
 /// model whether it needs the cloud.
 ///
-/// 1. Tasks that prefer the cloud go to Gemini when cloud AI is allowed.
+/// 1. With Premium, lessons go to Gemini.
 /// 2. Everything else stays on the device when it's available and the input
-///    fits its context window.
-/// 3. Otherwise Gemini, when allowed; otherwise `AIError.unavailable`.
+///    fits its context window (or, with no Premium, even when it doesn't: it
+///    trims history).
+/// 3. Otherwise Gemini: unlimited with Premium, or from the free monthly
+///    allowance.
+/// 4. Otherwise `AIError.needsPremium`, or `AIError.unavailable` when cloud AI
+///    is off or not configured.
 @Observable
 final class AIRouter {
-    /// Whether requests may leave the device. Stands in for the premium
-    /// entitlement until StoreKit is wired in.
+    /// The learner's choice to let requests leave the device at all.
     var allowsCloud: Bool {
         didSet { defaults.set(allowsCloud, forKey: Self.allowsCloudKey) }
     }
+
+    /// Set from `SubscriptionStore`.
+    var hasPremium = false
+
+    let allowance: CloudAllowance
 
     private(set) var onDeviceStatus: OnDeviceProvider.Status
 
@@ -42,13 +49,15 @@ final class AIRouter {
     init(
         cloud: GeminiProvider? = .fromBundle(),
         defaults: UserDefaults = .standard,
+        allowance: CloudAllowance? = nil,
         onDeviceStatus: @escaping () -> OnDeviceProvider.Status = { OnDeviceProvider.status }
     ) {
         self.cloud = cloud
         self.defaults = defaults
+        self.allowance = allowance ?? CloudAllowance(defaults: defaults)
         self.readOnDeviceStatus = onDeviceStatus
         self.onDeviceStatus = onDeviceStatus()
-        self.allowsCloud = defaults.bool(forKey: Self.allowsCloudKey)
+        self.allowsCloud = defaults.object(forKey: Self.allowsCloudKey) as? Bool ?? true
     }
 
     var isCloudConfigured: Bool { cloud != nil }
@@ -59,18 +68,23 @@ final class AIRouter {
         onDeviceStatus = readOnDeviceStatus()
     }
 
+    /// Spends from the free allowance when it picks Gemini without Premium.
     func provider(for task: AITask, inputLength: Int) throws -> any AIProvider {
         refreshStatus()
+        let isOnDeviceAvailable = onDeviceStatus == .available
+        let fitsOnDevice = isOnDeviceAvailable && inputLength <= OnDeviceProvider.inputBudget
         let cloud = allowsCloud ? self.cloud : nil
-        let onDevice = onDeviceStatus == .available && inputLength <= OnDeviceProvider.inputBudget
-            ? self.onDevice : nil
+        let unlimitedCloud = hasPremium ? cloud : nil
 
-        if task.prefersCloud, let cloud { return cloud }
-        if let onDevice { return onDevice }
-        if let cloud { return cloud }
-        // Too long for one on-device pass but on-device is there: it trims
-        // history to its budget rather than failing.
-        if onDeviceStatus == .available { return self.onDevice }
+        if task.prefersCloud, let unlimitedCloud { return unlimitedCloud }
+        if fitsOnDevice { return onDevice }
+        if let unlimitedCloud { return unlimitedCloud }
+        if isOnDeviceAvailable { return onDevice }
+        if let cloud {
+            guard allowance.remaining > 0 else { throw AIError.needsPremium }
+            allowance.consume()
+            return cloud
+        }
         throw AIError.unavailable
     }
 }

@@ -8,6 +8,7 @@ struct QuizView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(AIRouter.self) private var router
     @State private var model = QuizViewModel()
+    @State private var showsPaywall = false
 
     var body: some View {
         NavigationStack {
@@ -51,11 +52,16 @@ struct QuizView: View {
             } description: {
                 Text(error.localizedDescription)
             } actions: {
+                if error == .needsPremium {
+                    Button("Get MindFlow Premium") { showsPaywall = true }
+                        .buttonStyle(.borderedProminent)
+                }
                 Button("Try again") {
                     Task { await model.load(conversation: conversation, router: router) }
                 }
-                .buttonStyle(.glassProminent)
+                .buttonStyle(.bordered)
             }
+            .sheet(isPresented: $showsPaywall) { PaywallView() }
 
         case .question(let index):
             QuestionPage(

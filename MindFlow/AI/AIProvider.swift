@@ -30,6 +30,8 @@ enum AIError: LocalizedError, Equatable {
     /// No model can take the request: on-device AI is unavailable and cloud
     /// AI is off or not configured.
     case unavailable
+    /// The free cloud answers for this month are used up.
+    case needsPremium
     /// The model withheld the answer (safety, recitation…).
     case blocked
     case emptyAnswer
@@ -39,7 +41,9 @@ enum AIError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .unavailable:
-            String(localized: "On-device AI isn't available here. Turn on cloud AI in Settings to continue.")
+            String(localized: "On-device AI isn't available here, and cloud AI is off. Turn it on in Settings to continue.")
+        case .needsPremium:
+            String(localized: "You've used this month's free cloud answers. MindFlow Premium unlocks unlimited lessons by Gemini.")
         case .blocked:
             String(localized: "This answer was withheld. Try rephrasing the question.")
         case .emptyAnswer:

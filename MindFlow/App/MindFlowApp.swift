@@ -5,6 +5,8 @@ import SwiftUI
 struct MindFlowApp: App {
     @State private var router = AIRouter()
     @State private var profile = ProfileStore()
+    @State private var subscriptions = SubscriptionStore()
+    @Environment(\.scenePhase) private var scenePhase
 
     private let container: ModelContainer = {
         let schema = Schema([Conversation.self, Message.self])
@@ -23,6 +25,13 @@ struct MindFlowApp: App {
             RootView()
                 .environment(router)
                 .environment(profile)
+                .environment(subscriptions)
+                .onChange(of: subscriptions.hasPremium, initial: true) { _, hasPremium in
+                    router.hasPremium = hasPremium
+                }
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .active { Task { await subscriptions.refresh() } }
+                }
         }
         .modelContainer(container)
     }

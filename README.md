@@ -101,6 +101,16 @@ away, right ones come back tomorrow. Grading a card (Again, Hard, Good, Easy)
 schedules it with SM-2, the same rules as the Flutter app; Again brings it
 back in ten minutes. Cards are kept when their conversation is deleted.
 
+## Localization
+
+English, Spanish and Brazilian Portuguese, with the Flutter app's wording, in
+String Catalogs (`MindFlow/Localizable.xcstrings`, `InfoPlist.xcstrings`).
+Counts use automatic grammar agreement (`^[%lld card](inflect: true)`). Models
+answer in the language of the question, so prompts stay in English. After
+adding UI strings, export with `xcodebuild -exportLocalizations -scheme
+MindFlow -exportLanguage es -exportLanguage pt-BR`, translate the new units and
+import them back, or fill them in Xcode's catalog editor.
+
 ## Tests
 
 `MindFlowTests` (Swift Testing) runs with the app scheme: Product → Test, or

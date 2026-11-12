@@ -87,7 +87,7 @@ private struct TopicCard: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
-        .accessibilityHint(topic.isCustom ? Text("Touch and hold to edit or delete") : Text(""))
+        .accessibilityHint(topic.isCustom ? Text("Touch and hold to edit or delete") : Text(verbatim: ""))
     }
 }
 
@@ -210,7 +210,7 @@ struct TopicEditor: View {
                                     .frame(maxWidth: .infinity)
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel(option.rawValue.capitalized)
+                            .accessibilityLabel(Text(option.name))
                             .accessibilityAddTraits(option == color ? .isSelected : [])
                         }
                     }

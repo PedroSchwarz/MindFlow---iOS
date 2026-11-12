@@ -61,6 +61,20 @@ nonisolated enum TopicColor: String, Codable, CaseIterable, Identifiable, Sendab
 
     var id: String { rawValue }
 
+    /// For VoiceOver.
+    var name: LocalizedStringResource {
+        switch self {
+        case .blue: "Blue"
+        case .green: "Green"
+        case .orange: "Orange"
+        case .red: "Red"
+        case .pink: "Pink"
+        case .purple: "Purple"
+        case .yellow: "Yellow"
+        case .teal: "Teal"
+        }
+    }
+
     var color: Color {
         switch self {
         case .blue: .blue

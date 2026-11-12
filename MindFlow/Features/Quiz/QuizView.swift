@@ -230,7 +230,7 @@ private struct OptionButton: View {
         switch state {
         case .correct: Text("Correct answer")
         case .wrong: Text("Your answer, incorrect")
-        default: Text("")
+        default: Text(verbatim: "")
         }
     }
 }

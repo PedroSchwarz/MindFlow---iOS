@@ -237,5 +237,6 @@ private struct StarterCard: View {
         .environment(AIRouter(cloud: nil))
         .environment(profile)
         .environment(SubscriptionStore(listen: false))
+        .environment(ReviewReminders(center: nil))
         .modelContainer(for: AppSchema.models, inMemory: true)
 }

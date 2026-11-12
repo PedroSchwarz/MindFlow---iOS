@@ -6,6 +6,7 @@ struct MindFlowApp: App {
     @State private var router: AIRouter
     @State private var profile = ProfileStore()
     @State private var subscriptions = SubscriptionStore()
+    @State private var reminders = ReviewReminders()
     @Environment(\.scenePhase) private var scenePhase
 
     private let container: ModelContainer = {
@@ -32,6 +33,7 @@ struct MindFlowApp: App {
                 .environment(router)
                 .environment(profile)
                 .environment(subscriptions)
+                .environment(reminders)
                 .onChange(of: subscriptions.hasPremium, initial: true) { _, hasPremium in
                     router.hasPremium = hasPremium
                 }

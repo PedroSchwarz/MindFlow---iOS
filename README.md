@@ -52,6 +52,15 @@ A level is suggested from the latest lesson quizzes, like the Flutter app:
 two or more at 85% step up (unless review cards keep slipping), under 50%
 step down; it can be applied to new lessons in one tap.
 
+## Reminders
+
+Off until the learner turns them on in Settings, or accepts the one-time offer
+after a quiz (which asks for notification permission). Then a local
+notification fires at the chosen time (7 PM by default) on days when cards are
+due, counting all of them. The pending notifications are planned again for the
+next 7 days whenever a card's due date changes, so a reminder never announces
+cards already reviewed. Tapping one opens Review.
+
 ## Review
 
 Every finished quiz turns its questions into cards: missed ones are due right

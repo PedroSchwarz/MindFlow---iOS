@@ -5,6 +5,7 @@ struct SettingsView: View {
     @Environment(AIRouter.self) private var router
     @Environment(ProfileStore.self) private var profile
     @Environment(SubscriptionStore.self) private var subscriptions
+    @Environment(ReviewReminders.self) private var reminders
     @Environment(\.dismiss) private var dismiss
 
     @State private var showsPaywall = false
@@ -51,6 +52,8 @@ struct SettingsView: View {
                     }
                 }
 
+                ReminderSection()
+
                 Section {
                     LabeledContent {
                         Text(statusText)
@@ -93,6 +96,7 @@ struct SettingsView: View {
                 }
             }
             .onAppear { router.refreshStatus() }
+            .task { await reminders.refreshPermission() }
             .sheet(isPresented: $showsPaywall) { PaywallView() }
             .manageSubscriptionsSheet(isPresented: $showsManageSubscription)
         }
@@ -108,6 +112,45 @@ struct SettingsView: View {
         case .unsupportedLanguage: "Language not supported"
         case .unavailable: "Unavailable"
         }
+    }
+}
+
+/// Turns review reminders on or off and sets their time.
+private struct ReminderSection: View {
+    @Environment(ReviewReminders.self) private var reminders
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        Section {
+            Toggle(isOn: Binding(
+                get: { reminders.isEnabled },
+                set: { enabled in Task { await reminders.setEnabled(enabled) } }
+            )) {
+                Label("Review reminders", systemImage: "bell.badge")
+            }
+            if reminders.isEnabled {
+                DatePicker(
+                    "Time",
+                    selection: Binding(
+                        get: { reminders.timeOfDay },
+                        set: { date in Task { await reminders.setTime(date) } }
+                    ),
+                    displayedComponents: .hourAndMinute
+                )
+            }
+            if reminders.isDenied {
+                Button("Allow notifications in Settings") {
+                    if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+                        openURL(url)
+                    }
+                }
+            }
+        } footer: {
+            Text(reminders.isDenied
+                 ? "Notifications are off for MindFlow."
+                 : "A nudge on days when cards are due, and only then.")
+        }
+        .animation(.default, value: reminders.isEnabled)
     }
 }
 

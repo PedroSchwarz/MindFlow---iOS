@@ -27,6 +27,7 @@ struct MainTabView: View {
     @State private var selection: AppTab = Self.initialTab
     @Query(sort: \ReviewCard.dueAt) private var cards: [ReviewCard]
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(ReviewReminders.self) private var reminders
 
     /// Read on every render; `scenePhase` re-renders it on returning.
     private var dueCount: Int {
@@ -55,6 +56,23 @@ struct MainTabView: View {
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
+        // Plans reminders again whenever a card's due date changes, so they
+        // never announce cards already reviewed.
+        .task(id: cards.map(\.dueAt)) {
+            await reminders.update(dueDates: cards.map(\.dueAt))
+        }
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active else { return }
+            Task {
+                await reminders.refreshPermission()
+                await reminders.update(dueDates: cards.map(\.dueAt))
+            }
+        }
+        .onChange(of: reminders.openReviewRequested, initial: true) { _, requested in
+            guard requested else { return }
+            selection = .review
+            reminders.openReviewRequested = false
+        }
     }
 
     /// Launch with `-Tab review` (DEBUG) to open on that tab.
@@ -72,5 +90,6 @@ struct MainTabView: View {
         .environment(AIRouter(cloud: nil))
         .environment(ProfileStore(defaults: UserDefaults(suiteName: "preview")!, cloud: nil))
         .environment(SubscriptionStore(listen: false))
+        .environment(ReviewReminders(center: nil))
         .modelContainer(for: AppSchema.models, inMemory: true)
 }

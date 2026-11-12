@@ -261,6 +261,7 @@ private struct ResultPage: View {
                 PathOutcomeView(outcome: pathOutcome)
                     .padding(.top, 8)
             }
+            ReminderOffer()
             Label(
                 total - score == 0
                     ? "Every question is now a card in Review."
@@ -324,5 +325,46 @@ private struct PathOutcomeView: View {
         if outcome.passed, let next = outcome.nextStep { return "Up next: \(next)" }
         if outcome.passed { return "On to the next step." }
         return "Get \(LearningPath.passScore.formatted(.percent)) right to unlock the next step. Reread the lesson and try again."
+    }
+}
+
+/// Offers review reminders right after a quiz added cards: the moment they
+/// make sense. Shown once, while reminders are off.
+private struct ReminderOffer: View {
+    @Environment(ReviewReminders.self) private var reminders
+    @State private var isShown = false
+
+    var body: some View {
+        Group {
+            if isShown {
+                VStack(alignment: .leading, spacing: 12) {
+                    Label("Get a nudge when cards are due?", systemImage: "bell.badge")
+                        .font(.headline)
+                    HStack(spacing: 10) {
+                        Button("Remind me") {
+                            Task {
+                                await reminders.setEnabled(true)
+                                withAnimation { isShown = false }
+                            }
+                        }
+                        .buttonStyle(.glassProminent)
+                        Button("Not now") {
+                            reminders.markOffered()
+                            withAnimation { isShown = false }
+                        }
+                        .buttonStyle(.glass)
+                    }
+                    .font(.subheadline.weight(.semibold))
+                }
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(.fill.quinary, in: .rect(cornerRadius: 18))
+                .transition(.opacity.combined(with: .scale(scale: 0.95)))
+            }
+        }
+        .onAppear {
+            // Decided once, so turning them on doesn't hide the card mid-tap.
+            isShown = reminders.shouldOffer
+        }
     }
 }

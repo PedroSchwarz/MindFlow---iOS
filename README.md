@@ -24,6 +24,19 @@ the learner's own iCloud.
 Source files live in `MindFlow/`, a folder-synced group: add files on disk and
 Xcode picks them up.
 
+Debug launch arguments (Scheme → Run → Arguments):
+
+- `-Tab review` opens on a tab (`home`, `paths`, `review`, `library`, `search`).
+- `-OnboardingStep name` or `-OnboardingStep interests` opens onboarding on a step.
+- `-SeedReviewCards YES` adds three due cards when Review is empty.
+
+## Review
+
+Every finished quiz turns its questions into cards: missed ones are due right
+away, right ones come back tomorrow. Grading a card (Again, Hard, Good, Easy)
+schedules it with SM-2, the same rules as the Flutter app; Again brings it
+back in ten minutes. Cards are kept when their conversation is deleted.
+
 ## Tests
 
 `MindFlowTests` (Swift Testing) runs with the app scheme: Product → Test, or

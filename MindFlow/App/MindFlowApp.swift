@@ -9,7 +9,7 @@ struct MindFlowApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     private let container: ModelContainer = {
-        let schema = Schema([Conversation.self, Message.self])
+        let schema = Schema(AppSchema.models)
         // `.automatic` syncs through the iCloud container in the entitlements
         // when the build is signed with it, and stays local otherwise.
         let configuration = ModelConfiguration(schema: schema, cloudKitDatabase: .automatic)

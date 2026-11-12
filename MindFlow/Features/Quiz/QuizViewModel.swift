@@ -16,6 +16,8 @@ final class QuizViewModel {
     /// The option picked for the current question; `nil` until one is.
     private(set) var selectedIndex: Int?
     private(set) var score = 0
+    /// The option picked per question, `nil` for ones not reached.
+    private(set) var answers: [Int?] = []
 
     func load(conversation: Conversation, router: AIRouter) async {
         phase = .loading
@@ -30,6 +32,7 @@ final class QuizViewModel {
             )
             questions = try QuizQuestion.validated(draft, limit: Prompts.quizLength)
             score = 0
+            answers = Array(repeating: nil, count: questions.count)
             selectedIndex = nil
             phase = .question(index: 0)
         } catch is CancellationError {
@@ -53,8 +56,9 @@ final class QuizViewModel {
     }
 
     func select(_ option: Int) {
-        guard selectedIndex == nil, let current else { return }
+        guard selectedIndex == nil, let current, case .question(let index) = phase else { return }
         selectedIndex = option
+        answers[index] = option
         if option == current.correctIndex { score += 1 }
     }
 
@@ -62,5 +66,11 @@ final class QuizViewModel {
         guard case .question(let index) = phase else { return }
         selectedIndex = nil
         phase = index + 1 < questions.count ? .question(index: index + 1) : .finished
+    }
+
+    /// Review cards for the answered questions, once the quiz is finished.
+    func reviewCards(for conversation: Conversation) -> [ReviewCard] {
+        guard phase == .finished else { return [] }
+        return ReviewCard.cards(from: questions, answers: answers, conversation: conversation)
     }
 }

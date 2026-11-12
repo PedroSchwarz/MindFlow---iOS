@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 /// A focused, full-screen quiz on a conversation. Glass stays on the
@@ -7,6 +8,7 @@ struct QuizView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(AIRouter.self) private var router
+    @Environment(\.modelContext) private var modelContext
     @State private var model = QuizViewModel()
     @State private var showsPaywall = false
 
@@ -28,6 +30,10 @@ struct QuizView: View {
                 }
         }
         .task { await model.load(conversation: conversation, router: router) }
+        .onChange(of: model.phase) { _, phase in
+            guard phase == .finished else { return }
+            for card in model.reviewCards(for: conversation) { modelContext.insert(card) }
+        }
         .sensoryFeedback(trigger: model.selectedIndex) { _, selected in
             guard let selected, let current = model.current else { return nil }
             return selected == current.correctIndex ? .success : .error
@@ -247,6 +253,15 @@ private struct ResultPage: View {
                 .font(.title3)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
+            Label(
+                total - score == 0
+                    ? "Every question is now a card in Review."
+                    : "The questions you missed are ready in Review.",
+                systemImage: "rectangle.stack"
+            )
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+            .padding(.top, 8)
             Spacer()
             Button(action: onDone) {
                 Text("Done")

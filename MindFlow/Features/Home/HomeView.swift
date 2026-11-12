@@ -230,5 +230,5 @@ private struct StarterCard: View {
         .environment(AIRouter(cloud: nil))
         .environment(profile)
         .environment(SubscriptionStore(listen: false))
-        .modelContainer(for: [Conversation.self, Message.self], inMemory: true)
+        .modelContainer(for: AppSchema.models, inMemory: true)
 }

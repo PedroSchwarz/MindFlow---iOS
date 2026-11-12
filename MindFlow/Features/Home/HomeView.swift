@@ -116,17 +116,20 @@ struct HomeView: View {
     /// question crossfades, so nothing slides across the grid.
     private var startersGrid: some View {
         let columns = sizeClass == .regular ? 3 : 2
-        let rows = stride(from: 0, to: starters.count, by: columns).map { start in
-            Array(starters.indices[start..<min(start + columns, starters.count)])
+        // Each starter carries its slot, so a stale row never indexes into
+        // a shorter list (as when the interests are reset).
+        let slots = starters.enumerated().map { StarterSlot(index: $0.offset, starter: $0.element) }
+        let rows = stride(from: 0, to: slots.count, by: columns).map { start in
+            Array(slots[start..<min(start + columns, slots.count)])
         }
         return VStack(alignment: .leading, spacing: 12) {
             Text("What do you want to learn?")
                 .font(.title2.bold())
             Grid(horizontalSpacing: 12, verticalSpacing: 12) {
-                ForEach(rows, id: \.first) { row in
+                ForEach(rows, id: \.first?.index) { row in
                     GridRow {
-                        ForEach(row, id: \.self) { index in
-                            let starter = starters[index]
+                        ForEach(row, id: \.index) { slot in
+                            let starter = slot.starter
                             Button {
                                 start(String(localized: starter.question), topic: starter.topic)
                             } label: {
@@ -237,6 +240,12 @@ private struct TopicFilterBar: View {
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
+}
+
+/// A starter and the place it takes in the grid, which is its identity.
+private struct StarterSlot {
+    let index: Int
+    let starter: Starter
 }
 
 private struct StarterCard: View {

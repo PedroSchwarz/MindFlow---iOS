@@ -112,22 +112,36 @@ struct HomeView: View {
         }
     }
 
+    /// Each card keeps its place when the topic changes and only its
+    /// question crossfades, so nothing slides across the grid.
     private var startersGrid: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        let columns = sizeClass == .regular ? 3 : 2
+        let rows = stride(from: 0, to: starters.count, by: columns).map { start in
+            Array(starters.indices[start..<min(start + columns, starters.count)])
+        }
+        return VStack(alignment: .leading, spacing: 12) {
             Text("What do you want to learn?")
                 .font(.title2.bold())
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: sizeClass == .regular ? 3 : 2), spacing: 12) {
-                ForEach(starters) { starter in
-                    Button {
-                        start(String(localized: starter.question), topic: starter.topic)
-                    } label: {
-                        StarterCard(starter: starter)
+            Grid(horizontalSpacing: 12, verticalSpacing: 12) {
+                ForEach(rows, id: \.first) { row in
+                    GridRow {
+                        ForEach(row, id: \.self) { index in
+                            let starter = starters[index]
+                            Button {
+                                start(String(localized: starter.question), topic: starter.topic)
+                            } label: {
+                                StarterCard(starter: starter)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        // Keeps a short last row's cards the same width.
+                        ForEach(row.count..<columns, id: \.self) { _ in
+                            Color.clear.gridCellUnsizedAxes(.vertical)
+                        }
                     }
-                    .buttonStyle(.plain)
                 }
             }
         }
-        .animation(.smooth, value: starters)
     }
 
     private var recent: some View {
@@ -238,11 +252,16 @@ private struct StarterCard: View {
                 .foregroundStyle(.primary)
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
+        // A new question fades in over the old one, in place.
+        .id(starter.id)
+        .transition(.opacity)
         .padding(16)
-        .frame(minHeight: 112)
+        .frame(maxWidth: .infinity, minHeight: 112, maxHeight: .infinity, alignment: .topLeading)
         .background(.fill.quinary, in: .rect(cornerRadius: 22))
+        .contentShape(.rect(cornerRadius: 22))
     }
 }
 

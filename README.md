@@ -32,6 +32,16 @@ Debug launch arguments (Scheme → Run → Arguments):
 - `-SeedPath YES` adds a four-step path, first step passed, when Paths is empty.
 - `-SeedActivity YES` adds a few days of sample quizzes (once) when Progress opens.
 
+## Topics
+
+Seven built-in topics, plus the learner's own: a name, an SF Symbol and one of
+eight colors, made from the "New topic" card wherever interests are picked
+(onboarding, Settings) and edited or deleted with a long press. They live in
+the profile, so they sync through iCloud key-value storage with the
+interests; `TopicCatalog` makes them visible to `Topic.find` everywhere. Four
+starter questions for Home are written when one is made: on device, or
+Gemini with Premium, never from the free cloud allowance.
+
 ## Paths
 
 A learner names a goal, a level and optionally a topic, and a model plans 3

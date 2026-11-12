@@ -9,9 +9,28 @@ nonisolated struct Topic: Identifiable, Hashable, Sendable {
     let color: Color
     /// Concrete, curious first questions, answerable with a short lesson.
     let starters: [LocalizedStringResource]
+    /// How the model is told about the topic: a built-in one's English id,
+    /// a custom one's name.
+    let promptName: String
+    let isCustom: Bool
 
-    /// How the model is told about the topic: always English.
-    var promptName: String { id }
+    init(
+        id: String,
+        name: LocalizedStringResource,
+        symbol: String,
+        color: Color,
+        starters: [LocalizedStringResource],
+        promptName: String? = nil,
+        isCustom: Bool = false
+    ) {
+        self.id = id
+        self.name = name
+        self.symbol = symbol
+        self.color = color
+        self.starters = starters
+        self.promptName = promptName ?? id
+        self.isCustom = isCustom
+    }
 
     static func == (lhs: Topic, rhs: Topic) -> Bool { lhs.id == rhs.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
@@ -50,16 +69,19 @@ nonisolated extension Topic {
         ),
     ]
 
+    /// The built-in topics, then the learner's own, oldest first.
+    static var all: [Topic] { builtIns + TopicCatalog.customTopics }
+
     /// `nil` for no topic, or one that no longer exists.
     static func find(_ id: String?) -> Topic? {
         guard let id else { return nil }
-        return builtIns.first { $0.id == id }
+        return builtIns.first { $0.id == id } ?? TopicCatalog.customTopics.first { $0.id == id }
     }
 
     /// The topics with these ids, in catalog order, without unknown ones.
     static func ordered(_ ids: some Sequence<String>) -> [Topic] {
         let wanted = Set(ids)
-        return builtIns.filter { wanted.contains($0.id) }
+        return all.filter { wanted.contains($0.id) }
     }
 
     /// Up to `count` starter questions across `topics`, taking each topic's

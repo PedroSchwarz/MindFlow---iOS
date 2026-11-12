@@ -145,7 +145,15 @@ private struct InterestsPage: View {
     @Binding var selection: Set<String>
     let onFinish: () -> Void
 
-    private var allSelected: Bool { selection.count == Topic.builtIns.count }
+    @Environment(ProfileStore.self) private var profile
+
+    /// Every topic, the learner's own included; read through the profile
+    /// so a new one counts at once.
+    private var allIDs: Set<String> {
+        Set(Topic.builtIns.map(\.id) + profile.customTopics.map(\.id))
+    }
+
+    private var allSelected: Bool { selection == allIDs }
 
     var body: some View {
         ScrollView {
@@ -158,7 +166,7 @@ private struct InterestsPage: View {
                 InterestsGrid(selection: $selection)
                 Text(selection.isEmpty
                      ? "Pick at least one to continue."
-                     : "\(selection.count) of \(Topic.builtIns.count) selected")
+                     : "\(selection.count) of \(allIDs.count) selected")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .contentTransition(.numericText())
@@ -178,7 +186,7 @@ private struct InterestsPage: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(allSelected ? "Clear" : "Select All") {
                     withAnimation(.snappy) {
-                        selection = allSelected ? [] : Set(Topic.builtIns.map(\.id))
+                        selection = allSelected ? [] : allIDs
                     }
                 }
             }

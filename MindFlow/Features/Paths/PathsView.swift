@@ -424,7 +424,7 @@ struct NewPathView: View {
 
     private var topics: [Topic] {
         let interests = profile.interests
-        return interests + Topic.builtIns.filter { !interests.contains($0) }
+        return interests + (Topic.builtIns + profile.customTopics.map(\.topic)).filter { !interests.contains($0) }
     }
 
     var body: some View {

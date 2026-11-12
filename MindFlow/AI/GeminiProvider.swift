@@ -62,6 +62,10 @@ struct GeminiProvider: AIProvider {
         try await structured(instructions: instructions, parts: [TextPart(goal)], schema: Self.planSchema, invalid: .invalidPlan)
     }
 
+    func starters(instructions: String, topic: String) async throws -> StartersDraft {
+        try await structured(instructions: instructions, parts: [TextPart(topic)], schema: Self.startersSchema, invalid: .emptyAnswer)
+    }
+
     /// Rates `recording` (WAV) as an attempt at `phrase`. The recording is
     /// sent once and never kept.
     func pronunciation(
@@ -165,6 +169,16 @@ struct GeminiProvider: AIProvider {
         optionalProperties: ["practiceLanguage"],
         propertyOrdering: ["title", "summary", "steps", "practiceLanguage"]
     )
+
+    /// Mirrors `StartersDraft`.
+    private static let startersSchema = Schema.object(properties: [
+        "questions": .array(
+            items: .string(),
+            description: "Concrete, curious questions, each under 60 characters",
+            minItems: CustomTopic.starterCount,
+            maxItems: CustomTopic.starterCount
+        ),
+    ])
 
     /// Mirrors `PronunciationFeedback`.
     private static let pronunciationSchema = Schema.object(

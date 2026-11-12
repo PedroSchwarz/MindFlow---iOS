@@ -2,7 +2,8 @@ import Foundation
 import Testing
 @testable import MindFlow
 
-@Suite struct ProfileStoreTests {
+// Serialized: profiles share the global topic catalog.
+@Suite(.serialized) struct ProfileStoreTests {
     let defaults: UserDefaults
     let cloud = FakeCloudStore()
     let center = NotificationCenter()
@@ -96,6 +97,65 @@ import Testing
         #expect(store.interestIDs == ["health", "movies"])
     }
 
+    // MARK: Custom topics
+
+    @Test func addingATopicPicksItAndSyncsIt() throws {
+        let store = makeStore()
+        store.completeOnboarding(name: "Ana", interestIDs: ["music"])
+        let topic = try #require(store.addTopic(name: "  Coffee   brewing ", symbol: "cup.and.saucer", color: .orange))
+
+        #expect(topic.name == "Coffee brewing")
+        #expect(store.interestIDs == ["music", topic.id], "built-ins first, then custom")
+        #expect(Topic.find(topic.id)?.promptName == "Coffee brewing")
+        #expect(cloud.data(forKey: ProfileStore.Key.customTopics) != nil)
+
+        let reopened = makeStore()
+        #expect(reopened.customTopics.map(\.name) == ["Coffee brewing"])
+        #expect(reopened.interests.map(\.id) == ["music", topic.id])
+    }
+
+    @Test func blankNamesAreIgnored() {
+        let store = makeStore()
+        #expect(store.addTopic(name: "   ", symbol: "book", color: .blue) == nil)
+        #expect(store.customTopics.isEmpty)
+    }
+
+    @Test func renamingDropsStartersWrittenForTheOldName() throws {
+        let store = makeStore()
+        let topic = try #require(store.addTopic(name: "Coffee", symbol: "cup.and.saucer", color: .orange))
+        store.setStarters(["Why is espresso bitter?"], for: topic.id, name: "Coffee")
+        #expect(store.customTopics.first?.starters == ["Why is espresso bitter?"])
+
+        store.updateTopic(topic.id, name: "Coffee", symbol: "leaf", color: .green)
+        #expect(store.customTopics.first?.starters.count == 1, "same name keeps them")
+
+        store.updateTopic(topic.id, name: "Tea", symbol: "leaf", color: .green)
+        #expect(store.customTopics.first?.starters.isEmpty == true)
+        store.setStarters(["Late answer for Coffee"], for: topic.id, name: "Coffee")
+        #expect(store.customTopics.first?.starters.isEmpty == true, "starters for an old name are dropped")
+    }
+
+    @Test func deletingATopicUnpicksIt() throws {
+        let store = makeStore()
+        store.completeOnboarding(name: "Ana", interestIDs: ["music"])
+        let topic = try #require(store.addTopic(name: "Coffee", symbol: "cup.and.saucer", color: .orange))
+        store.deleteTopic(topic.id)
+        #expect(store.customTopics.isEmpty)
+        #expect(store.interestIDs == ["music"])
+        #expect(Topic.find(topic.id) == nil)
+    }
+
+    @Test func customTopicsArriveFromICloud() throws {
+        let other = makeStore()
+        other.completeOnboarding(name: "Ana", interestIDs: ["music"])
+        let topic = try #require(other.addTopic(name: "Coffee", symbol: "cup.and.saucer", color: .orange))
+
+        let suite = "ProfileStoreTests-\(UUID().uuidString)"
+        let fresh = ProfileStore(defaults: UserDefaults(suiteName: suite)!, cloud: cloud, notificationCenter: center)
+        #expect(fresh.customTopics.map(\.id) == [topic.id])
+        #expect(fresh.interests.map(\.id) == ["music", topic.id])
+    }
+
     @Test func resetClearsBothStores() {
         let store = makeStore()
         store.completeOnboarding(name: "Ada", interestIDs: ["health"])
@@ -113,6 +173,7 @@ final class FakeCloudStore: CloudKeyValueStore {
 
     func string(forKey key: String) -> String? { values[key] as? String }
     func array(forKey key: String) -> [Any]? { values[key] as? [Any] }
+    func data(forKey key: String) -> Data? { values[key] as? Data }
     func bool(forKey key: String) -> Bool { values[key] as? Bool ?? false }
     func set(_ value: Any?, forKey key: String) { values[key] = value }
     func removeObject(forKey key: String) { values[key] = nil }

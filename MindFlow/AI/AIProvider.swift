@@ -26,6 +26,8 @@ protocol AIProvider {
     func quiz(instructions: String, transcript: String) async throws -> QuizDraft
 
     func plan(instructions: String, goal: String) async throws -> PathPlanDraft
+
+    func starters(instructions: String, topic: String) async throws -> StartersDraft
 }
 
 enum AIError: LocalizedError, Equatable {

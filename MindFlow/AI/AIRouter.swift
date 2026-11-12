@@ -8,6 +8,7 @@ enum AITask {
     case quiz
     case explain
     case plan
+    case starters
 
     /// Writing a lesson or planning a path from scratch leans on world
     /// knowledge, which the small on-device model lacks: Gemini takes them
@@ -72,6 +73,13 @@ final class AIRouter {
     /// Apple Intelligence be turned on, while the app runs.
     func refreshStatus() {
         onDeviceStatus = readOnDeviceStatus()
+    }
+
+    /// Starters cost nothing to skip, so they never spend the free cloud
+    /// allowance: on device, or Gemini with Premium.
+    var canWriteStartersForFree: Bool {
+        refreshStatus()
+        return onDeviceStatus == .available || (hasPremium && allowsCloud && cloud != nil)
     }
 
     /// Gemini for pronunciation feedback, which only it can hear: Premium

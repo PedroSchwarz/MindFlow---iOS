@@ -50,6 +50,13 @@ enum Prompts {
             + "accents, never transliterated."
     }
 
+    static func starters(languageCode: String) -> String {
+        "You suggest first questions for a learning app. The learner gives a topic they are "
+            + "interested in. Write \(CustomTopic.starterCount) questions about it that make a good first "
+            + "lesson: concrete, curious, each under 60 characters, written as the learner would ask "
+            + "them. Write them in the language whose code is \"\(languageCode)\"."
+    }
+
     static func pronunciation(_ language: PracticeLanguage, explainIn: String) -> String {
         "You are a friendly but honest pronunciation coach. The learner is practicing "
             + "\(language.nativeName) (\(language.tag)) and recorded themselves saying the target phrase. "

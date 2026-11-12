@@ -48,6 +48,7 @@ struct PathsView: View {
                     }
                 }
             }
+            .readableWidth()
             .navigationTitle("Paths")
             .toolbar {
                 if !paths.isEmpty {
@@ -173,6 +174,7 @@ struct PathDetailView: View {
             }
             .padding(20)
         }
+        .readableWidth()
         .navigationTitle(path.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

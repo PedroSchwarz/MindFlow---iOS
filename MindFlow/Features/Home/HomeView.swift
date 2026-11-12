@@ -5,6 +5,7 @@ struct HomeView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(ProfileStore.self) private var profile
     @Environment(SubscriptionStore.self) private var subscriptions
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @Query(sort: \Conversation.updatedAt, order: .reverse) private var conversations: [Conversation]
 
     @State private var path: [Conversation] = []
@@ -32,7 +33,8 @@ struct HomeView: View {
     }
 
     private var starters: [Starter] {
-        Topic.starters(for: selectedTopic.map { [$0] } ?? profile.interests)
+        // A row of three on iPad, two by two on iPhone.
+        Topic.starters(for: selectedTopic.map { [$0] } ?? profile.interests, count: sizeClass == .regular ? 6 : 4)
     }
 
     var body: some View {
@@ -60,6 +62,7 @@ struct HomeView: View {
                 }
             }
             .listStyle(.plain)
+            .readableWidth(960)
             .scrollContentBackground(.hidden)
             .navigationTitle(profile.displayName.isEmpty ? "MindFlow" : "Hi, \(profile.displayName)")
             .toolbar {
@@ -107,7 +110,7 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("What do you want to learn?")
                 .font(.title2.bold())
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: sizeClass == .regular ? 3 : 2), spacing: 12) {
                 ForEach(starters) { starter in
                     Button {
                         start(String(localized: starter.question), topic: starter.topic)

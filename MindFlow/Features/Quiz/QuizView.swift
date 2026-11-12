@@ -16,6 +16,7 @@ struct QuizView: View {
     var body: some View {
         NavigationStack {
             content
+                .readableWidth()
                 .navigationTitle("Quiz")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -147,6 +148,7 @@ private struct QuestionPage: View {
                 .controlSize(.large)
                 .padding(.horizontal, 20)
                 .padding(.bottom, 8)
+                .readableBar()
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
@@ -282,6 +284,7 @@ private struct ResultPage: View {
             .controlSize(.large)
         }
         .padding(20)
+        .readableBar()
         .sensoryFeedback(.success, trigger: true)
     }
 }

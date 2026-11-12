@@ -62,7 +62,7 @@ struct SettingsView: View {
                         Label("On-device AI", systemImage: "iphone")
                     }
                 } footer: {
-                    Text("Quizzes, explanations and quick answers are written on this iPhone. Nothing leaves it.")
+                    Text("Quizzes, explanations and quick answers are written on this device. Nothing leaves it.")
                 }
 
                 Section {

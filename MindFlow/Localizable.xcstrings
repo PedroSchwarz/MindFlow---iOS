@@ -1970,18 +1970,18 @@
         }
       }
     },
-    "Lessons are written on your iPhone whenever possible, and sync only through your iCloud." : {
+    "Lessons are written on your device whenever possible, and sync only through your iCloud." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las lecciones se escriben en tu iPhone siempre que se puede y solo se sincronizan con tu iCloud."
+            "value" : "Las lecciones se escriben en tu dispositivo siempre que se puede y solo se sincronizan con tu iCloud."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As lições são escritas no seu iPhone sempre que possível e só sincronizam pelo seu iCloud."
+            "value" : "As lições são escritas no seu aparelho sempre que possível e só sincronizam pelo seu iCloud."
           }
         }
       }
@@ -2626,18 +2626,18 @@
         }
       }
     },
-    "On every iPhone" : {
+    "On every device" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En cualquier iPhone"
+            "value" : "En cualquier dispositivo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Em qualquer iPhone"
+            "value" : "Em qualquer aparelho"
           }
         }
       }
@@ -3224,18 +3224,18 @@
         }
       }
     },
-    "Quizzes, explanations and quick answers are written on this iPhone. Nothing leaves it." : {
+    "Quizzes, explanations and quick answers are written on this device. Nothing leaves it." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los cuestionarios, explicaciones y respuestas rápidas se escriben en este iPhone. Nada sale de él."
+            "value" : "Los cuestionarios, explicaciones y respuestas rápidas se escriben en este dispositivo. Nada sale de él."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quizzes, explicações e respostas rápidas são escritos neste iPhone. Nada sai dele."
+            "value" : "Quizzes, explicações e respostas rápidas são escritos neste aparelho. Nada sai dele."
           }
         }
       }
@@ -4020,18 +4020,18 @@
         }
       }
     },
-    "This photo has no text to read on this iPhone. Turn on cloud AI in Settings so Gemini can look at it." : {
+    "This photo has no text to read on this device. Turn on cloud AI in Settings so Gemini can look at it." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta foto no tiene texto que leer en este iPhone. Activa la IA en la nube en Ajustes para que Gemini pueda verla."
+            "value" : "Esta foto no tiene texto que leer en este dispositivo. Activa la IA en la nube en Ajustes para que Gemini pueda verla."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta foto não tem texto para ler neste iPhone. Ative a IA na nuvem nos Ajustes para o Gemini poder vê-la."
+            "value" : "Esta foto não tem texto para ler neste aparelho. Ative a IA na nuvem nos Ajustes para o Gemini poder vê-la."
           }
         }
       }

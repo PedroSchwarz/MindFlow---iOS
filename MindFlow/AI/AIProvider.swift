@@ -67,7 +67,7 @@ enum AIError: LocalizedError, Equatable {
         case .invalidPlan:
             String(localized: "Couldn't plan a path for this goal. Try describing it differently.")
         case .imageNeedsCloud:
-            String(localized: "This photo has no text to read on this iPhone. Turn on cloud AI in Settings so Gemini can look at it.")
+            String(localized: "This photo has no text to read on this device. Turn on cloud AI in Settings so Gemini can look at it.")
         case .premiumFeature:
             String(localized: "Pronunciation feedback comes with MindFlow Premium.")
         case .network(let detail):

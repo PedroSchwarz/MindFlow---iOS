@@ -52,6 +52,7 @@ struct LessonView: View {
             .scrollTargetLayout()
         }
         .scrollPosition($scroll)
+        .readableWidth()
         .navigationTitle(conversation.mode.label)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.hidden, for: .tabBar)

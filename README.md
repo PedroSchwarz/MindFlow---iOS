@@ -101,6 +101,13 @@ away, right ones come back tomorrow. Grading a card (Again, Hard, Good, Easy)
 schedules it with SM-2, the same rules as the Flutter app; Again brings it
 back in ten minutes. Cards are kept when their conversation is deleted.
 
+## iPad
+
+The tab bar becomes a sidebar (`.sidebarAdaptable`). Scroll content stays in a
+centered, readable column (`readableWidth()`, built on content margins, so
+nothing changes on iPhone), and bottom bars match it (`readableBar()`). Home
+shows six starters in rows of three. Copy says "device", not "iPhone".
+
 ## Localization
 
 English, Spanish and Brazilian Portuguese, with the Flutter app's wording, in

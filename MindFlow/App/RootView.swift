@@ -56,6 +56,8 @@ struct MainTabView: View {
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
+        // A sidebar on iPad, which can collapse back to the tab bar.
+        .tabViewStyle(.sidebarAdaptable)
         // Plans reminders again whenever a card's due date changes, so they
         // never announce cards already reviewed.
         .task(id: cards.map(\.dueAt)) {

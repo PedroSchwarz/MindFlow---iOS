@@ -78,7 +78,7 @@ private struct WelcomePage: View {
                     FeatureRow(
                         symbol: "lock.shield",
                         title: "Private by design",
-                        detail: "Lessons are written on your iPhone whenever possible, and sync only through your iCloud."
+                        detail: "Lessons are written on your device whenever possible, and sync only through your iCloud."
                     )
                 }
                 .opacity(appeared ? 1 : 0)

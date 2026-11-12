@@ -84,6 +84,7 @@ struct ComposeBar: View {
         .animation(.smooth(duration: 0.25), value: hasAttachment || isPreparing)
         .padding(.horizontal, 16)
         .padding(.bottom, 8)
+        .readableBar(ReadableWidth.column + 32)
         .photosPicker(isPresented: $showsPhotoPicker, selection: $photoItem, matching: .images)
         .fileImporter(isPresented: $showsFileImporter, allowedContentTypes: [.pdf]) { result in
             if case .success(let url) = result { attachPDF(at: url) }

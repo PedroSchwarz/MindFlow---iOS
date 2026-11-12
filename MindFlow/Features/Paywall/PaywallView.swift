@@ -53,7 +53,7 @@ private struct PaywallHeader: View {
                 )
                 PremiumFeature(
                     symbol: "iphone.gen3",
-                    title: "On every iPhone",
+                    title: "On every device",
                     detail: "Unlimited answers, even where Apple Intelligence isn't available."
                 )
                 PremiumFeature(

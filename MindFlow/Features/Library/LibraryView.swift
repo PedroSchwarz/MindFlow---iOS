@@ -88,5 +88,6 @@ private struct ConversationList: View {
                 }
             }
         }
+        .readableWidth()
     }
 }

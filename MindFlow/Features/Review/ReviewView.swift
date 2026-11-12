@@ -17,6 +17,7 @@ struct ReviewView: View {
     var body: some View {
         NavigationStack {
             content
+                .readableWidth()
                 .navigationTitle("Review")
                 .toolbar {
                     if !cards.isEmpty {
@@ -147,6 +148,7 @@ private struct ReviewSession: View {
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 8)
+            .readableBar()
         }
         .sensoryFeedback(.selection, trigger: isRevealed) { _, revealed in revealed }
         .sensoryFeedback(.impact(weight: .light), trigger: reviewedCount)

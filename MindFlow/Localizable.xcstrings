@@ -20,6 +20,54 @@
         }
       }
     },
+    "Photos and PDFs" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos y PDF"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos e PDFs"
+          }
+        }
+      }
+    },
+    "Photos and PDFs are part of MindFlow Premium" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las fotos y los PDF forman parte de MindFlow Premium"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos e PDFs fazem parte do MindFlow Premium"
+          }
+        }
+      }
+    },
+    "Snap your notes or add a document, and learn from it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotografía tus apuntes o añade un documento, y aprende de ellos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotografe suas anotações ou adicione um documento e aprenda com eles."
+          }
+        }
+      }
+    },
     "·" : {
       "localizations" : {
         "es" : {

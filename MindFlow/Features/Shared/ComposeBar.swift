@@ -15,8 +15,10 @@ struct ComposeBar: View {
     var isBusy = false
     let onSend: () -> Void
 
+    @Environment(SubscriptionStore.self) private var subscriptions
     @FocusState private var isFocused: Bool
     @Namespace private var glass
+    @State private var showsPaywall = false
     @State private var photoItem: PhotosPickerItem?
     @State private var showsPhotoPicker = false
     @State private var showsFileImporter = false
@@ -85,6 +87,7 @@ struct ComposeBar: View {
         .padding(.horizontal, 16)
         .padding(.bottom, 8)
         .readableBar(ReadableWidth.column + 32)
+        .sheet(isPresented: $showsPaywall) { PaywallView() }
         .photosPicker(isPresented: $showsPhotoPicker, selection: $photoItem, matching: .images)
         .fileImporter(isPresented: $showsFileImporter, allowedContentTypes: [.pdf]) { result in
             if case .success(let url) = result { attachPDF(at: url) }
@@ -109,21 +112,42 @@ struct ComposeBar: View {
         }
     }
 
+    /// Photos and PDFs are a Premium feature: without it, the button
+    /// offers Premium instead.
+    @ViewBuilder
     private var attachMenu: some View {
-        Menu {
-            if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                Button("Take Photo", systemImage: "camera") { showsCamera = true }
+        if subscriptions.hasPremium {
+            Menu {
+                if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                    Button("Take Photo", systemImage: "camera") { showsCamera = true }
+                }
+                Button("Photo Library", systemImage: "photo.on.rectangle") { showsPhotoPicker = true }
+                Button("Choose PDF", systemImage: "doc") { showsFileImporter = true }
+            } label: {
+                attachLabel
             }
-            Button("Photo Library", systemImage: "photo.on.rectangle") { showsPhotoPicker = true }
-            Button("Choose PDF", systemImage: "doc") { showsFileImporter = true }
-        } label: {
-            Image(systemName: "paperclip")
-                .font(.body.weight(.medium))
-                .frame(width: 48, height: 48)
+            .glassEffect(.regular.interactive(), in: .circle)
+            .glassEffectID("attach", in: glass)
+            .accessibilityLabel("Attach a photo or PDF")
+        } else {
+            Button {
+                showsPaywall = true
+            } label: {
+                attachLabel
+            }
+            .buttonStyle(.plain)
+            .glassEffect(.regular.interactive(), in: .circle)
+            .glassEffectID("attach", in: glass)
+            .accessibilityLabel("Attach a photo or PDF")
+            .accessibilityHint("Photos and PDFs are part of MindFlow Premium")
         }
-        .glassEffect(.regular.interactive(), in: .circle)
-        .glassEffectID("attach", in: glass)
-        .accessibilityLabel("Attach a photo or PDF")
+    }
+
+    private var attachLabel: some View {
+        Image(systemName: "paperclip")
+            .font(.body.weight(.medium))
+            .frame(width: 48, height: 48)
+            .contentShape(.circle)
     }
 
     private func modeMenu(_ mode: Binding<LessonMode>) -> some View {
@@ -290,4 +314,5 @@ private struct CameraPicker: UIViewControllerRepresentable {
         Color.indigo.opacity(0.2).ignoresSafeArea()
         ComposeBar(text: $text, mode: $mode, attachment: $attachment) {}
     }
+    .environment(SubscriptionStore(listen: false))
 }

@@ -61,6 +61,11 @@ private struct PaywallHeader: View {
                     detail: "Unlimited answers, even where Apple Intelligence isn't available."
                 )
                 PremiumFeature(
+                    symbol: "doc.viewfinder",
+                    title: "Photos and PDFs",
+                    detail: "Snap your notes or add a document, and learn from it."
+                )
+                PremiumFeature(
                     symbol: "waveform",
                     title: "Pronunciation feedback",
                     detail: "In language paths, say a phrase and hear exactly what to work on."

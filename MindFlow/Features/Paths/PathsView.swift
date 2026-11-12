@@ -29,23 +29,25 @@ struct PathsView: View {
                             .controlSize(.large)
                     }
                 } else {
-                    List {
-                        ForEach(paths) { path in
-                            NavigationLink(value: PathsRoute.path(path)) {
-                                PathRow(path: path)
-                            }
-                            .swipeActions {
-                                Button("Delete", systemImage: "trash", role: .destructive) {
-                                    pathToDelete = path
+                    ScrollView {
+                        LazyVStack(spacing: 14) {
+                            ForEach(paths) { path in
+                                NavigationLink(value: PathsRoute.path(path)) {
+                                    PathCard(path: path)
                                 }
-                            }
-                            .contextMenu {
-                                Button("Delete", systemImage: "trash", role: .destructive) {
-                                    pathToDelete = path
+                                .buttonStyle(.plain)
+                                .contextMenu {
+                                    Button("Delete", systemImage: "trash", role: .destructive) {
+                                        pathToDelete = path
+                                    }
                                 }
                             }
                         }
+                        .padding(.horizontal, 16)
+                        .padding(.top, 8)
+                        .padding(.bottom, 24)
                     }
+                    .background(Color(.systemGroupedBackground))
                 }
             }
             .readableWidth()
@@ -109,44 +111,99 @@ struct PathsView: View {
     #endif
 }
 
-private struct PathRow: View {
+/// A path as a card: its topic and title, what it's about, a track with
+/// a segment per step, and the step to take next.
+private struct PathCard: View {
     let path: LearningPath
 
+    private var tint: Color { path.topic?.color ?? .accentColor }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            if let topic = path.topic {
-                Label {
-                    Text(topic.name)
-                } icon: {
-                    Image(systemName: topic.symbol)
+        let steps = path.orderedSteps
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: path.topic?.symbol ?? "map")
+                    .font(.title3)
+                    .foregroundStyle(tint)
+                    .frame(width: 44, height: 44)
+                    .background(tint.opacity(0.15), in: .rect(cornerRadius: 12))
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(path.title)
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+                        .lineLimit(2)
+                    Group {
+                        if let topic = path.topic {
+                            Text("\(Text(topic.name)) · \(Text(path.level.shortLabel))")
+                        } else {
+                            Text(path.level.shortLabel)
+                        }
+                    }
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.secondary)
                 }
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(topic.color)
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .padding(.top, 4)
             }
-            Text(path.title)
-                .font(.headline)
+
             if !path.summary.isEmpty {
                 Text(path.summary)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            ProgressView(value: path.progress)
-                .tint(path.isComplete ? .green : .accentColor)
-                .padding(.top, 2)
-            Group {
-                if path.isComplete {
-                    Label("Complete", systemImage: "flag.checkered")
-                        .foregroundStyle(.green)
-                } else if let next = path.currentStep {
-                    Text("Step \(next.position + 1) of \(path.steps?.count ?? 0): \(next.title)")
+
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 4) {
+                    ForEach(steps) { step in
+                        Capsule()
+                            .fill(segmentStyle(path.status(of: step)))
+                            .frame(height: 6)
+                    }
                 }
+                .accessibilityHidden(true)
+
+                HStack(spacing: 8) {
+                    if path.isComplete {
+                        Label("Complete", systemImage: "flag.checkered")
+                            .foregroundStyle(.green)
+                    } else if let next = path.currentStep {
+                        Label {
+                            Text("Up next: \(next.title)")
+                                .foregroundStyle(.primary)
+                        } icon: {
+                            Image(systemName: "play.circle.fill")
+                                .foregroundStyle(tint)
+                        }
+                    }
+                    Spacer(minLength: 8)
+                    Text("\(path.passedCount) of \(steps.count)")
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                }
+                .font(.footnote.weight(.medium))
+                .lineLimit(1)
             }
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .lineLimit(1)
         }
-        .padding(.vertical, 4)
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 24))
+        .contentShape(.rect(cornerRadius: 24))
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(Text("\(path.passedCount) of \(steps.count) steps passed"))
+    }
+
+    private func segmentStyle(_ status: PathStep.Status) -> AnyShapeStyle {
+        switch status {
+        case .passed: AnyShapeStyle(path.isComplete ? Color.green : tint)
+        case .available: AnyShapeStyle(tint.opacity(0.35))
+        case .locked: AnyShapeStyle(.fill.tertiary)
+        }
     }
 }
 

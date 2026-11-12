@@ -4,210 +4,18 @@
     "" : {
       "shouldTranslate" : false
     },
-    "Any" : {
+    "%@ · %@" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cualquiera"
+            "value" : "%@ · %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Qualquer"
-          }
-        }
-      }
-    },
-    "Create path" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Crear ruta"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Criar trilha"
-          }
-        }
-      }
-    },
-    "For a language you want to speak, lessons mark phrases to hear and say aloud." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Para un idioma que quieres hablar, las lecciones marcan frases para escuchar y decir en voz alta."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Para um idioma que você quer falar, as lições marcam frases para ouvir e dizer em voz alta."
-          }
-        }
-      }
-    },
-    "Lessons are written for this level." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las lecciones se escriben para este nivel."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As lições são escritas para este nível."
-          }
-        }
-      }
-    },
-    "On when the goal is a language" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se activa si el objetivo es un idioma"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ativado quando o objetivo é um idioma"
-          }
-        }
-      }
-    },
-    "Optional. Examples in each lesson come from it." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opcional. Los ejemplos de cada lección vienen de aquí."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opcional. Os exemplos de cada lição vêm daqui."
-          }
-        }
-      }
-    },
-    "Phrases to say aloud in each lesson" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Frases para decir en voz alta en cada lección"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Frases para dizer em voz alta em cada lição"
-          }
-        }
-      }
-    },
-    "Plain words" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Palabras sencillas"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Palavras simples"
-          }
-        }
-      }
-    },
-    "Precise, technical" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preciso y técnico"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preciso e técnico"
-          }
-        }
-      }
-    },
-    "Speak everyday Spanish" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hablar español cotidiano"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Falar espanhol do dia a dia"
-          }
-        }
-      }
-    },
-    "Tell MindFlow what you want to learn. It plans a few steps, each a lesson and a quiz." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuéntale a MindFlow qué quieres aprender. Planifica unos pasos, cada uno con una lección y un quiz."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conte ao MindFlow o que você quer aprender. Ele planeja alguns passos, cada um com uma lição e um quiz."
-          }
-        }
-      }
-    },
-    "Terms and why" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Términos y porqués"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Termos e porquês"
-          }
-        }
-      }
-    },
-    "Understand how the brain learns" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entender cómo aprende el cerebro"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entender como o cérebro aprende"
+            "value" : "%@ · %@"
           }
         }
       }
@@ -551,6 +359,7 @@
       }
     },
     "A skill or subject, in your own words." : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -738,6 +547,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tipo de resposta"
+          }
+        }
+      }
+    },
+    "Any" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cualquiera"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qualquer"
           }
         }
       }
@@ -1287,6 +1112,7 @@
       }
     },
     "Create" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -1298,6 +1124,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Criar"
+          }
+        }
+      }
+    },
+    "Create path" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear ruta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar trilha"
           }
         }
       }
@@ -1622,7 +1464,24 @@
         }
       }
     },
+    "For a language you want to speak, lessons mark phrases to hear and say aloud." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para un idioma que quieres hablar, las lecciones marcan frases para escuchar y decir en voz alta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para um idioma que você quer falar, as lições marcam frases para ouvir e dizer em voz alta."
+          }
+        }
+      }
+    },
     "For a language you want to speak: lessons mark phrases to hear and say aloud. Automatic turns it on when the goal is a language." : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -1799,6 +1658,7 @@
       }
     },
     "Goal" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -2087,6 +1947,7 @@
       }
     },
     "Ideas" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -2263,6 +2124,7 @@
       }
     },
     "Lessons are written for this level, with examples from the topic." : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -2274,6 +2136,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "As lições são escritas para este nível, com exemplos do tema."
+          }
+        }
+      }
+    },
+    "Lessons are written for this level." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las lecciones se escriben para este nivel."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As lições são escritas para este nível."
           }
         }
       }
@@ -2807,6 +2685,7 @@
       }
     },
     "None" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -2966,6 +2845,22 @@
         }
       }
     },
+    "On when the goal is a language" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se activa si el objetivo es un idioma"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ativado quando o objetivo é um idioma"
+          }
+        }
+      }
+    },
     "On-device AI" : {
       "localizations" : {
         "es" : {
@@ -3026,6 +2921,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir lição"
+          }
+        }
+      }
+    },
+    "Optional. Examples in each lesson come from it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opcional. Los ejemplos de cada lección vienen de aquí."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opcional. Os exemplos de cada lição vêm daqui."
           }
         }
       }
@@ -3190,6 +3101,22 @@
         }
       }
     },
+    "Phrases to say aloud in each lesson" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frases para decir en voz alta en cada lección"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frases para dizer em voz alta em cada lição"
+          }
+        }
+      }
+    },
     "Pick a few topics. Lessons and suggestions lean on them, and you can change them anytime." : {
       "localizations" : {
         "es" : {
@@ -3238,6 +3165,22 @@
         }
       }
     },
+    "Plain words" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palabras sencillas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palavras simples"
+          }
+        }
+      }
+    },
     "Planning your path…" : {
       "localizations" : {
         "es" : {
@@ -3282,6 +3225,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Praticar"
+          }
+        }
+      }
+    },
+    "Precise, technical" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preciso y técnico"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preciso e técnico"
           }
         }
       }
@@ -4050,6 +4009,22 @@
         }
       }
     },
+    "Speak everyday Spanish" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hablar español cotidiano"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falar espanhol do dia a dia"
+          }
+        }
+      }
+    },
     "Speaking practice" : {
       "localizations" : {
         "es" : {
@@ -4324,6 +4299,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tecnologia"
+          }
+        }
+      }
+    },
+    "Tell MindFlow what you want to learn. It plans a few steps, each a lesson and a quiz." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuéntale a MindFlow qué quieres aprender. Planifica unos pasos, cada uno con una lección y un quiz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conte ao MindFlow o que você quer aprender. Ele planeja alguns passos, cada um com uma lição e um quiz."
+          }
+        }
+      }
+    },
+    "Terms and why" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Términos y porqués"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termos e porquês"
           }
         }
       }
@@ -4618,6 +4625,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entender como funcionam os investimentos"
+          }
+        }
+      }
+    },
+    "Understand how the brain learns" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entender cómo aprende el cerebro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entender como o cérebro aprende"
           }
         }
       }

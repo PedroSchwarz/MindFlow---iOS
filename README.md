@@ -139,8 +139,7 @@ Every answer shows where it was written.
 ## Before release
 
 - [x] Gemini through Firebase AI Logic with App Check (no key in the app)
-- [ ] Enforce App Check for AI Logic in the Firebase console (not Firestore or Storage: the Flutter app doesn't send tokens)
-- [ ] Revoke the old Gemini key once Flutter iOS users have moved over
+- [ ] Enforce App Check for AI Logic in the Firebase console
 - [ ] Optional: a proxy that checks the StoreKit transaction, so Premium and the free allowance are enforced server-side
 - [x] StoreKit 2 subscription (MindFlow Premium) with a free monthly cloud allowance
 - [x] Premium products in App Store Connect (IDs in `SubscriptionStore.productIDs`; `Config/MindFlow.storekit` is synced from it)
@@ -153,4 +152,3 @@ Every answer shows where it was written.
 - [x] Onboarding (interests), with the profile in `NSUbiquitousKeyValueStore`
 - [x] Custom topics (the Flutter app lets learners make their own)
 - [x] Translations (es, pt-BR) into a String Catalog
-- [ ] One-time import of the Flutter app's Drift database

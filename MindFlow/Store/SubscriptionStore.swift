@@ -45,4 +45,29 @@ final class SubscriptionStore {
         }
         hasPremium = active
     }
+
+    /// How much a plan saves over paying for `months` of a shorter plan, in
+    /// whole percent rounded down, or nil when it saves nothing.
+    nonisolated static func savingsPercent(
+        price: Decimal, months: Int, comparedTo basePrice: Decimal, baseMonths: Int
+    ) -> Int? {
+        guard months > baseMonths, baseMonths > 0, basePrice > 0 else { return nil }
+        let full = basePrice / Decimal(baseMonths) * Decimal(months)
+        var fraction = (full - price) / full * 100
+        var percent = Decimal()
+        NSDecimalRound(&percent, &fraction, 0, .down)
+        let value = NSDecimalNumber(decimal: percent).intValue
+        return value >= 1 ? value : nil
+    }
+}
+
+extension Product.SubscriptionPeriod {
+    /// The period in months, for monthly and yearly plans.
+    nonisolated var months: Int? {
+        switch unit {
+        case .month: value
+        case .year: value * 12
+        default: nil
+        }
+    }
 }

@@ -51,30 +51,36 @@ private struct WelcomePage: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 44) {
-                VStack(spacing: 20) {
+            VStack(alignment: .leading, spacing: 40) {
+                VStack(alignment: .leading, spacing: 18) {
                     Image("Logo")
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 104, height: 104)
+                        .frame(width: 64, height: 64)
                         .accessibilityHidden(true)
-                    Text("Welcome to\n\(Text("MindFlow").foregroundStyle(.tint))")
-                        .font(.largeTitle.bold())
-                        .multilineTextAlignment(.center)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Welcome to\n\(Text("MindFlow").foregroundStyle(.tint))")
+                            .font(.largeTitle.bold())
+                        Text("Learn anything, at your own pace.")
+                            .font(.title3)
+                            .foregroundStyle(.secondary)
+                    }
                 }
-                .padding(.top, 48)
+                .padding(.top, 56)
 
-                VStack(alignment: .leading, spacing: 28) {
+                VStack(alignment: .leading, spacing: 0) {
                     FeatureRow(
                         symbol: "sparkles",
                         title: "Ask anything",
                         detail: "Get a quick answer, or a full lesson at your level."
                     )
+                    Divider().padding(.vertical, 18)
                     FeatureRow(
                         symbol: "checklist",
                         title: "Make it stick",
                         detail: "Lock in what you learned with quizzes and follow-ups."
                     )
+                    Divider().padding(.vertical, 18)
                     FeatureRow(
                         symbol: "lock.shield",
                         title: "Private by design",
@@ -84,9 +90,11 @@ private struct WelcomePage: View {
                 .opacity(appeared ? 1 : 0)
                 .offset(y: appeared ? 0 : 12)
             }
-            .padding(.horizontal, 32)
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 28)
             .padding(.bottom, 24)
-            .frame(maxWidth: 540)
+            .frame(maxWidth: 560)
             .frame(maxWidth: .infinity)
         }
         .scrollBounceBehavior(.basedOnSize)
@@ -245,27 +253,30 @@ private struct PageHeader: View {
     }
 }
 
+/// A small tinted icon beside the title, and the detail below it at the
+/// full width.
 private struct FeatureRow: View {
     let symbol: String
     let title: LocalizedStringKey
     let detail: LocalizedStringKey
 
     var body: some View {
-        HStack(alignment: .top, spacing: 18) {
-            Image(systemName: symbol)
-                .font(.title)
-                .foregroundStyle(.tint)
-                .symbolRenderingMode(.hierarchical)
-                .frame(width: 40)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 12) {
+                Image(systemName: symbol)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.tint)
+                    .frame(width: 30, height: 30)
+                    .background(.tint.opacity(0.12), in: .rect(cornerRadius: 8))
+                    .accessibilityHidden(true)
                 Text(title)
                     .font(.headline)
-                Text(detail)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
             }
+            Text(detail)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
     }

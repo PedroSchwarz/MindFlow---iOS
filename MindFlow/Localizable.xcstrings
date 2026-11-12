@@ -4,6 +4,22 @@
     "" : {
       "shouldTranslate" : false
     },
+    "Learn anything, at your own pace." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprende lo que quieras, a tu ritmo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprenda o que quiser, no seu ritmo."
+          }
+        }
+      }
+    },
     "·" : {
       "localizations" : {
         "es" : {

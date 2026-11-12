@@ -66,6 +66,12 @@ struct PathsView: View {
             .sheet(isPresented: $showsNewPath) {
                 NewPathView { path in route = [.path(path)] }
             }
+            #if DEBUG
+            // Launch with `-ShowNewPath YES` to open the new path sheet.
+            .onAppear {
+                if UserDefaults.standard.bool(forKey: "ShowNewPath") { showsNewPath = true }
+            }
+            #endif
             .deletePathConfirmation(path: $pathToDelete) { path in
                 route.removeAll { $0 == .path(path) }
                 withAnimation { modelContext.delete(path) }
@@ -397,7 +403,8 @@ private extension View {
 // MARK: - New path
 
 /// Asks for a goal, a level and optionally a topic, then has a model plan
-/// the path.
+/// the path. One scrolling page of cards, with the create button always in
+/// reach at the bottom.
 struct NewPathView: View {
     let onCreated: (LearningPath) -> Void
 
@@ -416,13 +423,22 @@ struct NewPathView: View {
     @State private var showsPaywall = false
     @FocusState private var isGoalFocused: Bool
 
-    private static let ideas: [LocalizedStringResource] = [
-        "Understand how investing works",
-        "Learn the basics of photography",
-        "Get comfortable with statistics",
+    private struct Idea: Identifiable {
+        let text: LocalizedStringResource
+        let symbol: String
+        var id: String { text.key }
+    }
+
+    private static let ideas: [Idea] = [
+        Idea(text: "Understand how investing works", symbol: "chart.line.uptrend.xyaxis"),
+        Idea(text: "Learn the basics of photography", symbol: "camera"),
+        Idea(text: "Get comfortable with statistics", symbol: "function"),
+        Idea(text: "Speak everyday Spanish", symbol: "bubble.left.and.text.bubble.right"),
+        Idea(text: "Understand how the brain learns", symbol: "brain"),
     ]
 
     private var trimmedGoal: String { goal.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var canCreate: Bool { !trimmedGoal.isEmpty && !isPlanning }
 
     private var topics: [Topic] {
         let interests = profile.interests
@@ -431,111 +447,224 @@ struct NewPathView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
-                    TextField("What do you want to learn?", text: $goal, axis: .vertical)
-                        .lineLimit(2...5)
-                        .focused($isGoalFocused)
-                        .submitLabel(.done)
-                        .onSubmit(create)
-                } header: {
-                    Text("Goal")
-                } footer: {
-                    Text("A skill or subject, in your own words.")
-                }
-
-                if trimmedGoal.isEmpty {
-                    Section("Ideas") {
-                        ForEach(Self.ideas, id: \.key) { idea in
-                            Button {
-                                goal = String(localized: idea)
-                            } label: {
-                                Label {
-                                    Text(idea).foregroundStyle(.primary)
-                                } icon: {
-                                    Image(systemName: "lightbulb")
-                                }
-                            }
-                        }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 28) {
+                    header
+                    goalSection
+                    levelSection
+                    topicSection
+                    speakingSection
+                    if let error {
+                        errorCard(error)
+                            .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
                 }
-
-                Section {
-                    Picker("Level", selection: $level) {
-                        ForEach(LessonMode.allCases.filter(\.isLesson)) { mode in
-                            Text(mode.shortLabel).tag(mode)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-
-                    Picker("Topic", selection: $topicID) {
-                        Text("None").tag(String?.none)
-                        ForEach(topics) { topic in
-                            Label {
-                                Text(topic.name)
-                            } icon: {
-                                Image(systemName: topic.symbol)
-                            }
-                            .tag(Optional(topic.id))
-                        }
-                    }
-                } footer: {
-                    Text("Lessons are written for this level, with examples from the topic.")
-                }
-
-                Section {
-                    Picker("Speaking practice", selection: $practiceLanguage) {
-                        Text("Automatic").tag(PracticeLanguage?.none)
-                        ForEach(PracticeLanguage.allCases) { language in
-                            Text(verbatim: language.nativeName).tag(Optional(language))
-                        }
-                    }
-                } footer: {
-                    Text("For a language you want to speak: lessons mark phrases to hear and say aloud. Automatic turns it on when the goal is a language.")
-                }
-
-                if let error {
-                    Section {
-                        Label(error.localizedDescription, systemImage: "exclamationmark.triangle")
-                            .foregroundStyle(.secondary)
-                        if error == .needsPremium {
-                            Button("Get MindFlow Premium") { showsPaywall = true }
-                        }
-                    }
-                }
+                .padding(.horizontal, 20)
+                .padding(.top, 4)
+                .padding(.bottom, 24)
+                .frame(maxWidth: 640)
+                .frame(maxWidth: .infinity)
             }
+            .scrollDismissesKeyboard(.interactively)
+            .background(Color(.systemGroupedBackground))
             .disabled(isPlanning)
-            .overlay {
-                if isPlanning {
-                    VStack(spacing: 14) {
-                        ProgressView()
-                            .controlSize(.large)
-                        Text("Planning your path…")
-                            .foregroundStyle(.secondary)
-                    }
-                    .padding(28)
-                    .glassEffect(.regular, in: .rect(cornerRadius: 24))
-                    .transition(.opacity.combined(with: .scale(scale: 0.9)))
-                }
-            }
-            .animation(.smooth, value: isPlanning)
-            .navigationTitle("New path")
+            .safeAreaBar(edge: .bottom) { createButton }
+            .animation(.smooth, value: trimmedGoal.isEmpty)
+            .animation(.smooth, value: error)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(role: .cancel) { dismiss() }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Create", systemImage: "checkmark", role: .confirm, action: create)
-                        .disabled(trimmedGoal.isEmpty || isPlanning)
+                        .disabled(isPlanning)
                 }
             }
             .sheet(isPresented: $showsPaywall) { PaywallView() }
             .onAppear { isGoalFocused = true }
             .interactiveDismissDisabled(isPlanning)
+            .sensoryFeedback(.selection, trigger: level)
+            .sensoryFeedback(.selection, trigger: topicID)
         }
+    }
+
+    // MARK: Sections
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("New path")
+                .font(.largeTitle.bold())
+            Text("Tell MindFlow what you want to learn. It plans a few steps, each a lesson and a quiz.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var goalSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            TextField("What do you want to learn?", text: $goal, axis: .vertical)
+                .font(.title3.weight(.medium))
+                .lineLimit(2...5)
+                .focused($isGoalFocused)
+                .submitLabel(.done)
+                .onSubmit(create)
+                .padding(18)
+                .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 20))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 20)
+                        .strokeBorder(.tint, lineWidth: isGoalFocused ? 1.5 : 0)
+                }
+                .animation(.smooth(duration: 0.2), value: isGoalFocused)
+
+            if trimmedGoal.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(Self.ideas) { idea in
+                            Button {
+                                goal = String(localized: idea.text)
+                            } label: {
+                                Label {
+                                    Text(idea.text)
+                                } icon: {
+                                    Image(systemName: idea.symbol)
+                                        .foregroundStyle(.tint)
+                                }
+                                .font(.subheadline.weight(.medium))
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 9)
+                                .background(Color(.secondarySystemGroupedBackground), in: .capsule)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(.horizontal, 20)
+                }
+                .padding(.horizontal, -20)
+                .scrollClipDisabled()
+                .transition(.opacity)
+            }
+        }
+    }
+
+    private var levelSection: some View {
+        FormSection(title: "Level", footer: "Lessons are written for this level.") {
+            HStack(spacing: 10) {
+                ForEach(LessonMode.allCases.filter(\.isLesson)) { mode in
+                    LevelCard(mode: mode, isSelected: level == mode) {
+                        withAnimation(.snappy) { level = mode }
+                    }
+                }
+            }
+        }
+    }
+
+    private var topicSection: some View {
+        FormSection(title: "Topic", footer: "Optional. Examples in each lesson come from it.") {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    TopicChip(title: "Any", symbol: "circle.dashed", color: .accentColor, isSelected: topicID == nil) {
+                        withAnimation(.snappy) { topicID = nil }
+                    }
+                    ForEach(topics) { topic in
+                        TopicChip(title: topic.name, symbol: topic.symbol, color: topic.color, isSelected: topicID == topic.id) {
+                            withAnimation(.snappy) { topicID = topic.id }
+                        }
+                    }
+                }
+                .padding(.horizontal, 20)
+            }
+            .padding(.horizontal, -20)
+            .scrollClipDisabled()
+        }
+    }
+
+    private var speakingSection: some View {
+        FormSection(
+            title: "Speaking practice",
+            footer: "For a language you want to speak, lessons mark phrases to hear and say aloud."
+        ) {
+            Menu {
+                Picker("Speaking practice", selection: $practiceLanguage) {
+                    Label("Automatic", systemImage: "wand.and.stars").tag(PracticeLanguage?.none)
+                    Divider()
+                    ForEach(PracticeLanguage.allCases) { language in
+                        Text(verbatim: language.nativeName).tag(Optional(language))
+                    }
+                }
+            } label: {
+                HStack(spacing: 14) {
+                    Image(systemName: "waveform")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(.tint)
+                        .frame(width: 36, height: 36)
+                        .background(.tint.opacity(0.12), in: .rect(cornerRadius: 10))
+                    VStack(alignment: .leading, spacing: 1) {
+                        Group {
+                            if let practiceLanguage {
+                                Text(verbatim: practiceLanguage.nativeName)
+                            } else {
+                                Text("Automatic")
+                            }
+                        }
+                        .font(.body.weight(.medium))
+                        .foregroundStyle(.primary)
+                        Text(practiceLanguage == nil ? "On when the goal is a language" : "Phrases to say aloud in each lesson")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 8)
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
+                .padding(14)
+                .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 20))
+                .contentShape(.rect(cornerRadius: 20))
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    private func errorCard(_ error: AIError) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label(error.localizedDescription, systemImage: "exclamationmark.triangle.fill")
+                .font(.subheadline)
+                .foregroundStyle(.primary)
+                .symbolRenderingMode(.multicolor)
+            if error == .needsPremium {
+                Button("Get MindFlow Premium") { showsPaywall = true }
+                    .buttonStyle(.bordered)
+                    .buttonBorderShape(.capsule)
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.orange.opacity(0.12), in: .rect(cornerRadius: 20))
+    }
+
+    private var createButton: some View {
+        Button(action: create) {
+            HStack(spacing: 10) {
+                if isPlanning {
+                    ProgressView()
+                        .tint(.white)
+                    Text("Planning your path…")
+                } else {
+                    Image(systemName: "map")
+                    Text("Create path")
+                }
+            }
+            .fontWeight(.semibold)
+            .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.roundedRectangle(radius: 14))
+        .controlSize(.large)
+        .disabled(!canCreate)
+        .frame(maxWidth: 480)
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
+        .padding(.bottom, 12)
+        .animation(.smooth(duration: 0.2), value: isPlanning)
     }
 
     private func create() {
@@ -566,6 +695,101 @@ struct NewPathView: View {
                 self.error = error as? AIError ?? .network(error.localizedDescription)
             }
         }
+    }
+}
+
+/// A title above its content and a short note below, without a grouped
+/// list's clipped section background.
+private struct FormSection<Content: View>: View {
+    let title: LocalizedStringKey
+    var footer: LocalizedStringKey?
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title)
+                .font(.headline)
+            content
+            if let footer {
+                Text(footer)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+}
+
+/// One level as a selectable card: its symbol, name and who it's for.
+private struct LevelCard: View {
+    let mode: LessonMode
+    let isSelected: Bool
+    let action: () -> Void
+
+    private var detail: LocalizedStringKey {
+        switch mode {
+        case .beginner: "Plain words"
+        case .student: "Terms and why"
+        default: "Precise, technical"
+        }
+    }
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 10) {
+                Image(systemName: mode.symbol)
+                    .font(.title3)
+                    .foregroundStyle(isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(.tint))
+                    .frame(width: 38, height: 38)
+                    .background(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.tint.opacity(0.12)), in: .circle)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(mode.shortLabel)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    Text(detail)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 20))
+            .overlay {
+                RoundedRectangle(cornerRadius: 20)
+                    .strokeBorder(.tint, lineWidth: isSelected ? 2 : 0)
+            }
+            .contentShape(.rect(cornerRadius: 20))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+private struct TopicChip: View {
+    let title: LocalizedStringResource
+    let symbol: String
+    let color: Color
+    let isSelected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: symbol)
+                    .foregroundStyle(isSelected ? .white : color)
+            }
+            .font(.subheadline.weight(.medium))
+            .foregroundStyle(isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
+            .padding(.horizontal, 14)
+            .padding(.vertical, 9)
+            .background(isSelected ? AnyShapeStyle(color) : AnyShapeStyle(Color(.secondarySystemGroupedBackground)), in: .capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 

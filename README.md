@@ -28,6 +28,7 @@ Debug launch arguments (Scheme → Run → Arguments):
 
 - `-Tab review` opens on a tab (`home`, `paths`, `review`, `library`, `search`).
 - `-ShowSettings YES` opens Settings from Home.
+- `-ShowNewPath YES` opens the new path sheet (with `-Tab paths`).
 - `-OnboardingStep name` or `-OnboardingStep interests` opens onboarding on a step.
 - `-SeedReviewCards YES` adds three due cards when Review is empty.
 - `-SeedPath YES` adds a four-step path, first step passed, when Paths is empty.

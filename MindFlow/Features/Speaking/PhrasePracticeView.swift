@@ -16,15 +16,19 @@ struct PhrasePracticeView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(language.nativeName)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 14) {
+                        HStack(spacing: 10) {
+                            IconTile(symbol: "waveform", size: 32)
+                            Text(language.nativeName)
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.tint)
+                        }
                         Text(phrase)
-                            .font(.largeTitle.bold())
+                            .font(.title.bold())
                             .textSelection(.enabled)
                             .fixedSize(horizontal: false, vertical: true)
                     }
+                    .card(padding: 20, cornerRadius: 28)
 
                     controls
 
@@ -33,6 +37,7 @@ struct PhrasePracticeView: View {
                 }
                 .padding(20)
             }
+            .cardBackground()
             .navigationTitle("Practice")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -147,9 +152,12 @@ private struct FeedbackCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label(title, systemImage: symbol)
-                .font(.headline)
-                .foregroundStyle(color)
+            HStack(spacing: 12) {
+                IconTile(symbol: symbol, color: color, size: 36)
+                Text(title)
+                    .font(.headline)
+                    .foregroundStyle(color)
+            }
             Text(feedback.heard.isEmpty ? "No speech was heard." : "Heard: “\(feedback.heard)”")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
@@ -160,9 +168,7 @@ private struct FeedbackCard: View {
                 }
             }
         }
-        .padding(18)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(color.opacity(0.1), in: .rect(cornerRadius: 20))
+        .card(padding: 18, cornerRadius: 22)
         .accessibilityElement(children: .combine)
     }
 

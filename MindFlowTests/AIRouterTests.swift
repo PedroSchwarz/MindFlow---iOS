@@ -100,6 +100,29 @@ import Testing
         }
     }
 
+    // MARK: Pronunciation
+
+    @Test func pronunciationIsPremiumOnly() {
+        #expect(throws: AIError.premiumFeature) {
+            try router(onDevice: .available).pronunciationProvider()
+        }
+        #expect(throws: Never.self) {
+            try router(onDevice: .available, premium: true).pronunciationProvider()
+        }
+    }
+
+    @Test func pronunciationNeverSpendsTheFreeAllowance() {
+        let router = router(onDevice: .deviceNotEligible)
+        _ = try? router.pronunciationProvider()
+        #expect(router.allowance.remaining == CloudAllowance.monthlyLimit)
+    }
+
+    @Test func pronunciationRespectsCloudBeingOff() {
+        #expect(throws: AIError.unavailable) {
+            try router(onDevice: .available, premium: true, allowsCloud: false).pronunciationProvider()
+        }
+    }
+
     // MARK: Nothing can take it
 
     @Test func failsWhenCloudIsOffOrMissing() {

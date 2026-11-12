@@ -59,7 +59,7 @@ private struct PaywallHeader: View {
                 PremiumFeature(
                     symbol: "waveform",
                     title: "Pronunciation feedback",
-                    detail: "Say a phrase and hear what to work on. Coming soon."
+                    detail: "In language paths, say a phrase and hear exactly what to work on."
                 )
                 PremiumFeature(
                     symbol: "lock.shield",

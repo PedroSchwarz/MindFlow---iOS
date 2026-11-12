@@ -61,6 +61,17 @@ due, counting all of them. The pending notifications are planned again for the
 next 7 days whenever a card's due date changes, so a reminder never announces
 cards already reviewed. Tapping one opens Review.
 
+## Speaking
+
+A path can practice speaking a language: picked when it's created, detected
+by the planner from the goal, or changed later from the path's menu. Its
+lessons write each phrase to hear or say as `[phrase](speak:)`, shown as a
+tappable phrase. Tapping one opens a practice sheet: Listen uses the
+on-device voice (free); Say it records 16 kHz WAV, and with Premium Gemini
+rates it (good, close, try again) with what it heard and up to three tips.
+The recording is sent once and deleted. Free learners are shown Premium
+before the microphone is ever requested.
+
 ## Review
 
 Every finished quiz turns its questions into cards: missed ones are due right

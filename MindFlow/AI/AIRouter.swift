@@ -74,6 +74,14 @@ final class AIRouter {
         onDeviceStatus = readOnDeviceStatus()
     }
 
+    /// Gemini for pronunciation feedback, which only it can hear: Premium
+    /// only, and never from the free allowance.
+    func pronunciationProvider() throws -> GeminiProvider {
+        guard allowsCloud, let cloud else { throw AIError.unavailable }
+        guard hasPremium else { throw AIError.premiumFeature }
+        return cloud
+    }
+
     /// Spends from the free allowance when it picks Gemini without Premium.
     func provider(for task: AITask, inputLength: Int) throws -> any AIProvider {
         refreshStatus()

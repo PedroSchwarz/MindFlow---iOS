@@ -12,6 +12,8 @@ nonisolated struct PathPlanDraft: Codable, Sendable {
     var summary: String
     @Guide(description: "Lessons in order, each building on the ones before it", .count(3...7))
     var steps: [PathPlanDraftStep]
+    @Guide(description: "Only when the goal is to understand and speak a language: its BCP 47 tag, like de-DE. Leave it out for anything else, including studying a language's history, literature or linguistics")
+    var practiceLanguage: String?
 }
 
 @Generable
@@ -35,6 +37,8 @@ nonisolated struct PathPlan: Equatable, Sendable {
     let title: String
     let summary: String
     let steps: [Step]
+    /// The language the goal is to speak, when it is one.
+    let practiceLanguage: PracticeLanguage?
 
     /// Throws `AIError.invalidPlan` when there aren't enough usable steps.
     init(_ draft: PathPlanDraft, goal: String) throws {
@@ -52,5 +56,6 @@ nonisolated struct PathPlan: Equatable, Sendable {
         self.title = title.isEmpty ? goal.trimmingCharacters(in: .whitespacesAndNewlines) : title
         self.summary = draft.summary.trimmingCharacters(in: .whitespacesAndNewlines)
         self.steps = Array(steps)
+        self.practiceLanguage = PracticeLanguage(tag: draft.practiceLanguage)
     }
 }

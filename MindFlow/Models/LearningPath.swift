@@ -14,6 +14,8 @@ final class LearningPath {
     /// A `LessonMode` raw value; always a lesson level.
     var levelRaw: String = LessonMode.student.rawValue
     var createdAt: Date = Date.now
+    /// The `PracticeLanguage` its lessons practice speaking, if any.
+    var practiceLanguageTag: String?
 
     @Relationship(deleteRule: .cascade, inverse: \PathStep.path)
     var steps: [PathStep]? = []
@@ -21,19 +23,27 @@ final class LearningPath {
     /// Share of a quiz to get right to pass a step.
     static let passScore = 0.7
 
-    init(goal: String, plan: PathPlan, topic: Topic?, level: LessonMode, now: Date = .now) {
+    init(goal: String, plan: PathPlan, topic: Topic?, level: LessonMode, practiceLanguage: PracticeLanguage? = nil, now: Date = .now) {
         self.goal = goal.trimmingCharacters(in: .whitespacesAndNewlines)
         self.title = plan.title
         self.summary = plan.summary
         self.interestID = topic?.id
         self.levelRaw = level.rawValue
         self.createdAt = now
+        self.practiceLanguageTag = (practiceLanguage ?? plan.practiceLanguage)?.tag
     }
 
     /// Stores a planned path with its steps.
     @discardableResult
-    static func insert(goal: String, plan: PathPlan, topic: Topic?, level: LessonMode, into context: ModelContext) -> LearningPath {
-        let path = LearningPath(goal: goal, plan: plan, topic: topic, level: level)
+    static func insert(
+        goal: String,
+        plan: PathPlan,
+        topic: Topic?,
+        level: LessonMode,
+        practiceLanguage: PracticeLanguage? = nil,
+        into context: ModelContext
+    ) -> LearningPath {
+        let path = LearningPath(goal: goal, plan: plan, topic: topic, level: level, practiceLanguage: practiceLanguage)
         context.insert(path)
         for (position, planned) in plan.steps.enumerated() {
             let step = PathStep(position: position, title: planned.title, objective: planned.objective)
@@ -46,6 +56,13 @@ final class LearningPath {
     var level: LessonMode { LessonMode(rawValue: levelRaw) ?? .student }
 
     var topic: Topic? { Topic.find(interestID) }
+
+    /// The language its lessons practice speaking; changing it affects
+    /// answers written from then on.
+    var practiceLanguage: PracticeLanguage? {
+        get { PracticeLanguage(tag: practiceLanguageTag) }
+        set { practiceLanguageTag = newValue?.tag }
+    }
 
     /// Steps in order.
     var orderedSteps: [PathStep] {

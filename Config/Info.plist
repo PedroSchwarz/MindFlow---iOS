@@ -8,5 +8,7 @@
 	<array>
 		<string>remote-notification</string>
 	</array>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>MindFlow listens while you practice saying a phrase, so it can tell you how close you came. Recordings are sent once and never kept.</string>
 </dict>
 </plist>

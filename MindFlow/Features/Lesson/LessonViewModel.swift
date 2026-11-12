@@ -77,6 +77,7 @@ final class LessonViewModel {
             conversation.mode,
             topic: conversation.topic,
             curriculum: conversation.pathStep?.curriculum,
+            practicing: conversation.practiceLanguage,
             on: provider.kind
         )
         task = Task {

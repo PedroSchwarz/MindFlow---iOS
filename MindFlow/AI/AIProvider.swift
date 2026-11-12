@@ -39,6 +39,8 @@ enum AIError: LocalizedError, Equatable {
     case emptyAnswer
     case invalidQuiz
     case invalidPlan
+    /// Only Premium includes it, e.g. pronunciation feedback.
+    case premiumFeature
     case network(String)
 
     var errorDescription: String? {
@@ -55,6 +57,8 @@ enum AIError: LocalizedError, Equatable {
             String(localized: "Couldn't write a quiz for this lesson. Try again.")
         case .invalidPlan:
             String(localized: "Couldn't plan a path for this goal. Try describing it differently.")
+        case .premiumFeature:
+            String(localized: "Pronunciation feedback comes with MindFlow Premium.")
         case .network(let detail):
             String(localized: "Couldn't reach the AI service. \(detail)")
         }

@@ -55,25 +55,45 @@ struct GeminiProvider: AIProvider {
     }
 
     func quiz(instructions: String, transcript: String) async throws -> QuizDraft {
-        try await structured(instructions: instructions, prompt: transcript, schema: Self.quizSchema, invalid: .invalidQuiz)
+        try await structured(instructions: instructions, parts: [TextPart(transcript)], schema: Self.quizSchema, invalid: .invalidQuiz)
     }
 
     func plan(instructions: String, goal: String) async throws -> PathPlanDraft {
-        try await structured(instructions: instructions, prompt: goal, schema: Self.planSchema, invalid: .invalidPlan)
+        try await structured(instructions: instructions, parts: [TextPart(goal)], schema: Self.planSchema, invalid: .invalidPlan)
+    }
+
+    /// Rates `recording` (WAV) as an attempt at `phrase`. The recording is
+    /// sent once and never kept.
+    func pronunciation(
+        phrase: String,
+        language: PracticeLanguage,
+        recording: Data,
+        explainIn: String
+    ) async throws -> PronunciationFeedback {
+        let feedback: PronunciationFeedback = try await structured(
+            instructions: Prompts.pronunciation(language, explainIn: explainIn),
+            parts: [
+                TextPart("Target phrase: \(phrase.trimmingCharacters(in: .whitespacesAndNewlines))"),
+                InlineDataPart(data: recording, mimeType: "audio/wav"),
+            ],
+            schema: Self.pronunciationSchema,
+            invalid: .emptyAnswer
+        )
+        return feedback.cleaned
     }
 
     /// A JSON answer in the shape of `schema`, decoded; `invalid` when it
     /// doesn't decode.
     private func structured<T: Decodable>(
         instructions: String,
-        prompt: String,
+        parts: [any Part],
         schema: Schema,
         invalid: AIError
     ) async throws -> T {
         let config = GenerationConfig(responseMIMEType: "application/json", responseSchema: schema)
         do {
             let response = try await model(instructions: instructions, config: config)
-                .generateContent(prompt)
+                .generateContent([ModelContent(role: "user", parts: parts)])
             try Self.checkBlocked(response)
             guard let json = response.text?.data(using: .utf8), !json.isEmpty else {
                 throw AIError.emptyAnswer
@@ -135,8 +155,34 @@ struct GeminiProvider: AIProvider {
                 minItems: PathPlan.minSteps,
                 maxItems: PathPlan.maxSteps
             ),
+            "practiceLanguage": .enumeration(
+                values: PracticeLanguage.allCases.map(\.tag),
+                description: "Only when the goal is to understand and speak this language, so the learner "
+                    + "practices hearing and saying it. Leave it out for anything else, including studying "
+                    + "a language's history, literature or linguistics"
+            ),
         ],
-        propertyOrdering: ["title", "summary", "steps"]
+        optionalProperties: ["practiceLanguage"],
+        propertyOrdering: ["title", "summary", "steps", "practiceLanguage"]
+    )
+
+    /// Mirrors `PronunciationFeedback`.
+    private static let pronunciationSchema = Schema.object(
+        properties: [
+            "heard": .string(description: "Exactly what the learner said, transcribed as heard, mistakes "
+                + "included; empty when no speech was heard"),
+            "rating": .enumeration(
+                values: PronunciationFeedback.Rating.allCases.map(\.rawValue),
+                description: "good: a native speaker would understand it easily. close: understandable, "
+                    + "with a sound or two off. tryAgain: hard to understand, a different phrase, or no speech"
+            ),
+            "tips": .array(
+                items: .string(),
+                description: "Up to 3 specific sounds or words to fix, each saying what was heard and how "
+                    + "to say it instead; empty when the rating is good"
+            ),
+        ],
+        propertyOrdering: ["heard", "rating", "tips"]
     )
 
     // MARK: - Errors

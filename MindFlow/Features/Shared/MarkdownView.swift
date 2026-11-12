@@ -70,8 +70,14 @@ struct MarkdownView: View {
             interpretedSyntax: .inlineOnlyPreservingWhitespace,
             failurePolicy: .returnPartiallyParsedIfPossible
         )
-        let attributed = (try? AttributedString(markdown: markdown, options: options))
+        var attributed = (try? AttributedString(markdown: SpeakLinks.addressed(markdown), options: options))
             ?? AttributedString(markdown)
+        // Phrases to practice: tinted with a dotted underline, opened by the
+        // lesson's `openURL` handler.
+        for run in attributed.runs where run.link?.scheme == "speak" {
+            attributed[run.range].foregroundColor = .accentColor
+            attributed[run.range].underlineStyle = Text.LineStyle(pattern: .dot)
+        }
         return Text(attributed)
     }
 }
@@ -160,7 +166,8 @@ enum MarkdownBlock: Equatable {
 
     private static func bullet(_ line: String) -> String? {
         for marker in ["- ", "* ", "• "] where line.hasPrefix(marker) {
-            return String(line.dropFirst(marker.count))
+            // Models often pad the marker: "*   item".
+            return String(line.dropFirst(marker.count)).trimmingCharacters(in: .whitespaces)
         }
         return nil
     }
@@ -170,7 +177,7 @@ enum MarkdownBlock: Equatable {
         guard !digits.isEmpty, digits.count <= 3 else { return nil }
         let rest = line.dropFirst(digits.count)
         guard rest.hasPrefix(". ") || rest.hasPrefix(") ") else { return nil }
-        return String(rest.dropFirst(2))
+        return String(rest.dropFirst(2)).trimmingCharacters(in: .whitespaces)
     }
 }
 

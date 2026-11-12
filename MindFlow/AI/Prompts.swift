@@ -14,6 +14,7 @@ enum Prompts {
         _ mode: LessonMode,
         topic: Topic? = nil,
         curriculum: String? = nil,
+        practicing language: PracticeLanguage? = nil,
         on provider: AIProviderKind
     ) -> String {
         let role: String
@@ -34,19 +35,52 @@ enum Prompts {
             " The conversation is about \($0.promptName): answer from the perspective of this topic."
         } ?? ""
         let path = curriculum.map { " \($0)" } ?? ""
-        return role + about + path + length + " " + formatting
+        let speaking = language.map { " " + practice($0) } ?? ""
+        return role + about + path + speaking + length + " " + formatting
     }
 
-    static func plan(level: LessonMode, topic: Topic?) -> String {
+    /// Asks for every phrase to hear or say as a `[phrase](speak:)` link.
+    static func practice(_ language: PracticeLanguage) -> String {
+        "The learner is learning to understand and speak \(language.nativeName) (\(language.tag)). "
+            + "Explain in the language of the question, and write every \(language.nativeName) word, "
+            + "phrase or sentence the learner should hear or say as a Markdown link to speak:, like "
+            + "[phrase](speak:), so the app can read it aloud. One phrase or sentence per link, only "
+            + "text in \(language.nativeName) inside it, and translations or notes outside it. Include "
+            + "a few short phrases to practice saying aloud. Spell every word with its own letters and "
+            + "accents, never transliterated."
+    }
+
+    static func pronunciation(_ language: PracticeLanguage, explainIn: String) -> String {
+        "You are a friendly but honest pronunciation coach. The learner is practicing "
+            + "\(language.nativeName) (\(language.tag)) and recorded themselves saying the target phrase. "
+            + "First transcribe what they actually said, sound by sound: never correct it toward the "
+            + "target, so a vowel or consonant from another language shows in the spelling. Then compare "
+            + "each sound with how a native speaker says it, listening for vowels, consonants, stress and "
+            + "endings: good means every sound is right, close means it is understandable but some sounds "
+            + "are off, tryAgain means it is hard to understand or a different phrase. Only flag a sound "
+            + "you clearly heard wrong: when unsure, give the learner the benefit of the doubt, since "
+            + "telling them a right sound is wrong does more harm than missing a small slip. For each "
+            + "sound to fix, name the word, what it sounded like and how to say it, comparing it with a "
+            + "familiar sound where it helps. Write the tips in the language with the tag \(explainIn), "
+            + "quoting \(language.nativeName) words as they are."
+    }
+
+    static func plan(level: LessonMode, topic: Topic?, practicing language: PracticeLanguage? = nil) -> String {
         let about = topic.map {
             " The learner is interested in \($0.promptName): draw examples from it where they fit."
+        } ?? ""
+        let speaking = language.map {
+            " The learner wants to speak \($0.nativeName): set practiceLanguage to \($0.tag)."
         } ?? ""
         return "You design learning paths. Break the learner's goal into "
             + "\(PathPlan.minSteps) to \(PathPlan.maxSteps) lessons taken in order, from the foundations "
             + "to applying them, for \(level.audience). Each lesson builds on the ones before it and "
             + "is small enough for one sitting. Give each a short title naming its topic and a "
             + "one-sentence objective saying what the learner can do after it. Also give the path a "
-            + "short title and a one-sentence summary.\(about) Use the language of the goal."
+            + "short title and a one-sentence summary. When the goal is to speak a language, set "
+            + "practiceLanguage to its tag (one of \(PracticeLanguage.allCases.map(\.tag).joined(separator: ", "))) "
+            + "and plan lessons around everyday situations and phrases to say aloud.\(speaking)\(about) "
+            + "Use the language of the goal."
     }
 
     static func quiz(_ mode: LessonMode) -> String {
@@ -59,7 +93,7 @@ enum Prompts {
 
     static func transcript(_ messages: [Message]) -> String {
         messages
-            .map { "\($0.role == .user ? "Learner" : "Answer"):\n\($0.text)" }
+            .map { "\($0.role == .user ? "Learner" : "Answer"):\n\(SpeakLinks.stripped($0.text))" }
             .joined(separator: "\n\n")
     }
 }

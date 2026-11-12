@@ -9,6 +9,13 @@ struct LessonView: View {
     @State private var followUp = ""
     @State private var showsQuiz = false
     @State private var scroll = ScrollPosition()
+    @State private var practicePhrase: PracticePhrase?
+
+    private struct PracticePhrase: Identifiable {
+        let phrase: String
+        let language: PracticeLanguage
+        var id: String { phrase }
+    }
 
     private static let streamingID = "streaming"
 
@@ -71,6 +78,18 @@ struct LessonView: View {
         }
         .fullScreenCover(isPresented: $showsQuiz) {
             QuizView(conversation: conversation)
+        }
+        .environment(\.openURL, OpenURLAction { url in
+            guard let phrase = SpeakLinks.phrase(in: url) else { return .systemAction }
+            // A phrase written before the path's language was turned off
+            // still reads in a sensible voice.
+            let language = conversation.practiceLanguage
+                ?? PracticeLanguage(tag: Locale.current.language.languageCode?.identifier) ?? .english
+            practicePhrase = PracticePhrase(phrase: phrase, language: language)
+            return .handled
+        })
+        .sheet(item: $practicePhrase) { practice in
+            PhrasePracticeView(phrase: practice.phrase, language: practice.language)
         }
         .onChange(of: model.answerStarted) {
             // Read the new answer from its top while it streams in, rather

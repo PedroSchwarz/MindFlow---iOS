@@ -178,6 +178,18 @@ struct PathDetailView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu("More", systemImage: "ellipsis") {
+                    Picker(selection: Binding(
+                        get: { path.practiceLanguage },
+                        set: { path.practiceLanguage = $0 }
+                    )) {
+                        Text("Off").tag(PracticeLanguage?.none)
+                        ForEach(PracticeLanguage.allCases) { language in
+                            Text(verbatim: language.nativeName).tag(Optional(language))
+                        }
+                    } label: {
+                        Label("Speaking practice", systemImage: "waveform")
+                    }
+                    .pickerStyle(.menu)
                     Button("Delete path", systemImage: "trash", role: .destructive) {
                         pathToDelete = path
                     }
@@ -226,6 +238,14 @@ private struct PathHeader: View {
                     Image(systemName: path.level.symbol)
                 }
                 .foregroundStyle(.secondary)
+                if let language = path.practiceLanguage {
+                    Label {
+                        Text(verbatim: language.nativeName)
+                    } icon: {
+                        Image(systemName: "waveform")
+                    }
+                    .foregroundStyle(.secondary)
+                }
             }
             .font(.caption.weight(.semibold))
 
@@ -387,6 +407,8 @@ struct NewPathView: View {
     @State private var goal = ""
     @State private var topicID: String?
     @State private var level: LessonMode = .student
+    /// `nil` lets the planner tell from the goal.
+    @State private var practiceLanguage: PracticeLanguage?
     @State private var isPlanning = false
     @State private var error: AIError?
     @State private var showsPaywall = false
@@ -461,6 +483,17 @@ struct NewPathView: View {
                     Text("Lessons are written for this level, with examples from the topic.")
                 }
 
+                Section {
+                    Picker("Speaking practice", selection: $practiceLanguage) {
+                        Text("Automatic").tag(PracticeLanguage?.none)
+                        ForEach(PracticeLanguage.allCases) { language in
+                            Text(verbatim: language.nativeName).tag(Optional(language))
+                        }
+                    }
+                } footer: {
+                    Text("For a language you want to speak: lessons mark phrases to hear and say aloud. Automatic turns it on when the goal is a language.")
+                }
+
                 if let error {
                     Section {
                         Label(error.localizedDescription, systemImage: "exclamationmark.triangle")
@@ -515,11 +548,14 @@ struct NewPathView: View {
             do {
                 let provider = try router.provider(for: .plan, inputLength: goal.count)
                 let draft = try await provider.plan(
-                    instructions: Prompts.plan(level: level, topic: topic),
+                    instructions: Prompts.plan(level: level, topic: topic, practicing: practiceLanguage),
                     goal: goal
                 )
                 let plan = try PathPlan(draft, goal: goal)
-                let path = LearningPath.insert(goal: goal, plan: plan, topic: topic, level: level, into: modelContext)
+                let path = LearningPath.insert(
+                    goal: goal, plan: plan, topic: topic, level: level,
+                    practiceLanguage: practiceLanguage, into: modelContext
+                )
                 dismiss()
                 onCreated(path)
             } catch is CancellationError {

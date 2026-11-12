@@ -58,7 +58,7 @@ final class ReviewCard {
         zip(questions, answers).compactMap { question, answer in
             guard let answer else { return nil }
             let initial = CardSchedule.initial(now)
-            let explanation = question.explanation.isEmpty ? "" : "\n\n\(question.explanation)"
+            let explanation = question.explanation.isEmpty ? "" : "\n\n\(SpeakLinks.stripped(question.explanation))"
             return ReviewCard(
                 front: question.question,
                 back: "**\(question.options[question.correctIndex])**\(explanation)",

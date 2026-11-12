@@ -64,6 +64,13 @@ import Testing
         #expect(MarkdownBlock.parse("Intro\n```swift\nlet x") == [.paragraph("Intro"), .code("let x")])
     }
 
+    @Test func trimsPaddedListMarkers() {
+        #expect(MarkdownBlock.parse("*   [Ciao](speak:) – hi\n2.  Two") == [
+            .bullets(["[Ciao](speak:) – hi"]),
+            .numbered(["Two"]),
+        ])
+    }
+
     @Test func hashWithoutASpaceIsNotAHeading() {
         #expect(MarkdownBlock.parse("#hashtag") == [.paragraph("#hashtag")])
     }

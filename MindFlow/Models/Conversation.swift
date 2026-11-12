@@ -33,6 +33,9 @@ final class Conversation {
 
     var topic: Topic? { Topic.find(interestID) }
 
+    /// The language its path practices speaking, if it's a path lesson.
+    var practiceLanguage: PracticeLanguage? { pathStep?.path?.practiceLanguage }
+
     /// Messages oldest first.
     var orderedMessages: [Message] {
         (messages ?? []).sorted { $0.createdAt < $1.createdAt }

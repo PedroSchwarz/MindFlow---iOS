@@ -47,10 +47,11 @@ struct PathsView: View {
                         .padding(.top, 8)
                         .padding(.bottom, 24)
                     }
-                    .background(Color(.systemGroupedBackground))
                 }
             }
             .readableWidth()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .cardBackground()
             .navigationTitle("Paths")
             .toolbar {
                 if !paths.isEmpty {

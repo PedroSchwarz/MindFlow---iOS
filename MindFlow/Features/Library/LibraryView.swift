@@ -19,6 +19,8 @@ struct LibraryView: View {
                     ConversationList(conversations: conversations, zoom: zoom)
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .cardBackground()
             .navigationTitle("Library")
             .navigationDestination(for: Conversation.self) { conversation in
                 LessonView(conversation: conversation)
@@ -59,6 +61,8 @@ struct SearchView: View {
                     ConversationList(conversations: results, zoom: zoom)
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .cardBackground()
             .navigationTitle("Search")
             .navigationDestination(for: Conversation.self) { conversation in
                 LessonView(conversation: conversation)

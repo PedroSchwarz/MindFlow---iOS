@@ -144,7 +144,12 @@ Every answer shows where it was written.
 - [ ] Optional: a proxy that checks the StoreKit transaction, so Premium and the free allowance are enforced server-side
 - [x] StoreKit 2 subscription (MindFlow Premium) with a free monthly cloud allowance
 - [x] Premium products in App Store Connect (IDs in `SubscriptionStore.productIDs`; `Config/MindFlow.storekit` is synced from it)
-- [ ] Add terms and privacy policy links to the paywall
+- [x] Add terms and privacy policy links to the paywall (support, privacy and
+  terms pages live at https://mindflow-faa0f.web.app, from the
+  `~/Development/Projects/Web/MindFlow - Support` project: `firebase deploy
+  --only hosting`)
+- [ ] In App Store Connect, set the Support URL to https://mindflow-faa0f.web.app
+  and the Privacy Policy URL to https://mindflow-faa0f.web.app/privacy
 - [x] Onboarding (interests), with the profile in `NSUbiquitousKeyValueStore`
 - [ ] Custom topics (the Flutter app lets learners make their own)
 - [ ] Translations (es, pt-BR) into a String Catalog

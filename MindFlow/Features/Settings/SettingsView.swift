@@ -78,6 +78,18 @@ struct SettingsView: View {
                     }
                 }
 
+                Section("About") {
+                    Link(destination: AppLinks.support) {
+                        Label("Help & Support", systemImage: "questionmark.circle")
+                    }
+                    Link(destination: AppLinks.privacy) {
+                        Label("Privacy Policy", systemImage: "hand.raised")
+                    }
+                    Link(destination: AppLinks.terms) {
+                        Label("Terms of Use", systemImage: "doc.text")
+                    }
+                }
+
             #if DEBUG
                 Section("Debug") {
                     Button("Restart onboarding", role: .destructive) {

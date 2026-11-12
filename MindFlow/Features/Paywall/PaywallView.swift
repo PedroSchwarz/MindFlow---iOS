@@ -15,6 +15,10 @@ struct PaywallView: View {
         .subscriptionStoreButtonLabel(.multiline)
         .storeButton(.visible, for: .restorePurchases)
         .storeButton(.visible, for: .cancellation)
+        // Terms and privacy links under the plans, as App Review requires.
+        .storeButton(.visible, for: .policies)
+        .subscriptionStorePolicyDestination(url: AppLinks.terms, for: .termsOfService)
+        .subscriptionStorePolicyDestination(url: AppLinks.privacy, for: .privacyPolicy)
         .onInAppPurchaseCompletion { _, result in
             if case .success(.success) = result {
                 await subscriptions.refresh()

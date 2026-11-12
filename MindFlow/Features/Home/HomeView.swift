@@ -98,9 +98,11 @@ struct HomeView: View {
                 PaywallView()
             }
             #if DEBUG
-            // Launch with `-ShowSettings YES` to open on Settings.
+            // Launch with `-ShowSettings YES` to open on Settings, or
+            // `-ShowProgress YES` on Progress.
             .onAppear {
                 if UserDefaults.standard.bool(forKey: "ShowSettings") { showsSettings = true }
+                if UserDefaults.standard.bool(forKey: "ShowProgress") { showsProgress = true }
             }
             #endif
             .task {

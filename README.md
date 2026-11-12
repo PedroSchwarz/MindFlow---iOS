@@ -27,7 +27,7 @@ Xcode picks them up.
 Debug launch arguments (Scheme → Run → Arguments):
 
 - `-Tab review` opens on a tab (`home`, `paths`, `review`, `library`, `search`).
-- `-ShowSettings YES` opens Settings from Home.
+- `-ShowSettings YES` opens Settings from Home, `-ShowProgress YES` the Progress sheet.
 - `-ShowNewPath YES` opens the new path sheet, `-OpenFirstPath YES` the newest path (with `-Tab paths`).
 - `-OnboardingStep name` or `-OnboardingStep interests` opens onboarding on a step.
 - `-SeedReviewCards YES` adds three due cards when Review is empty.

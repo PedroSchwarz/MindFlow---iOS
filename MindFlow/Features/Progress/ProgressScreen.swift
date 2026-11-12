@@ -87,7 +87,7 @@ struct ProgressScreen: View {
         NavigationStack {
             StudyQuery { snapshot in
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 28) {
+                    VStack(alignment: .leading, spacing: 16) {
                         StreakGoalCard(snapshot: snapshot)
                         if let recommendation = snapshot.recommendation {
                             LevelCard(recommendation: recommendation)
@@ -99,6 +99,7 @@ struct ProgressScreen: View {
                     .frame(maxWidth: 640)
                     .frame(maxWidth: .infinity)
                 }
+                .cardBackground()
             }
             .navigationTitle("Progress")
             .navigationBarTitleDisplayMode(.inline)
@@ -194,8 +195,7 @@ private struct StreakGoalCard: View {
                 }
             }
         }
-        .padding(20)
-        .background(.orange.opacity(0.1), in: .rect(cornerRadius: 24))
+        .card(padding: 20)
     }
 }
 
@@ -237,7 +237,7 @@ private struct WeekDots: View {
                         .foregroundStyle(isToday ? .primary : .secondary)
                     ZStack {
                         Circle()
-                            .fill(met ? AnyShapeStyle(.orange) : AnyShapeStyle(.background))
+                            .fill(met ? AnyShapeStyle(.orange) : AnyShapeStyle(.clear))
                         Circle()
                             .strokeBorder(count > 0 || isToday ? AnyShapeStyle(.orange) : AnyShapeStyle(.separator), lineWidth: 2)
                         if met {
@@ -275,12 +275,10 @@ private struct LevelCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label {
+            HStack(spacing: 12) {
+                IconTile(symbol: recommendation.level.symbol, size: 40)
                 Text("Suggested level: \(Text(recommendation.level.shortLabel))")
                     .font(.headline)
-            } icon: {
-                Image(systemName: recommendation.level.symbol)
-                    .foregroundStyle(.tint)
             }
             Text(message)
                 .font(.subheadline)
@@ -298,9 +296,7 @@ private struct LevelCard: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .padding(20)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.fill.quinary, in: .rect(cornerRadius: 24))
+        .card(padding: 20)
     }
 }
 
@@ -331,10 +327,7 @@ private struct StatTile: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Image(systemName: symbol)
-                .font(.title3)
-                .foregroundStyle(.tint)
-                .accessibilityHidden(true)
+            IconTile(symbol: symbol, size: 36)
             VStack(alignment: .leading, spacing: 2) {
                 value
                     .font(.system(.title2, design: .rounded, weight: .bold))
@@ -344,9 +337,7 @@ private struct StatTile: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.fill.quinary, in: .rect(cornerRadius: 20))
+        .card(padding: 16, cornerRadius: 20)
         .accessibilityElement(children: .combine)
     }
 }
@@ -357,7 +348,7 @@ private struct TopicBars: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("By topic")
-                .font(.title3.bold())
+                .font(.headline)
             if byTopic.isEmpty {
                 Text("Lessons on a topic show up here.")
                     .font(.subheadline)
@@ -367,11 +358,9 @@ private struct TopicBars: View {
                 ForEach(byTopic, id: \.topic) { topic, count in
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
-                            Label {
+                            HStack(spacing: 10) {
+                                IconTile(symbol: topic.symbol, color: topic.color, size: 28)
                                 Text(topic.name)
-                            } icon: {
-                                Image(systemName: topic.symbol)
-                                    .foregroundStyle(topic.color)
                             }
                             .font(.subheadline.weight(.medium))
                             Spacer()
@@ -387,6 +376,7 @@ private struct TopicBars: View {
                 }
             }
         }
+        .card(padding: 20)
     }
 }
 

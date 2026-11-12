@@ -69,9 +69,13 @@ struct PathsView: View {
                 NewPathView { path in route = [.path(path)] }
             }
             #if DEBUG
-            // Launch with `-ShowNewPath YES` to open the new path sheet.
+            // Launch with `-ShowNewPath YES` to open the new path sheet, or
+            // `-OpenFirstPath YES` to open the newest path.
             .onAppear {
                 if UserDefaults.standard.bool(forKey: "ShowNewPath") { showsNewPath = true }
+                if UserDefaults.standard.bool(forKey: "OpenFirstPath"), let path = paths.first {
+                    route = [.path(path)]
+                }
             }
             #endif
             .deletePathConfirmation(path: $pathToDelete) { path in
@@ -159,14 +163,7 @@ private struct PathCard: View {
             }
 
             VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 4) {
-                    ForEach(steps) { step in
-                        Capsule()
-                            .fill(segmentStyle(path.status(of: step)))
-                            .frame(height: 6)
-                    }
-                }
-                .accessibilityHidden(true)
+                StepTrack(path: path)
 
                 HStack(spacing: 8) {
                     if path.isComplete {
@@ -198,7 +195,29 @@ private struct PathCard: View {
         .accessibilityValue(Text("\(path.passedCount) of \(steps.count) steps passed"))
     }
 
-    private func segmentStyle(_ status: PathStep.Status) -> AnyShapeStyle {
+}
+
+/// A segment per step: filled once passed, lighter for the next, grey
+/// while locked; all green when the path is complete.
+private struct StepTrack: View {
+    let path: LearningPath
+    var height: CGFloat = 6
+
+    private var tint: Color { path.topic?.color ?? .accentColor }
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(path.orderedSteps) { step in
+                Capsule()
+                    .fill(style(path.status(of: step)))
+                    .frame(height: height)
+            }
+        }
+        .animation(.smooth, value: path.passedCount)
+        .accessibilityHidden(true)
+    }
+
+    private func style(_ status: PathStep.Status) -> AnyShapeStyle {
         switch status {
         case .passed: AnyShapeStyle(path.isComplete ? Color.green : tint)
         case .available: AnyShapeStyle(tint.opacity(0.35))
@@ -238,6 +257,7 @@ struct PathDetailView: View {
             .padding(20)
         }
         .readableWidth()
+        .cardBackground()
         .navigationTitle(path.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -283,60 +303,86 @@ struct PathDetailView: View {
     }
 }
 
+/// The path's topic, level and title, what it covers, and how far along
+/// it is.
 private struct PathHeader: View {
     let path: LearningPath
 
+    private var tint: Color { path.topic?.color ?? .accentColor }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 8) {
-                if let topic = path.topic {
-                    Label {
-                        Text(topic.name)
-                    } icon: {
-                        Image(systemName: topic.symbol)
-                    }
-                    .foregroundStyle(topic.color)
-                }
-                Label {
-                    Text(path.level.shortLabel)
-                } icon: {
-                    Image(systemName: path.level.symbol)
-                }
-                .foregroundStyle(.secondary)
-                if let language = path.practiceLanguage {
-                    Label {
-                        Text(verbatim: language.nativeName)
-                    } icon: {
-                        Image(systemName: "waveform")
-                    }
-                    .foregroundStyle(.secondary)
-                }
-            }
-            .font(.caption.weight(.semibold))
-
-            Text(path.title)
-                .font(.largeTitle.bold())
-                .fixedSize(horizontal: false, vertical: true)
-
-            if !path.summary.isEmpty {
-                Text(path.summary)
-                    .font(.body)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-
+        VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 12) {
-                ProgressView(value: path.progress)
-                    .tint(path.isComplete ? .green : .accentColor)
-                Text("\(path.passedCount) of \(path.steps?.count ?? 0)")
-                    .font(.subheadline.monospacedDigit())
-                    .foregroundStyle(.secondary)
-                    .contentTransition(.numericText())
+                IconTile(symbol: path.topic?.symbol ?? "map", color: tint, size: 52)
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 6) {
+                        if let topic = path.topic {
+                            Tag(title: Text(topic.name), symbol: nil, color: tint)
+                        }
+                        Tag(title: Text(path.level.shortLabel), symbol: path.level.symbol, color: .secondary)
+                        if let language = path.practiceLanguage {
+                            Tag(title: Text(verbatim: language.nativeName), symbol: "waveform", color: .secondary)
+                        }
+                    }
+                }
             }
-            .padding(.top, 4)
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text(path.title)
+                    .font(.title.bold())
+                    .fixedSize(horizontal: false, vertical: true)
+                if !path.summary.isEmpty {
+                    Text(path.summary)
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+
+            VStack(alignment: .leading, spacing: 8) {
+                StepTrack(path: path, height: 8)
+                HStack {
+                    if path.isComplete {
+                        Label("Complete", systemImage: "flag.checkered")
+                            .foregroundStyle(.green)
+                    } else {
+                        Text(path.progress, format: .percent.precision(.fractionLength(0)))
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Text("\(path.passedCount) of \(path.steps?.count ?? 0)")
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                        .contentTransition(.numericText())
+                }
+                .font(.footnote.weight(.medium))
+            }
             .accessibilityElement(children: .combine)
             .accessibilityLabel("\(path.passedCount) of \(path.steps?.count ?? 0) steps passed")
         }
+        .card(padding: 20, cornerRadius: 28)
+    }
+}
+
+/// A small capsule label.
+private struct Tag: View {
+    let title: Text
+    let symbol: String?
+    let color: Color
+
+    var body: some View {
+        HStack(spacing: 4) {
+            if let symbol {
+                Image(systemName: symbol)
+            }
+            title
+        }
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(color)
+        .padding(.horizontal, 9)
+        .padding(.vertical, 4)
+        .background(color.opacity(0.14), in: .capsule)
+        .lineLimit(1)
     }
 }
 
@@ -395,10 +441,14 @@ private struct StepRow: View {
                         .padding(.top, 2)
                 }
             }
-            .padding(.bottom, isLast ? 0 : 28)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .card(padding: 16, cornerRadius: 20)
+            .overlay {
+                RoundedRectangle(cornerRadius: 20)
+                    .strokeBorder(.tint, lineWidth: isCurrent ? 2 : 0)
+            }
+            .padding(.bottom, isLast ? 0 : 12)
         }
-        .opacity(status == .locked ? 0.5 : 1)
+        .opacity(status == .locked ? 0.55 : 1)
         .accessibilityElement(children: .contain)
         .accessibilityValue(accessibilityStatus)
     }

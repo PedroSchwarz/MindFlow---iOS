@@ -32,6 +32,7 @@ Debug launch arguments (Scheme → Run → Arguments):
 - `-OnboardingStep name` or `-OnboardingStep interests` opens onboarding on a step.
 - `-SeedReviewCards YES` adds three due cards when Review is empty.
 - `-SeedPath YES` adds a four-step path, first step passed, when Paths is empty.
+- `-SeedLessons YES` adds five lessons from the past two weeks when there are none.
 - `-SeedActivity YES` adds a few days of sample quizzes (once) when Progress opens.
 
 ## Topics

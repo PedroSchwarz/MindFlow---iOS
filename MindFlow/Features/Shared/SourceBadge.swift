@@ -26,11 +26,7 @@ struct ConversationRow: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            Image(systemName: topic?.symbol ?? conversation.mode.symbol)
-                .font(.title3)
-                .foregroundStyle(tint)
-                .frame(width: 40, height: 40)
-                .background(tint.opacity(0.12), in: .circle)
+            IconTile(symbol: topic?.symbol ?? conversation.mode.symbol, color: tint, size: 42)
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(conversation.title)
@@ -52,5 +48,21 @@ struct ConversationRow: View {
             Spacer(minLength: 0)
         }
         .contentShape(.rect)
+    }
+}
+
+/// A lesson as a card, for lists of them.
+struct ConversationCard: View {
+    let conversation: Conversation
+
+    var body: some View {
+        HStack(spacing: 8) {
+            ConversationRow(conversation: conversation)
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+                .accessibilityHidden(true)
+        }
+        .card(padding: 14, cornerRadius: 20)
     }
 }

@@ -64,6 +64,7 @@ struct HomeView: View {
             .listStyle(.plain)
             .readableWidth(960)
             .scrollContentBackground(.hidden)
+            .cardBackground()
             .navigationTitle(profile.displayName.isEmpty ? "MindFlow" : "Hi, \(profile.displayName)")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -150,23 +151,18 @@ struct HomeView: View {
     private var recent: some View {
         Section {
             ForEach(recentConversations) { conversation in
-                NavigationLink(value: conversation) {
-                    ConversationRow(conversation: conversation)
-                        .padding(.vertical, 2)
-                }
-                .listRowBackground(Color.clear)
-                .alignmentGuide(.listRowSeparatorLeading) { _ in 54 }
-                .matchedTransitionSource(id: conversation.id, in: zoom)
-                .swipeActions {
-                    Button("Delete", systemImage: "trash", role: .destructive) {
-                        delete(conversation)
+                ConversationLink(conversation: conversation, zoom: zoom)
+                    .cardRow()
+                    .swipeActions {
+                        Button("Delete", systemImage: "trash", role: .destructive) {
+                            delete(conversation)
+                        }
                     }
-                }
-                .contextMenu {
-                    Button("Delete", systemImage: "trash", role: .destructive) {
-                        delete(conversation)
+                    .contextMenu {
+                        Button("Delete", systemImage: "trash", role: .destructive) {
+                            delete(conversation)
+                        }
                     }
-                }
             }
         } header: {
             Text("Recent")
@@ -175,7 +171,7 @@ struct HomeView: View {
                 .textCase(nil)
                 .padding(.top, 8)
         }
-        .listSectionSeparator(.hidden, edges: .top)
+        .listSectionSeparator(.hidden)
     }
 
     private func delete(_ conversation: Conversation) {
@@ -235,7 +231,7 @@ private struct TopicFilterBar: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 9)
             .foregroundStyle(isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
-            .background(isSelected ? AnyShapeStyle(color) : AnyShapeStyle(.fill.tertiary), in: .capsule)
+            .background(isSelected ? AnyShapeStyle(color) : AnyShapeStyle(Color(.secondarySystemGroupedBackground)), in: .capsule)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -269,7 +265,7 @@ private struct StarterCard: View {
         .transition(.opacity)
         .padding(16)
         .frame(maxWidth: .infinity, minHeight: 112, maxHeight: .infinity, alignment: .topLeading)
-        .background(.fill.quinary, in: .rect(cornerRadius: 22))
+        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 22))
         .contentShape(.rect(cornerRadius: 22))
     }
 }

@@ -603,7 +603,7 @@ struct NewPathView: View {
     }
 
     private var levelSection: some View {
-        FormSection(title: "Level", footer: "Lessons are written for this level.") {
+        CardSection(title: "Level", footer: "Lessons are written for this level.") {
             HStack(spacing: 10) {
                 ForEach(LessonMode.allCases.filter(\.isLesson)) { mode in
                     LevelCard(mode: mode, isSelected: level == mode) {
@@ -615,7 +615,7 @@ struct NewPathView: View {
     }
 
     private var topicSection: some View {
-        FormSection(title: "Topic", footer: "Optional. Examples in each lesson come from it.") {
+        CardSection(title: "Topic", footer: "Optional. Examples in each lesson come from it.") {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     TopicChip(title: "Any", symbol: "circle.dashed", color: .accentColor, isSelected: topicID == nil) {
@@ -635,7 +635,7 @@ struct NewPathView: View {
     }
 
     private var speakingSection: some View {
-        FormSection(
+        CardSection(
             title: "Speaking practice",
             footer: "For a language you want to speak, lessons mark phrases to hear and say aloud."
         ) {
@@ -750,28 +750,6 @@ struct NewPathView: View {
                 return
             } catch {
                 self.error = error as? AIError ?? .network(error.localizedDescription)
-            }
-        }
-    }
-}
-
-/// A title above its content and a short note below, without a grouped
-/// list's clipped section background.
-private struct FormSection<Content: View>: View {
-    let title: LocalizedStringKey
-    var footer: LocalizedStringKey?
-    @ViewBuilder let content: Content
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(title)
-                .font(.headline)
-            content
-            if let footer {
-                Text(footer)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }

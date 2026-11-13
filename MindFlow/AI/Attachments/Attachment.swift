@@ -81,18 +81,7 @@ nonisolated struct Attachment: Equatable, Sendable {
     }
 }
 
-enum AttachmentError: LocalizedError {
-    case unreadable, tooLarge
-
-    var errorDescription: String? {
-        switch self {
-        case .unreadable: String(localized: "Couldn't open this file.")
-        case .tooLarge: String(localized: "This PDF is too large. Try one under 15 MB.")
-        }
-    }
-}
-
-private extension UIImage {
+extension UIImage {
     nonisolated func scaled(toFit side: CGFloat) -> UIImage {
         let longest = max(size.width, size.height)
         guard longest > side else { return self }

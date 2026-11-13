@@ -2,56 +2,6 @@ import Foundation
 import Observation
 import UserNotifications
 
-/// One reminder to schedule: when it fires and how many cards it announces.
-nonisolated struct ReviewReminder: Equatable, Sendable {
-    let date: Date
-    let dueCount: Int
-
-    /// The reminders for the `days` calendar days starting today, at `hour`:
-    /// `minute` local time. A day gets one only when cards are due by then,
-    /// and it counts all of them, so an ignored reminder comes back the next
-    /// day with the cards still waiting. Times already past are skipped.
-    static func plan(
-        dueDates: [Date],
-        now: Date,
-        hour: Int,
-        minute: Int,
-        days: Int = 7,
-        calendar: Calendar = .current
-    ) -> [ReviewReminder] {
-        let today = calendar.startOfDay(for: now)
-        return (0..<days).compactMap { offset in
-            // Calendar days, not 24-hour spans, so DST changes keep the time.
-            guard let day = calendar.date(byAdding: .day, value: offset, to: today),
-                  let date = calendar.date(bySettingHour: hour, minute: minute, second: 0, of: day),
-                  date > now
-            else { return nil }
-            let count = dueDates.count { $0 <= date }
-            return count > 0 ? ReviewReminder(date: date, dueCount: count) : nil
-        }
-    }
-}
-
-/// What reminders need from the notification center, so tests can stand in
-/// for it: without permission the real one silently drops requests.
-protocol NotificationScheduling: AnyObject {
-    func requestAuthorization(options: UNAuthorizationOptions) async throws -> Bool
-    func authorizationStatus() async -> UNAuthorizationStatus
-    func pendingIdentifiers() async -> [String]
-    func removePendingNotificationRequests(withIdentifiers identifiers: [String])
-    func add(_ request: UNNotificationRequest) async throws
-}
-
-extension UNUserNotificationCenter: NotificationScheduling {
-    func authorizationStatus() async -> UNAuthorizationStatus {
-        await notificationSettings().authorizationStatus
-    }
-
-    func pendingIdentifiers() async -> [String] {
-        await pendingNotificationRequests().map(\.identifier)
-    }
-}
-
 /// Daily reminders when review cards are due: the setting, the permission,
 /// and the pending notifications, kept in line with the cards so a reminder
 /// never announces cards that were already reviewed.

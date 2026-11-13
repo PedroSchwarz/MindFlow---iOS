@@ -1,40 +1,5 @@
 import Foundation
 
-/// Where an answer was generated, shown to the learner next to it.
-enum AIProviderKind: String, Codable, Sendable {
-    case onDevice, cloud
-}
-
-/// One earlier message, sent as context.
-nonisolated struct ChatTurn: Sendable {
-    enum Role: Sendable { case user, model }
-    let role: Role
-    /// With any attached file's text, for models that can't see it.
-    let text: String
-    /// Sent along to models that can see files.
-    var attachment: Attachment? = nil
-}
-
-/// A model that can write answers and quizzes.
-protocol AIProvider {
-    var kind: AIProviderKind { get }
-
-    /// Yields the whole answer so far, every time it grows. A model that
-    /// can't see files reads the `attachment`'s text instead.
-    func streamText(
-        instructions: String,
-        history: [ChatTurn],
-        prompt: String,
-        attachment: Attachment?
-    ) -> AsyncThrowingStream<String, Error>
-
-    func quiz(instructions: String, transcript: String) async throws -> QuizDraft
-
-    func plan(instructions: String, goal: String) async throws -> PathPlanDraft
-
-    func starters(instructions: String, topic: String) async throws -> StartersDraft
-}
-
 enum AIError: LocalizedError, Equatable {
     /// No model can take the request: on-device AI is unavailable and cloud
     /// AI is off or not configured.

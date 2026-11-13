@@ -1,27 +1,6 @@
 import Foundation
 import FoundationModels
 
-/// What a model returns for a quiz: the on-device model fills it through
-/// guided generation, Gemini through a schema of the same shape (see
-/// `GeminiProvider`).
-@Generable(description: "A multiple-choice quiz about a lesson")
-nonisolated struct QuizDraft: Codable, Sendable {
-    @Guide(description: "The quiz questions", .count(5))
-    var questions: [QuizDraftQuestion]
-}
-
-@Generable
-nonisolated struct QuizDraftQuestion: Codable, Sendable {
-    @Guide(description: "The question, about one important idea of the lesson")
-    var question: String
-    @Guide(description: "Four plausible answers, exactly one of them correct", .count(4))
-    var options: [String]
-    @Guide(description: "Index of the correct answer in options", .range(0...3))
-    var correctIndex: Int
-    @Guide(description: "Why that answer is correct, in one sentence")
-    var explanation: String
-}
-
 /// A checked quiz question, with its options shuffled so the right one isn't
 /// always in the same place.
 struct QuizQuestion: Identifiable, Equatable {

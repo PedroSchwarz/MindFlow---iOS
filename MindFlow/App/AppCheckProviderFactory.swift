@@ -16,11 +16,3 @@ final class AppCheckProviderFactory: NSObject, FirebaseAppCheck.AppCheckProvider
         #endif
     }
 }
-
-enum Firebase {
-    /// Sets up App Check, then Firebase. Call once, before anything uses AI.
-    static func configure() {
-        AppCheck.setAppCheckProviderFactory(AppCheckProviderFactory())
-        FirebaseApp.configure()
-    }
-}

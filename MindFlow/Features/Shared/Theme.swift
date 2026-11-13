@@ -28,6 +28,8 @@ enum Theme {
         static let standard: Animation = .smooth
         /// Small toggles: selection, a control appearing.
         static let quick: Animation = .smooth(duration: 0.2)
+        /// Text arriving as an answer streams in.
+        static let streaming: Animation = .easeOut(duration: 0.3)
     }
 }
 

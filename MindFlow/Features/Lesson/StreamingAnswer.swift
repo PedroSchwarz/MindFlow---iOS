@@ -17,12 +17,17 @@ struct StreamingAnswer: View {
                     content.opacity(opacity)
                 } animation: { _ in .easeInOut(duration: 0.9) }
             } else {
+                // New words fade in instead of popping, and new blocks
+                // ease the answer taller.
                 MarkdownView(text: text)
+                    .contentTransition(.opacity)
+                    .transition(.opacity)
             }
             if let source {
                 SourceBadge(source: source)
             }
         }
+        .animation(Theme.Motion.streaming, value: text)
         .accessibilityElement(children: .combine)
         .accessibilityHint("Answer being written")
     }

@@ -2,7 +2,7 @@ import Foundation
 import SwiftData
 
 @Model
-final class PathStep {
+final class PathStep: Identifiable {
     enum Status { case passed, available, locked }
 
     var id: UUID = UUID()

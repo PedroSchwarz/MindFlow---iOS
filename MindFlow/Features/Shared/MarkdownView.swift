@@ -10,7 +10,8 @@ struct MarkdownView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ForEach(Array(MarkdownBlock.parse(text).enumerated()), id: \.offset) { _, block in
+            // An answer saved before loops were caught ends at its first copy.
+            ForEach(Array(MarkdownBlock.parse(RepetitionGuard.repaired(text)).enumerated()), id: \.offset) { _, block in
                 view(for: block)
             }
         }

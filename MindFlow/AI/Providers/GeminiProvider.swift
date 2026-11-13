@@ -9,6 +9,10 @@ struct GeminiProvider: AIProvider {
 
     static let defaultModel = "gemini-3.8-flash"
 
+    /// Several times a full lesson, thinking included, so only a model
+    /// that won't stop ever reaches it.
+    static let maximumAnswerTokens = 8_192
+
     /// Finish reasons that mean the answer was withheld.
     private static let blockedReasons: [FinishReason] = [
         .safety, .recitation, .blocklist, .prohibitedContent, .spii,
@@ -27,7 +31,10 @@ struct GeminiProvider: AIProvider {
         prompt: String,
         attachment: Attachment?
     ) -> AsyncThrowingStream<String, Error> {
-        let model = model(instructions: instructions)
+        let model = model(
+            instructions: instructions,
+            config: GenerationConfig(maxOutputTokens: Self.maximumAnswerTokens)
+        )
         var parts: [any Part] = [TextPart(prompt)]
         if let attachment {
             parts.append(InlineDataPart(data: attachment.data, mimeType: attachment.mimeType))
@@ -48,12 +55,18 @@ struct GeminiProvider: AIProvider {
         let task = Task {
             do {
                 var answer = ""
-                for try await chunk in try model.generateContentStream(contents) {
-                    try Self.checkBlocked(chunk)
-                    if let text = chunk.text, !text.isEmpty {
-                        answer += text
-                        continuation.yield(answer)
+                do {
+                    for try await chunk in try model.generateContentStream(contents) {
+                        try Self.checkBlocked(chunk)
+                        if let text = chunk.text, !text.isEmpty {
+                            answer += text
+                            continuation.yield(answer)
+                        }
                     }
+                } catch GenerateContentError.responseStoppedEarly(.maxTokens, let response) {
+                    // Hit the length cap: keep what it wrote, plus the last chunk.
+                    answer += response.text ?? ""
+                    continuation.yield(answer)
                 }
                 guard !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
                     throw AIError.emptyAnswer

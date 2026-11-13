@@ -211,4 +211,19 @@ private func question(_ text: String, correct: Int = 0) -> QuizDraftQuestion {
         #expect(conversation.title == "Light and the sky")
         #expect(!conversation.isUntitled)
     }
+
+    @Test func stopsAnAnswerThatLoops() async throws {
+        let intro = "# Greetings\n\nHere are some greetings to practice.\n\n"
+        let loop = "- [Guten Morgen](speak:) means good morning.\n"
+        source.provider.answerSnapshots = (1...200).map { intro + String(repeating: loop, count: $0) }
+        source.provider.neverFinishes = true
+        let model = LessonViewModel(conversation: conversation)
+        model.send("How do I say hello?", router: source, context: context)
+        await model.waitForAnswer()
+
+        let answer = try #require(conversation.orderedMessages.last)
+        #expect(answer.role == .model)
+        #expect(answer.text == intro + loop.trimmingCharacters(in: .newlines))
+        #expect(!model.isGenerating)
+    }
 }

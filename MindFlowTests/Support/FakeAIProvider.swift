@@ -11,6 +11,9 @@ final class FakeAIProvider: AIProvider {
     var startersDraft = StartersDraft(questions: [])
     /// Thrown by every request instead of replying.
     var failure: Error?
+    /// Leaves the answer stream open after the last snapshot, like a model
+    /// that never stops.
+    var neverFinishes = false
 
     private(set) var lastInstructions: String?
 
@@ -26,7 +29,7 @@ final class FakeAIProvider: AIProvider {
             continuation.finish(throwing: failure)
         } else {
             answerSnapshots.forEach { continuation.yield($0) }
-            continuation.finish()
+            if !neverFinishes { continuation.finish() }
         }
         return stream
     }

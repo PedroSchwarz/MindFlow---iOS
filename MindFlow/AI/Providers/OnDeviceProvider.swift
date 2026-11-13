@@ -10,6 +10,10 @@ struct OnDeviceProvider: AIProvider {
     /// context window for instructions and the answer.
     static let inputBudget = 6_000
 
+    /// A 250-word answer is about 400 tokens; this leaves room for Markdown
+    /// and practice links but stops a model that won't stop.
+    static let maximumAnswerTokens = 1_200
+
     enum Status: Equatable {
         case available
         case deviceNotEligible
@@ -53,9 +57,16 @@ struct OnDeviceProvider: AIProvider {
             do {
                 let session = LanguageModelSession(instructions: instructions)
                 var latest = ""
-                for try await snapshot in session.streamResponse(to: fullPrompt) {
-                    latest = snapshot.content
-                    continuation.yield(latest)
+                do {
+                    for try await snapshot in session.streamResponse(
+                        to: fullPrompt,
+                        options: GenerationOptions(maximumResponseTokens: Self.maximumAnswerTokens)
+                    ) {
+                        latest = snapshot.content
+                        continuation.yield(latest)
+                    }
+                } catch LanguageModelSession.GenerationError.exceededContextWindowSize where !latest.isEmpty {
+                    // Ran out of room mid-answer: keep what it wrote.
                 }
                 if latest.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     throw AIError.emptyAnswer

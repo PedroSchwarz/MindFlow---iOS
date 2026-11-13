@@ -16,6 +16,9 @@ final class LessonViewModel {
 
     private var task: Task<Void, Never>?
 
+    /// In bytes, far beyond a real lesson: an answer this long has run away.
+    static let maximumAnswerLength = 20_000
+
     init(conversation: Conversation) {
         self.conversation = conversation
     }
@@ -100,6 +103,7 @@ final class LessonViewModel {
             defer { task = nil }
             do {
                 var answer = ""
+                var checkedLength = 0
                 for try await partial in provider.streamText(
                     instructions: instructions,
                     history: Array(history),
@@ -107,7 +111,24 @@ final class LessonViewModel {
                     attachment: attachment
                 ) {
                     answer = partial
+                    // A model stuck repeating itself never stops on its own:
+                    // keep the first copy and end the answer there. Checked
+                    // every few hundred bytes, not on every token.
+                    if partial.utf8.count - checkedLength >= 200 {
+                        checkedLength = partial.utf8.count
+                        if let cut = RepetitionGuard.trimmed(partial) {
+                            answer = cut
+                            break
+                        }
+                    }
+                    if partial.utf8.count > Self.maximumAnswerLength {
+                        break
+                    }
                     streamingText = partial
+                }
+                answer = RepetitionGuard.repaired(answer)
+                guard !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                    throw AIError.emptyAnswer
                 }
                 let reply = Message(
                     role: .model,

@@ -236,4 +236,33 @@ private func question(_ text: String, correct: Int = 0) -> QuizDraftQuestion {
         #expect(answer.text == intro + loop.trimmingCharacters(in: .newlines))
         #expect(!model.isGenerating)
     }
+
+    @Test func asksForAPathLessonRatherThanSendingItsTitle() async throws {
+        let plan = try PathPlan(
+            PathPlanDraft(
+                title: "German for travel",
+                summary: "",
+                steps: ["Hallo sagen", "Zahlen", "Im Café"].map { PathPlanDraftStep(title: $0, objective: "Greet someone.") }
+            ),
+            goal: "I want to learn German for a trip next year"
+        )
+        let path = LearningPath.insert(
+            goal: "I want to learn German for a trip next year", plan: plan, topic: nil, level: .beginner,
+            practiceLanguage: .german, into: context
+        )
+        let step = try #require(path.orderedSteps.first)
+        let lesson = Conversation(title: step.title, mode: .beginner)
+        context.insert(lesson)
+        lesson.pathStep = step
+
+        let model = LessonViewModel(conversation: lesson)
+        model.send(step.title, router: source, context: context)
+        await model.waitForAnswer()
+
+        let prompt = try #require(source.provider.lastPrompt)
+        #expect(prompt.contains("Teach me the next lesson in my learning path, \"Hallo sagen\""))
+        #expect(prompt.contains("Greet someone."))
+        #expect(source.provider.lastInstructions?.contains("Write in English") == true)
+        #expect(lesson.orderedMessages.first?.text == "Hallo sagen", "the page still shows the title")
+    }
 }

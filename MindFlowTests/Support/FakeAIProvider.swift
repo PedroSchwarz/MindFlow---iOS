@@ -16,6 +16,7 @@ final class FakeAIProvider: AIProvider {
     var neverFinishes = false
 
     private(set) var lastInstructions: String?
+    private(set) var lastPrompt: String?
 
     func streamText(
         instructions: String,
@@ -24,6 +25,7 @@ final class FakeAIProvider: AIProvider {
         attachment: Attachment?
     ) -> AsyncThrowingStream<String, Error> {
         lastInstructions = instructions
+        lastPrompt = prompt
         let (stream, continuation) = AsyncThrowingStream.makeStream(of: String.self)
         if let failure {
             continuation.finish(throwing: failure)

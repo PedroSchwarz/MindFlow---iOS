@@ -58,11 +58,27 @@ final class LessonViewModel {
         streamingText = nil
     }
 
+    /// A path lesson opens with its step's title as the question, like
+    /// "Hallo sagen", which a model takes literally ("Hallo, Hallo"). The
+    /// model gets a real request for the lesson instead; the title still
+    /// heads the page.
+    private func openingRequest(for message: Message) -> String? {
+        guard let step = conversation.pathStep, message.role == .user, message.text == step.title else {
+            return nil
+        }
+        let objective = step.objective.isEmpty ? "" : " Afterwards I want to be able to: \(step.objective)"
+        return "Teach me the next lesson in my learning path, \"\(step.title)\".\(objective)"
+    }
+
     private func generate(router: any AIProviderSource, context: ModelContext) {
         let messages = conversation.orderedMessages
         guard let question = messages.last, question.role == .user else { return }
-        let history = messages.dropLast().map {
-            ChatTurn(role: $0.role == .user ? .user : .model, text: $0.textWithAttachment, attachment: $0.attachment)
+        let history = messages.dropLast().enumerated().map { index, message in
+            ChatTurn(
+                role: message.role == .user ? .user : .model,
+                text: index == 0 ? openingRequest(for: message) ?? message.textWithAttachment : message.textWithAttachment,
+                attachment: message.attachment
+            )
         }
         let isFollowUp = !history.isEmpty
         let inputLength = messages.reduce(0) { $0 + $1.textWithAttachment.count }
@@ -72,7 +88,7 @@ final class LessonViewModel {
         let prompt = question.text.isEmpty
             ? (attachment?.kind == .pdf ? "Teach me what this document is about." : "Teach me about what's in this photo.")
                 + " Start with a level-1 Markdown heading naming its subject in a few words."
-            : question.text
+            : (history.isEmpty ? openingRequest(for: question) : nil) ?? question.text
 
         let provider: any AIProvider
         do {

@@ -184,7 +184,7 @@ private struct InterestsEditor: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
-            .padding(20)
+            .padding(Theme.Spacing.page)
         }
         .cardBackground()
         .navigationTitle("Interests")

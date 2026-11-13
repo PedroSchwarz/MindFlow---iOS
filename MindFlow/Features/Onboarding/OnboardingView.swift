@@ -180,12 +180,12 @@ private struct InterestsPage: View {
                     .contentTransition(.numericText())
                     .animation(.snappy, value: selection.count)
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, Theme.Spacing.page)
             .padding(.bottom, 24)
             .frame(maxWidth: 640)
             .frame(maxWidth: .infinity)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(.canvas)
         .safeAreaBar(edge: .bottom) {
             PrimaryButton(title: "Get Started", isEnabled: !selection.isEmpty, action: onFinish)
         }

@@ -90,7 +90,7 @@ struct ReviewView: View {
 
     private func grade(_ card: ReviewCard, _ grade: ReviewGrade) {
         let now = Date.now
-        withAnimation(.smooth) {
+        withAnimation(Theme.Motion.standard) {
             card.review(grade, now: now)
             modelContext.insert(ReviewLog(card: card, grade: grade, now: now))
             self.now = now
@@ -121,7 +121,7 @@ private struct ReviewSession: View {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 10) {
                     ProgressView(value: progress)
-                        .animation(.smooth, value: progress)
+                        .animation(Theme.Motion.standard, value: progress)
                     Text("^[\(dueCount) card](inflect: true) left")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -143,9 +143,9 @@ private struct ReviewSession: View {
                 }
                 .background(alignment: .bottom) { DeckLayers(count: min(dueCount - 1, 2)) }
                 .padding(.bottom, CGFloat(min(dueCount - 1, 2)) * 10)
-                .animation(.smooth, value: dueCount)
+                .animation(Theme.Motion.standard, value: dueCount)
             }
-            .padding(20)
+            .padding(Theme.Spacing.page)
         }
         .safeAreaInset(edge: .bottom) {
             Group {
@@ -164,7 +164,7 @@ private struct ReviewSession: View {
                     .transition(.opacity)
                 }
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, Theme.Spacing.page)
             .padding(.bottom, 8)
             .readableBar()
         }
@@ -174,7 +174,7 @@ private struct ReviewSession: View {
 
     private func reveal() {
         guard !isRevealed else { return }
-        withAnimation(.smooth) { isRevealed = true }
+        withAnimation(Theme.Motion.standard) { isRevealed = true }
     }
 }
 
@@ -186,8 +186,8 @@ private struct DeckLayers: View {
         ZStack(alignment: .bottom) {
             ForEach((0..<max(count, 0)).reversed(), id: \.self) { index in
                 let depth = CGFloat(index + 1)
-                RoundedRectangle(cornerRadius: 28)
-                    .fill(Color(.secondarySystemGroupedBackground))
+                RoundedRectangle(cornerRadius: Theme.Radius.extraLarge)
+                    .fill(Color.surface)
                     .opacity(1 - Double(depth) * 0.25)
                     .shadow(color: .black.opacity(0.06), radius: 6, y: 2)
                     .padding(.horizontal, depth * 14)
@@ -228,7 +228,7 @@ private struct CardFace: View {
                 }
                 .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color(.tertiarySystemGroupedBackground), in: .rect(cornerRadius: 18))
+                .background(.inset, in: .rect(cornerRadius: Theme.Radius.medium))
                 .transition(.opacity.combined(with: .scale(scale: 0.97, anchor: .top)))
             } else {
                 VStack(spacing: 10) {
@@ -244,14 +244,14 @@ private struct CardFace: View {
                 .padding(16)
                 .frame(maxWidth: .infinity, minHeight: 140)
                 .background {
-                    RoundedRectangle(cornerRadius: 18)
+                    RoundedRectangle(cornerRadius: Theme.Radius.medium)
                         .strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
                         .foregroundStyle(.quaternary)
                 }
                 .transition(.opacity)
             }
         }
-        .card(padding: 22, cornerRadius: 28)
+        .card(padding: 22, cornerRadius: Theme.Radius.extraLarge)
         .accessibilityElement(children: .contain)
         .accessibilityHint(isRevealed ? "" : "Double-tap to show the answer")
     }
@@ -367,7 +367,7 @@ private struct CaughtUpView: View {
 
                 CardSection(title: "Coming up") {
                     Forecast(cards: cards, now: now)
-                        .card(padding: 18, cornerRadius: 24)
+                        .card(padding: 18, cornerRadius: Theme.Radius.large)
                 }
                 .padding(.top, 8)
 
@@ -377,7 +377,7 @@ private struct CaughtUpView: View {
                     Stat(symbol: "checkmark.seal", color: .green, value: masteredCount, label: "Mastered")
                 }
             }
-            .padding(20)
+            .padding(Theme.Spacing.page)
         }
         .sensoryFeedback(.success, trigger: reviewedCount > 0)
     }
@@ -508,7 +508,7 @@ private struct Stat: View {
                     .minimumScaleFactor(0.8)
             }
         }
-        .card(padding: 14, cornerRadius: 20)
+        .card(padding: 14, cornerRadius: Theme.Radius.medium)
         .accessibilityElement(children: .combine)
     }
 }
@@ -589,7 +589,7 @@ private struct CardSummary: View {
             }
             Spacer(minLength: 0)
         }
-        .card(padding: 14, cornerRadius: 20)
+        .card(padding: 14, cornerRadius: Theme.Radius.medium)
     }
 
     @ViewBuilder

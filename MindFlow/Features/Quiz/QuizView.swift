@@ -84,7 +84,7 @@ struct QuizView: View {
                 progress: model.progress,
                 selectedIndex: model.selectedIndex,
                 onSelect: model.select,
-                onNext: { withAnimation(.smooth) { model.next() } }
+                onNext: { withAnimation(Theme.Motion.standard) { model.next() } }
             )
             .id(index)
             .transition(.asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)).combined(with: .opacity))
@@ -110,7 +110,7 @@ private struct QuestionPage: View {
             VStack(alignment: .leading, spacing: 24) {
                 VStack(alignment: .leading, spacing: 10) {
                     ProgressView(value: progress)
-                        .animation(.smooth, value: progress)
+                        .animation(Theme.Motion.standard, value: progress)
                     Text("Question \(number) of \(total)")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -138,12 +138,12 @@ private struct QuestionPage: View {
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    .card(padding: 16, cornerRadius: 20)
+                    .card(padding: 16, cornerRadius: Theme.Radius.medium)
                     .transition(.opacity.combined(with: .move(edge: .top)))
                 }
             }
-            .padding(20)
-            .animation(.smooth, value: selectedIndex)
+            .padding(Theme.Spacing.page)
+            .animation(Theme.Motion.standard, value: selectedIndex)
         }
         .safeAreaInset(edge: .bottom) {
             if selectedIndex != nil {
@@ -155,7 +155,7 @@ private struct QuestionPage: View {
                 }
                 .buttonStyle(.glassProminent)
                 .controlSize(.large)
-                .padding(.horizontal, 20)
+                .padding(.horizontal, Theme.Spacing.page)
                 .padding(.bottom, 8)
                 .readableBar()
                 .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -200,9 +200,9 @@ private struct OptionButton: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 14)
             .foregroundStyle(foreground)
-            .background(background, in: .rect(cornerRadius: 18))
+            .background(background, in: .rect(cornerRadius: Theme.Radius.medium))
             .overlay {
-                RoundedRectangle(cornerRadius: 18)
+                RoundedRectangle(cornerRadius: Theme.Radius.medium)
                     .strokeBorder(border, lineWidth: 1.5)
             }
             .opacity(state == .dimmed ? 0.55 : 1)
@@ -232,7 +232,7 @@ private struct OptionButton: View {
         switch state {
         case .correct: AnyShapeStyle(.green.opacity(0.12))
         case .wrong: AnyShapeStyle(.red.opacity(0.12))
-        default: AnyShapeStyle(Color(.secondarySystemGroupedBackground))
+        default: AnyShapeStyle(Color.surface)
         }
     }
 
@@ -301,7 +301,7 @@ private struct ResultPage: View {
                 }
                 .padding(.top, 8)
             }
-            .padding(20)
+            .padding(Theme.Spacing.page)
         }
         .safeAreaInset(edge: .bottom) {
             Button(action: onDone) {
@@ -312,7 +312,7 @@ private struct ResultPage: View {
             }
             .buttonStyle(.glassProminent)
             .controlSize(.large)
-            .padding(.horizontal, 20)
+            .padding(.horizontal, Theme.Spacing.page)
             .padding(.bottom, 8)
             .readableBar()
         }
@@ -332,7 +332,7 @@ private struct ResultPage: View {
             }
         }
         .frame(maxWidth: .infinity)
-        .card(padding: 24, cornerRadius: 28)
+        .card(padding: 24, cornerRadius: Theme.Radius.extraLarge)
     }
 }
 
@@ -387,7 +387,7 @@ private struct ResultStat: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .card(padding: 14, cornerRadius: 20)
+        .card(padding: 14, cornerRadius: Theme.Radius.medium)
         .accessibilityElement(children: .combine)
     }
 }
@@ -426,7 +426,7 @@ private struct AnswerRow: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .card(padding: 14, cornerRadius: 18)
+        .card(padding: 14, cornerRadius: Theme.Radius.medium)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(isCorrect ? Text("Question \(number), correct") : Text("Question \(number), missed"))
         .accessibilityValue(Text(question.question))
@@ -462,7 +462,7 @@ private struct PathOutcomeView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .card(padding: 16, cornerRadius: 20)
+        .card(padding: 16, cornerRadius: Theme.Radius.medium)
         .accessibilityElement(children: .combine)
     }
 
@@ -512,7 +512,7 @@ private struct ReminderOffer: View {
                     }
                     .font(.subheadline.weight(.semibold))
                 }
-                .card(padding: 16, cornerRadius: 20)
+                .card(padding: 16, cornerRadius: Theme.Radius.medium)
                 .transition(.opacity.combined(with: .scale(scale: 0.95)))
             }
         }

@@ -95,7 +95,7 @@ struct ProgressScreen: View {
                         StatGrid(snapshot: snapshot)
                         TopicBars(byTopic: snapshot.byTopic)
                     }
-                    .padding(20)
+                    .padding(Theme.Spacing.page)
                     .frame(maxWidth: 640)
                     .frame(maxWidth: .infinity)
                 }
@@ -213,7 +213,7 @@ struct GoalRing<Label: View>: View {
                 .trim(from: 0, to: share)
                 .stroke(.orange, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                 .rotationEffect(.degrees(-90))
-                .animation(.smooth, value: share)
+                .animation(Theme.Motion.standard, value: share)
             label
         }
     }
@@ -338,7 +338,7 @@ private struct StatTile: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .card(padding: 16, cornerRadius: 20)
+        .card(padding: 16, cornerRadius: Theme.Radius.medium)
         .accessibilityElement(children: .combine)
     }
 }

@@ -28,14 +28,14 @@ struct PhrasePracticeView: View {
                             .textSelection(.enabled)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    .card(padding: 20, cornerRadius: 28)
+                    .card(padding: 20, cornerRadius: Theme.Radius.extraLarge)
 
                     controls
 
                     status
-                        .animation(.smooth, value: model.step)
+                        .animation(Theme.Motion.standard, value: model.step)
                 }
-                .padding(20)
+                .padding(Theme.Spacing.page)
             }
             .cardBackground()
             .navigationTitle("Practice")
@@ -168,7 +168,7 @@ private struct FeedbackCard: View {
                 }
             }
         }
-        .card(padding: 18, cornerRadius: 22)
+        .card(padding: 18, cornerRadius: Theme.Radius.medium)
         .accessibilityElement(children: .combine)
     }
 

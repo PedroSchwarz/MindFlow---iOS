@@ -132,7 +132,7 @@ private struct PathCard: View {
                     .font(.title3)
                     .foregroundStyle(tint)
                     .frame(width: 44, height: 44)
-                    .background(tint.opacity(0.15), in: .rect(cornerRadius: 12))
+                    .background(tint.opacity(0.15), in: .rect(cornerRadius: Theme.Radius.small))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(path.title)
@@ -191,8 +191,8 @@ private struct PathCard: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 24))
-        .contentShape(.rect(cornerRadius: 24))
+        .background(.surface, in: .rect(cornerRadius: Theme.Radius.large))
+        .contentShape(.rect(cornerRadius: Theme.Radius.large))
         .accessibilityElement(children: .combine)
         .accessibilityValue(Text("\(path.passedCount) of \(steps.count) steps passed"))
     }
@@ -215,7 +215,7 @@ private struct StepTrack: View {
                     .frame(height: height)
             }
         }
-        .animation(.smooth, value: path.passedCount)
+        .animation(Theme.Motion.standard, value: path.passedCount)
         .accessibilityHidden(true)
     }
 
@@ -256,7 +256,7 @@ struct PathDetailView: View {
                     }
                 }
             }
-            .padding(20)
+            .padding(Theme.Spacing.page)
         }
         .readableWidth()
         .cardBackground()
@@ -364,7 +364,7 @@ private struct PathHeader: View {
             .accessibilityElement(children: .combine)
             .accessibilityLabel("\(path.passedCount) of \(path.steps?.count ?? 0) steps passed")
         }
-        .card(padding: 20, cornerRadius: 28)
+        .card(padding: 20, cornerRadius: Theme.Radius.extraLarge)
     }
 }
 
@@ -445,9 +445,9 @@ private struct StepRow: View {
                         .padding(.top, 2)
                 }
             }
-            .card(padding: 16, cornerRadius: 20)
+            .card(padding: 16, cornerRadius: Theme.Radius.medium)
             .overlay {
-                RoundedRectangle(cornerRadius: 20)
+                RoundedRectangle(cornerRadius: Theme.Radius.medium)
                     .strokeBorder(.tint, lineWidth: isCurrent ? 2 : 0)
             }
             .padding(.bottom, isLast ? 0 : 12)
@@ -570,18 +570,18 @@ struct NewPathView: View {
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
                 }
-                .padding(.horizontal, 20)
+                .padding(.horizontal, Theme.Spacing.page)
                 .padding(.top, 4)
                 .padding(.bottom, 24)
                 .frame(maxWidth: 640)
                 .frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.interactively)
-            .background(Color(.systemGroupedBackground))
+            .background(.canvas)
             .disabled(isPlanning)
             .safeAreaBar(edge: .bottom) { createButton }
-            .animation(.smooth, value: trimmedGoal.isEmpty)
-            .animation(.smooth, value: error)
+            .animation(Theme.Motion.standard, value: trimmedGoal.isEmpty)
+            .animation(Theme.Motion.standard, value: error)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -619,12 +619,12 @@ struct NewPathView: View {
                 .submitLabel(.done)
                 .onSubmit(create)
                 .padding(18)
-                .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 20))
+                .background(.surface, in: .rect(cornerRadius: Theme.Radius.medium))
                 .overlay {
-                    RoundedRectangle(cornerRadius: 20)
+                    RoundedRectangle(cornerRadius: Theme.Radius.medium)
                         .strokeBorder(.tint, lineWidth: isGoalFocused ? 1.5 : 0)
                 }
-                .animation(.smooth(duration: 0.2), value: isGoalFocused)
+                .animation(Theme.Motion.quick, value: isGoalFocused)
 
             if trimmedGoal.isEmpty {
                 ScrollView(.horizontal) {
@@ -642,12 +642,12 @@ struct NewPathView: View {
                                 .font(.subheadline.weight(.medium))
                                 .padding(.horizontal, 14)
                                 .padding(.vertical, 9)
-                                .background(Color(.secondarySystemGroupedBackground), in: .capsule)
+                                .background(.surface, in: .capsule)
                             }
                             .buttonStyle(.plain)
                         }
                     }
-                    .padding(.horizontal, 20)
+                    .padding(.horizontal, Theme.Spacing.page)
                 }
                 .scrollIndicators(.hidden)
                 .padding(.horizontal, -20)
@@ -682,7 +682,7 @@ struct NewPathView: View {
                         }
                     }
                 }
-                .padding(.horizontal, 20)
+                .padding(.horizontal, Theme.Spacing.page)
             }
             .scrollIndicators(.hidden)
             .padding(.horizontal, -20)
@@ -730,8 +730,8 @@ struct NewPathView: View {
                         .foregroundStyle(.tertiary)
                 }
                 .padding(14)
-                .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 20))
-                .contentShape(.rect(cornerRadius: 20))
+                .background(.surface, in: .rect(cornerRadius: Theme.Radius.medium))
+                .contentShape(.rect(cornerRadius: Theme.Radius.medium))
             }
             .buttonStyle(.plain)
         }
@@ -751,7 +751,7 @@ struct NewPathView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.orange.opacity(0.12), in: .rect(cornerRadius: 20))
+        .background(.orange.opacity(0.12), in: .rect(cornerRadius: Theme.Radius.medium))
     }
 
     private var createButton: some View {
@@ -774,10 +774,10 @@ struct NewPathView: View {
         .controlSize(.large)
         .disabled(!canCreate)
         .frame(maxWidth: 480)
-        .padding(.horizontal, 20)
+        .padding(.horizontal, Theme.Spacing.page)
         .padding(.top, 8)
         .padding(.bottom, 12)
-        .animation(.smooth(duration: 0.2), value: isPlanning)
+        .animation(Theme.Motion.quick, value: isPlanning)
     }
 
     private func create() {
@@ -847,12 +847,12 @@ private struct LevelCard: View {
             }
             .padding(14)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 20))
+            .background(.surface, in: .rect(cornerRadius: Theme.Radius.medium))
             .overlay {
-                RoundedRectangle(cornerRadius: 20)
+                RoundedRectangle(cornerRadius: Theme.Radius.medium)
                     .strokeBorder(.tint, lineWidth: isSelected ? 2 : 0)
             }
-            .contentShape(.rect(cornerRadius: 20))
+            .contentShape(.rect(cornerRadius: Theme.Radius.medium))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -878,7 +878,7 @@ private struct TopicChip: View {
             .foregroundStyle(isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
             .padding(.horizontal, 14)
             .padding(.vertical, 9)
-            .background(isSelected ? AnyShapeStyle(color) : AnyShapeStyle(Color(.secondarySystemGroupedBackground)), in: .capsule)
+            .background(isSelected ? color : .surface, in: .capsule)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])

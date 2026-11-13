@@ -63,6 +63,6 @@ struct ConversationCard: View {
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
         }
-        .card(padding: 14, cornerRadius: 20)
+        .card(padding: 14, cornerRadius: Theme.Radius.medium)
     }
 }

@@ -236,7 +236,7 @@ private struct TopicFilterBar: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 9)
             .foregroundStyle(isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
-            .background(isSelected ? AnyShapeStyle(color) : AnyShapeStyle(Color(.secondarySystemGroupedBackground)), in: .capsule)
+            .background(isSelected ? color : .surface, in: .capsule)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -270,8 +270,8 @@ private struct StarterCard: View {
         .transition(.opacity)
         .padding(16)
         .frame(maxWidth: .infinity, minHeight: 112, maxHeight: .infinity, alignment: .topLeading)
-        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 22))
-        .contentShape(.rect(cornerRadius: 22))
+        .background(.surface, in: .rect(cornerRadius: Theme.Radius.medium))
+        .contentShape(.rect(cornerRadius: Theme.Radius.medium))
     }
 }
 

@@ -78,12 +78,12 @@ private struct TopicCard: View {
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 22))
+            .background(.surface, in: .rect(cornerRadius: Theme.Radius.medium))
             .overlay {
-                RoundedRectangle(cornerRadius: 22)
+                RoundedRectangle(cornerRadius: Theme.Radius.medium)
                     .strokeBorder(topic.color, lineWidth: isSelected ? 2 : 0)
             }
-            .contentShape(.rect(cornerRadius: 22))
+            .contentShape(.rect(cornerRadius: Theme.Radius.medium))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -109,10 +109,10 @@ private struct NewTopicCard: View {
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .overlay {
-                RoundedRectangle(cornerRadius: 22)
+                RoundedRectangle(cornerRadius: Theme.Radius.medium)
                     .strokeBorder(.tint.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
             }
-            .contentShape(.rect(cornerRadius: 22))
+            .contentShape(.rect(cornerRadius: Theme.Radius.medium))
         }
         .buttonStyle(.plain)
     }
@@ -305,7 +305,7 @@ struct TopicEditor: View {
     ScrollView {
         InterestsGrid(selection: $selection).padding()
     }
-    .background(Color(.systemGroupedBackground))
+    .background(.canvas)
     .environment(ProfileStore(defaults: UserDefaults(suiteName: "preview")!, cloud: nil))
     .environment(AIRouter(cloud: nil))
 }

@@ -4,11 +4,11 @@ import SwiftUI
 
 extension View {
     /// Pads the content and raises it as a card.
-    func card(padding: CGFloat = 18, cornerRadius: CGFloat = 24) -> some View {
+    func card(padding: Double = Theme.Spacing.card, cornerRadius: Double = Theme.Radius.large) -> some View {
         self
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: cornerRadius))
+            .background(.surface, in: .rect(cornerRadius: cornerRadius))
             .contentShape(.rect(cornerRadius: cornerRadius))
     }
 
@@ -23,7 +23,7 @@ extension View {
 
     /// The background cards sit on.
     func cardBackground() -> some View {
-        background(Color(.systemGroupedBackground))
+        background(Color.canvas)
     }
 }
 

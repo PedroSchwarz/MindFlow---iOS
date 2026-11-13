@@ -46,7 +46,7 @@ struct LessonView: View {
                     }
                 }
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, Theme.Spacing.page)
             .padding(.top, 8)
             .padding(.bottom, 24)
             .scrollTargetLayout()
@@ -99,7 +99,7 @@ struct LessonView: View {
         .onChange(of: model.answerStarted) {
             // Read the new answer from its top while it streams in, rather
             // than chasing its last line.
-            withAnimation(.smooth) {
+            withAnimation(Theme.Motion.standard) {
                 scroll.scrollTo(id: Self.streamingID, anchor: .top)
             }
         }
@@ -141,7 +141,7 @@ private struct MessageView: View {
                     Text(message.text)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 11)
-                        .background(.tint.opacity(0.14), in: .rect(cornerRadius: 20))
+                        .background(.tint.opacity(0.14), in: .rect(cornerRadius: Theme.Radius.medium))
                         .textSelection(.enabled)
                 }
             }
@@ -171,7 +171,7 @@ private struct AttachmentPreview: View {
                     .resizable()
                     .scaledToFit()
                     .frame(maxHeight: maxHeight)
-                    .clipShape(.rect(cornerRadius: 18))
+                    .clipShape(.rect(cornerRadius: Theme.Radius.medium))
             } else {
                 HStack(spacing: 12) {
                     AttachmentThumbnail(attachment: attachment, size: 40)
@@ -285,6 +285,6 @@ private struct ErrorCard: View {
         .sheet(isPresented: $showsPaywall) { PaywallView() }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.fill.quinary, in: .rect(cornerRadius: 20))
+        .background(.fill.quinary, in: .rect(cornerRadius: Theme.Radius.medium))
     }
 }

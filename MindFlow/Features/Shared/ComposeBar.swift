@@ -38,7 +38,7 @@ struct ComposeBar: View {
         VStack(alignment: .leading, spacing: 8) {
             if isPreparing || hasAttachment {
                 AttachmentChip(attachment: attachment?.wrappedValue, isPreparing: isPreparing) {
-                    withAnimation(.smooth) { attachment?.wrappedValue = nil }
+                    withAnimation(Theme.Motion.standard) { attachment?.wrappedValue = nil }
                 }
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
@@ -59,7 +59,7 @@ struct ComposeBar: View {
                         .onSubmit(send)
                         .padding(.horizontal, 18)
                         .padding(.vertical, 13)
-                        .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 24))
+                        .glassEffect(.regular.interactive(), in: .rect(cornerRadius: Theme.Radius.large))
                         .glassEffectID("field", in: glass)
 
                     if canSend || isBusy {
@@ -179,7 +179,7 @@ struct ComposeBar: View {
             defer { isPreparing = false }
             do {
                 let file = try await Attachment.image(data)
-                withAnimation(.smooth) { attachment?.wrappedValue = file }
+                withAnimation(Theme.Motion.standard) { attachment?.wrappedValue = file }
             } catch {
                 attachError = error.localizedDescription
                 showsAttachError = true
@@ -193,7 +193,7 @@ struct ComposeBar: View {
             defer { isPreparing = false }
             do {
                 let file = try await Attachment.pdf(at: url)
-                withAnimation(.smooth) { attachment?.wrappedValue = file }
+                withAnimation(Theme.Motion.standard) { attachment?.wrappedValue = file }
             } catch {
                 attachError = error.localizedDescription
                 showsAttachError = true

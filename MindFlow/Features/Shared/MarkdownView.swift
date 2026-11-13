@@ -62,7 +62,7 @@ struct MarkdownView: View {
                     .padding(14)
             }
             .scrollIndicators(.hidden)
-            .background(.fill.tertiary, in: .rect(cornerRadius: 12))
+            .background(.fill.tertiary, in: .rect(cornerRadius: Theme.Radius.small))
         }
     }
 

@@ -97,6 +97,9 @@ final class LessonViewModel {
             topic: conversation.topic,
             curriculum: conversation.pathStep?.curriculum,
             practicing: conversation.practiceLanguage,
+            // A path explains in the language its goal was written in, even
+            // when its step titles (the first question) are in another.
+            explainIn: conversation.explanationLanguage,
             on: provider.kind
         )
         task = Task {

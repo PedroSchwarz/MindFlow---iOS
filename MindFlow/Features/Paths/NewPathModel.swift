@@ -32,7 +32,10 @@ final class NewPathModel {
         do {
             let provider = try providers.provider(for: .plan, inputLength: goal.count)
             let draft = try await provider.plan(
-                instructions: Prompts.plan(level: level, topic: topic, practicing: language),
+                instructions: Prompts.plan(
+                    level: level, topic: topic, practicing: language,
+                    writtenIn: WrittenLanguage.name(of: goal)
+                ),
                 goal: goal
             )
             let plan = try PathPlan(draft, goal: goal)

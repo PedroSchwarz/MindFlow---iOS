@@ -27,7 +27,7 @@ final class QuizViewModel {
             let provider = try router.provider(for: .quiz, inputLength: transcript.count)
             source = provider.kind
             let draft = try await provider.quiz(
-                instructions: Prompts.quiz(conversation.mode),
+                instructions: Prompts.quiz(conversation.mode, explainIn: conversation.explanationLanguage),
                 transcript: transcript
             )
             questions = try QuizQuestion.validated(draft, limit: Prompts.quizLength)

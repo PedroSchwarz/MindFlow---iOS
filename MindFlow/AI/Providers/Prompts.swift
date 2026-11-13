@@ -4,17 +4,24 @@ import Foundation
 enum Prompts {
     static let quizLength = 5
 
-    private static let formatting =
-        "Format with Markdown (short paragraphs, lists, bold key terms) when it helps. "
-        + "Write formulas and symbols as plain text or Unicode (Na⁺, x², √2), never LaTeX: "
-        + "it is shown as is. Answer in the language of the question. If you are not sure "
-        + "about something, say so instead of guessing."
+    /// `explainIn` names the learner's language when it's known (in a
+    /// path); otherwise answers follow the question's language.
+    private static func formatting(explainIn: String?) -> String {
+        let language = explainIn.map {
+            "Write in \($0), the learner's language, even when the topic is another language."
+        } ?? "Answer in the language of the question."
+        return "Format with Markdown (short paragraphs, lists, bold key terms) when it helps. "
+            + "Write formulas and symbols as plain text or Unicode (Na⁺, x², √2), never LaTeX: "
+            + "it is shown as is. \(language) If you are not sure about something, say so instead "
+            + "of guessing."
+    }
 
     static func answer(
         _ mode: LessonMode,
         topic: Topic? = nil,
         curriculum: String? = nil,
         practicing language: PracticeLanguage? = nil,
+        explainIn: String? = nil,
         on provider: AIProviderKind
     ) -> String {
         let role: String
@@ -35,14 +42,14 @@ enum Prompts {
             " The conversation is about \($0.promptName): answer from the perspective of this topic."
         } ?? ""
         let path = curriculum.map { " \($0)" } ?? ""
-        let speaking = language.map { " " + practice($0) } ?? ""
-        return role + about + path + speaking + length + " " + formatting
+        let speaking = language.map { " " + practice($0, explainIn: explainIn) } ?? ""
+        return role + about + path + speaking + length + " " + formatting(explainIn: explainIn)
     }
 
     /// Asks for every phrase to hear or say as a `[phrase](speak:)` link.
-    static func practice(_ language: PracticeLanguage) -> String {
+    static func practice(_ language: PracticeLanguage, explainIn: String? = nil) -> String {
         "The learner is learning to understand and speak \(language.nativeName) (\(language.tag)). "
-            + "Explain in the language of the question, and write every \(language.nativeName) word, "
+            + "Explain in \(explainIn ?? "the language of the question"), and write every \(language.nativeName) word, "
             + "phrase or sentence the learner should hear or say as a Markdown link to speak:, like "
             + "[phrase](speak:), so the app can read it aloud. One phrase or sentence per link, only "
             + "text in \(language.nativeName) inside it, and translations or notes outside it. Include "
@@ -73,7 +80,14 @@ enum Prompts {
             + "quoting \(language.nativeName) words as they are."
     }
 
-    static func plan(level: LessonMode, topic: Topic?, practicing language: PracticeLanguage? = nil) -> String {
+    /// `writtenIn` is the language the goal is written in, which the plan
+    /// keeps even when the goal is to learn another language.
+    static func plan(
+        level: LessonMode,
+        topic: Topic?,
+        practicing language: PracticeLanguage? = nil,
+        writtenIn: String
+    ) -> String {
         let about = topic.map {
             " The learner is interested in \($0.promptName): draw examples from it where they fit."
         } ?? ""
@@ -88,15 +102,18 @@ enum Prompts {
             + "short title and a one-sentence summary. When the goal is to speak a language, set "
             + "practiceLanguage to its tag (one of \(PracticeLanguage.allCases.map(\.tag).joined(separator: ", "))) "
             + "and plan lessons around everyday situations and phrases to say aloud.\(speaking)\(about) "
-            + "Use the language of the goal."
+            + "Write the title, summary, step titles and objectives in \(writtenIn), the language the "
+            + "goal is written in, even when the goal is to learn another language."
     }
 
-    static func quiz(_ mode: LessonMode) -> String {
-        "You write quizzes that check what a learner understood from a conversation. "
+    static func quiz(_ mode: LessonMode, explainIn: String? = nil) -> String {
+        let language = explainIn.map {
+            "Write the questions and explanations in \($0), quoting words of any language being learned as they are."
+        } ?? "Use the language of the conversation."
+        return "You write quizzes that check what a learner understood from a conversation. "
             + "Write \(quizLength) multiple-choice questions for \(mode.audience) about the most "
             + "important ideas in it, from recall to applying them. Each has four plausible options "
-            + "with exactly one correct, and a one-sentence explanation of why. Use the language of "
-            + "the conversation."
+            + "with exactly one correct, and a one-sentence explanation of why. \(language)"
     }
 
     static func transcript(_ messages: [Message]) -> String {

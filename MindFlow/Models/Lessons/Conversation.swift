@@ -41,6 +41,12 @@ final class Conversation {
     /// The language its path practices speaking, if it's a path lesson.
     var practiceLanguage: PracticeLanguage? { pathStep?.path?.practiceLanguage }
 
+    /// In a path, the language its goal was written in, which its lessons
+    /// and quizzes explain in even when they teach another language.
+    var explanationLanguage: String? {
+        pathStep?.path.map { WrittenLanguage.name(of: $0.goal) }
+    }
+
     /// Messages oldest first.
     var orderedMessages: [Message] {
         (messages ?? []).sorted { $0.createdAt < $1.createdAt }

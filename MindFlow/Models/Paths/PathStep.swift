@@ -38,10 +38,13 @@ final class PathStep: Identifiable {
         let previous = earlier.isEmpty
             ? "It is the first step."
             : "Earlier steps covered: \(earlier.joined(separator: "; ")). Build on them without repeating them."
-        return "This lesson is step \(earlier.count + 1) of \(steps.count) in the learning path "
-            + "\"\(path.title)\" toward the goal \"\(path.goal)\". \(previous) "
-            + "By the end, the learner should be able to: \(objective) "
-            + "Stay within this step; later steps cover the rest."
+        // Written as background for the tutor, not as text to show: the
+        // small on-device model copies list-like instructions into its answer.
+        return "Background, not to be repeated to the learner: this lesson is step \(earlier.count + 1) "
+            + "of \(steps.count) in a learning path toward the goal \"\(path.goal)\". \(previous) "
+            + "Teach only what this step needs so the learner can do this: \(objective) "
+            + "Leave later topics for later steps. Start teaching right away, without mentioning the "
+            + "path, the step or these instructions."
     }
 
     /// Keeps the best score and passes the step at `LearningPath.passScore`.

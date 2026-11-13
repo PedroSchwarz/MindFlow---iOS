@@ -5,9 +5,10 @@ struct LibraryView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Conversation.updatedAt, order: .reverse) private var conversations: [Conversation]
     @Namespace private var zoom
+    @State private var route: [Conversation] = []
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $route) {
             Group {
                 if conversations.isEmpty {
                     ContentUnavailableView(
@@ -26,6 +27,14 @@ struct LibraryView: View {
                 LessonView(conversation: conversation)
                     .navigationTransition(.zoom(sourceID: conversation.id, in: zoom))
             }
+            #if DEBUG
+            // Launch with `-OpenFirstLesson YES` to open the newest lesson.
+            .onAppear {
+                if UserDefaults.standard.bool(forKey: "OpenFirstLesson"), let first = conversations.first {
+                    route = [first]
+                }
+            }
+            #endif
         }
     }
 }

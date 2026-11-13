@@ -64,7 +64,36 @@ struct MarkdownView: View {
             }
             .scrollIndicators(.hidden)
             .background(.fill.tertiary, in: .rect(cornerRadius: Theme.Radius.small))
+        case .table(let header, let rows):
+            table(header: header, rows: rows)
         }
+    }
+
+    /// Columns share the width and wrap, so a table never runs off screen.
+    private func table(header: [String], rows: [[String]]) -> some View {
+        Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 14, verticalSpacing: 10) {
+            if !header.isEmpty {
+                GridRow {
+                    ForEach(Array(header.enumerated()), id: \.offset) { _, cell in
+                        inline(cell).font(.subheadline.weight(.semibold))
+                    }
+                }
+                Divider()
+            }
+            ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
+                if index > 0 {
+                    Divider().opacity(0.5)
+                }
+                GridRow {
+                    ForEach(Array(row.enumerated()), id: \.offset) { _, cell in
+                        inline(cell).font(.subheadline)
+                    }
+                }
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.fill.quaternary, in: .rect(cornerRadius: Theme.Radius.small))
     }
 
     private func inline(_ markdown: String) -> Text {

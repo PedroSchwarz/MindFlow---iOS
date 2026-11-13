@@ -74,4 +74,36 @@ import Testing
     @Test func hashWithoutASpaceIsNotAHeading() {
         #expect(MarkdownBlock.parse("#hashtag") == [.paragraph("#hashtag")])
     }
+
+    @Test func parsesATableWithAHeader() {
+        let text = """
+        Practice:
+        | Phrase | Meaning |
+        | :--- | :---: |
+        | [Hallo](speak:) | Hello |
+        | [Guten Tag](speak:) | Good day |
+
+        Now try them.
+        """
+        #expect(MarkdownBlock.parse(text) == [
+            .paragraph("Practice:"),
+            .table(header: ["Phrase", "Meaning"], rows: [
+                ["[Hallo](speak:)", "Hello"],
+                ["[Guten Tag](speak:)", "Good day"],
+            ]),
+            .paragraph("Now try them."),
+        ])
+    }
+
+    @Test func padsShortRowsAndKeepsEscapedPipes() {
+        #expect(MarkdownBlock.parse("| a | b \\| c |\n| d |") == [
+            .table(header: [], rows: [["a", "b | c"], ["d", ""]]),
+        ])
+    }
+
+    @Test func rendersAHalfStreamedRow() {
+        #expect(MarkdownBlock.parse("| A | B |\n|---|---|\n| Ich") == [
+            .table(header: ["A", "B"], rows: [["Ich", ""]]),
+        ])
+    }
 }

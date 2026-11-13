@@ -100,7 +100,7 @@ struct PhrasePracticeView: View {
     private var status: some View {
         switch model.step {
         case .idle:
-            Text("Listen first, then say it yourself. With MindFlow Premium, Gemini tells you how close you came.")
+            Text("Listen first, then say it yourself. With MindFlow Premium, you'll hear how close you came.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         case .recording:

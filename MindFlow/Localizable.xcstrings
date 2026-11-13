@@ -4,6 +4,22 @@
     "" : {
       "shouldTranslate" : false
     },
+    "Cloud" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nube"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuvem"
+          }
+        }
+      }
+    },
     "For a language you want to speak, lessons mark phrases to hear and say aloud. Language paths are part of Premium." : {
       "localizations" : {
         "es" : {
@@ -16,6 +32,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Para um idioma que você quer falar, as lições marcam frases para ouvir e dizer em voz alta. Trilhas de idiomas fazem parte do Premium."
+          }
+        }
+      }
+    },
+    "Full lessons with advanced AI" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecciones completas con IA avanzada"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lições completas com IA avançada"
           }
         }
       }
@@ -47,7 +79,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aprender %@ exige frases, gramática e pronúncia precisas. A IA deste dispositivo pode errar, então as trilhas de idiomas usam nossa IA avançada, incluída no MindFlow Premium."
+            "value" : "Aprender %@ exige frases, gramática e pronúncia precisas. A IA deste aparelho pode errar, então as trilhas de idiomas usam nossa IA avançada, incluída no MindFlow Premium."
           }
         }
       }
@@ -63,7 +95,23 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As lições desta trilha são escritas no seu dispositivo, que pode errar com idiomas. O Premium usa nossa IA avançada para lições de idiomas precisas e feedback de pronúncia."
+            "value" : "As lições desta trilha são escritas no seu aparelho, que pode errar com idiomas. O Premium usa nossa IA avançada para lições de idiomas precisas e feedback de pronúncia."
+          }
+        }
+      }
+    },
+    "Listen first, then say it yourself. With MindFlow Premium, you'll hear how close you came." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escucha primero y luego dilo tú. Con MindFlow Premium, sabrás cuánto te acercaste."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouça primeiro e depois diga você. Com o MindFlow Premium, você descobre o quanto chegou perto."
           }
         }
       }
@@ -128,6 +176,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diga uma frase em voz alta e veja o quanto chegou perto, som por som."
+          }
+        }
+      }
+    },
+    "This photo has no text to read on this device. Turn on cloud AI in Settings to learn from it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta foto no tiene texto que leer en este dispositivo. Activa la IA en la nube en Ajustes para aprender de ella."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta foto não tem texto para ler neste aparelho. Ative a IA na nuvem nos Ajustes para aprender com ela."
+          }
+        }
+      }
+    },
+    "Unlimited full lessons. Free: %lld of %lld cloud answers left this month." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Unlimited full lessons. Free: %1$lld of %2$lld cloud answers left this month."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecciones completas ilimitadas. Gratis: te quedan %1$lld de %2$lld respuestas en la nube este mes."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lições completas ilimitadas. Grátis: restam %1$lld de %2$lld respostas na nuvem este mês."
+          }
+        }
+      }
+    },
+    "Written in the cloud" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escrito en la nube"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escrito na nuvem"
+          }
+        }
+      }
+    },
+    "You've used this month's free cloud answers. MindFlow Premium unlocks unlimited lessons." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has usado las respuestas gratis en la nube de este mes. MindFlow Premium desbloquea lecciones ilimitadas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você usou as respostas grátis na nuvem deste mês. O MindFlow Premium libera lições ilimitadas."
           }
         }
       }
@@ -1717,22 +1835,6 @@
         }
       }
     },
-    "Full lessons by Gemini" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lecciones completas con Gemini"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lições completas com o Gemini"
-          }
-        }
-      }
-    },
     "Gaming" : {
       "localizations" : {
         "es" : {
@@ -1745,22 +1847,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Games"
-          }
-        }
-      }
-    },
-    "Gemini" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gemini"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gemini"
           }
         }
       }
@@ -2417,22 +2503,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvir"
-          }
-        }
-      }
-    },
-    "Listen first, then say it yourself. With MindFlow Premium, Gemini tells you how close you came." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escucha primero y luego dilo tú. Con MindFlow Premium, Gemini te dice cuánto te acercaste."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouça primeiro e depois diga você. Com o MindFlow Premium, o Gemini diz o quanto você chegou perto."
           }
         }
       }
@@ -4722,22 +4792,6 @@
         }
       }
     },
-    "This photo has no text to read on this device. Turn on cloud AI in Settings so Gemini can look at it." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta foto no tiene texto que leer en este dispositivo. Activa la IA en la nube en Ajustes para que Gemini pueda verla."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta foto não tem texto para ler neste aparelho. Ative a IA na nuvem nos Ajustes para o Gemini poder vê-la."
-          }
-        }
-      }
-    },
     "Time" : {
       "localizations" : {
         "es" : {
@@ -4964,28 +5018,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Respostas ilimitadas, mesmo onde a Apple Intelligence não está disponível."
-          }
-        }
-      }
-    },
-    "Unlimited lessons by Gemini. Free: %lld of %lld cloud answers left this month." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Unlimited lessons by Gemini. Free: %1$lld of %2$lld cloud answers left this month."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lecciones ilimitadas con Gemini. Gratis: te quedan %1$lld de %2$lld respuestas en la nube este mes."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lições ilimitadas com o Gemini. Grátis: restam %1$lld de %2$lld respostas na nuvem este mês."
           }
         }
       }
@@ -5262,22 +5294,6 @@
         }
       }
     },
-    "Written by Gemini in the cloud" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escrito por Gemini en la nube"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escrito pelo Gemini na nuvem"
-          }
-        }
-      }
-    },
     "Written on this device" : {
       "localizations" : {
         "es" : {
@@ -5360,22 +5376,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Você tirou %1$@ nos últimos quizzes do nível %2$@. Pronto para ir mais fundo."
-          }
-        }
-      }
-    },
-    "You've used this month's free cloud answers. MindFlow Premium unlocks unlimited lessons by Gemini." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Has usado las respuestas gratis en la nube de este mes. MindFlow Premium desbloquea lecciones ilimitadas con Gemini."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você usou as respostas grátis na nuvem deste mês. O MindFlow Premium libera lições ilimitadas com o Gemini."
           }
         }
       }

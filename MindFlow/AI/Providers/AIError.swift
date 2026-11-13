@@ -22,7 +22,7 @@ enum AIError: LocalizedError, Equatable {
         case .unavailable:
             String(localized: "On-device AI isn't available here, and cloud AI is off. Turn it on in Settings to continue.")
         case .needsPremium:
-            String(localized: "You've used this month's free cloud answers. MindFlow Premium unlocks unlimited lessons by Gemini.")
+            String(localized: "You've used this month's free cloud answers. MindFlow Premium unlocks unlimited lessons.")
         case .blocked:
             String(localized: "This answer was withheld. Try rephrasing the question.")
         case .emptyAnswer:
@@ -32,7 +32,7 @@ enum AIError: LocalizedError, Equatable {
         case .invalidPlan:
             String(localized: "Couldn't plan a path for this goal. Try describing it differently.")
         case .imageNeedsCloud:
-            String(localized: "This photo has no text to read on this device. Turn on cloud AI in Settings so Gemini can look at it.")
+            String(localized: "This photo has no text to read on this device. Turn on cloud AI in Settings to learn from it.")
         case .premiumFeature:
             String(localized: "Pronunciation feedback comes with MindFlow Premium.")
         case .network(let detail):

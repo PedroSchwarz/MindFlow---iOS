@@ -47,7 +47,7 @@ struct SettingsView: View {
                 Text("MindFlow Premium")
             } footer: {
                 if !subscriptions.hasPremium {
-                    Text("Unlimited lessons by Gemini. Free: \(router.allowance.remaining) of \(CloudAllowance.monthlyLimit) cloud answers left this month.")
+                    Text("Unlimited full lessons. Free: \(router.allowance.remaining) of \(CloudAllowance.monthlyLimit) cloud answers left this month.")
                 }
             }
 

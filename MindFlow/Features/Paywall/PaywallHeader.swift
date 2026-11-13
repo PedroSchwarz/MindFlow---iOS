@@ -23,7 +23,7 @@ struct PaywallHeader: View {
             VStack(alignment: .leading, spacing: 0) {
                 FeatureRow(
                     symbol: "sparkles",
-                    title: "Full lessons by Gemini",
+                    title: "Full lessons with advanced AI",
                     detail: "Richer, more accurate lessons on any topic, at any level."
                 )
                 Divider().padding(.vertical, 16)

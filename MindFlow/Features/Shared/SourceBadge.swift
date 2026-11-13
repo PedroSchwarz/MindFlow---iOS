@@ -6,13 +6,13 @@ struct SourceBadge: View {
 
     var body: some View {
         Label {
-            Text(source == .onDevice ? "On device" : "Gemini")
+            Text(source == .onDevice ? "On device" : "Cloud")
         } icon: {
             Image(systemName: source == .onDevice ? "iphone" : "cloud")
         }
         .font(.caption.weight(.medium))
         .foregroundStyle(.secondary)
         .labelStyle(.titleAndIcon)
-        .accessibilityLabel(source == .onDevice ? Text("Written on this device") : Text("Written by Gemini in the cloud"))
+        .accessibilityLabel(source == .onDevice ? Text("Written on this device") : Text("Written in the cloud"))
     }
 }

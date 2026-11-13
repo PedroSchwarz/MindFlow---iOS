@@ -33,13 +33,13 @@ import UIKit
         #expect(file.describedText(limit: 100).contains("no readable text"))
     }
 
-    @Test func readsAPDF() throws {
+    @Test func readsAPDF() async throws {
         let data = UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 612, height: 792)).pdfData { context in
             context.beginPage()
             ("The mitochondria is the powerhouse of the cell." as NSString)
                 .draw(at: CGPoint(x: 72, y: 72), withAttributes: [.font: UIFont.systemFont(ofSize: 14)])
         }
-        let file = try Attachment.pdf(data, name: "Biology notes")
+        let file = try await Attachment.pdf(data, name: "Biology notes")
         #expect(file.kind == .pdf)
         #expect(file.text.contains("powerhouse"))
         #expect(file.describedText(limit: 1_000).hasPrefix("Text of the attached document \"Biology notes\""))
@@ -47,7 +47,7 @@ import UIKit
 
     @Test func rejectsWhatIsntAFile() async {
         await #expect(throws: AttachmentError.self) { try await Attachment.image(Data("nope".utf8)) }
-        #expect(throws: AttachmentError.self) { try Attachment.pdf(Data("nope".utf8), name: "x") }
+        await #expect(throws: AttachmentError.self) { try await Attachment.pdf(Data("nope".utf8), name: "x") }
     }
 
     @Test func longTextIsCutForTheModel() {

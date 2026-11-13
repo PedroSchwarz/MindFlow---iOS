@@ -32,7 +32,9 @@ nonisolated struct Attachment: Equatable, Sendable {
     /// A photo whose words can't carry the question.
     var needsVision: Bool { kind == .image && text.count < Self.minReadableText }
 
-    /// Scales and compresses the photo, then reads its text.
+    /// Scales and compresses the photo, then reads its text. Off the main
+    /// actor: a full-size photo takes a noticeable moment to redraw.
+    @concurrent
     static func image(_ data: Data, name: String = String(localized: "Photo")) async throws -> Attachment {
         guard let image = UIImage(data: data) else { throw AttachmentError.unreadable }
         let scaled = image.scaled(toFit: maxImageSide)
@@ -41,7 +43,18 @@ nonisolated struct Attachment: Equatable, Sendable {
         return Attachment(kind: .image, data: jpeg, name: name, text: String(text.prefix(maxTextLength)))
     }
 
-    static func pdf(_ data: Data, name: String) throws -> Attachment {
+    /// Reads a PDF the learner picked, which may sit outside the sandbox.
+    @concurrent
+    static func pdf(at url: URL) async throws -> Attachment {
+        let access = url.startAccessingSecurityScopedResource()
+        defer { if access { url.stopAccessingSecurityScopedResource() } }
+        let data = try Data(contentsOf: url)
+        return try await pdf(data, name: url.deletingPathExtension().lastPathComponent)
+    }
+
+    /// Off the main actor: a long document takes a while to read through.
+    @concurrent
+    static func pdf(_ data: Data, name: String) async throws -> Attachment {
         guard data.count <= maxPDFSize else { throw AttachmentError.tooLarge }
         guard let document = PDFDocument(data: data) else { throw AttachmentError.unreadable }
         let text = (document.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines)

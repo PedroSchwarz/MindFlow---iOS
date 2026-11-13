@@ -187,14 +187,15 @@ struct ComposeBar: View {
     }
 
     private func attachPDF(at url: URL) {
-        let access = url.startAccessingSecurityScopedResource()
-        defer { if access { url.stopAccessingSecurityScopedResource() } }
-        do {
-            let data = try Data(contentsOf: url)
-            let file = try Attachment.pdf(data, name: url.deletingPathExtension().lastPathComponent)
-            withAnimation(.smooth) { attachment?.wrappedValue = file }
-        } catch {
-            attachError = error.localizedDescription
+        isPreparing = true
+        Task {
+            defer { isPreparing = false }
+            do {
+                let file = try await Attachment.pdf(at: url)
+                withAnimation(.smooth) { attachment?.wrappedValue = file }
+            } catch {
+                attachError = error.localizedDescription
+            }
         }
     }
 

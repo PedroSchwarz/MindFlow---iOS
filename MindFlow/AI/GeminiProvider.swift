@@ -40,27 +40,31 @@ struct GeminiProvider: AIProvider {
             return ModelContent(role: turn.role == .user ? "user" : "model", parts: turnParts)
         } + [ModelContent(role: "user", parts: parts)]
 
-        return AsyncThrowingStream { continuation in
-            let task = Task {
-                do {
-                    var answer = ""
-                    for try await chunk in try model.generateContentStream(contents) {
-                        try Self.checkBlocked(chunk)
-                        if let text = chunk.text, !text.isEmpty {
-                            answer += text
-                            continuation.yield(answer)
-                        }
+        // Each value is the whole answer so far, so only the newest matters.
+        let (stream, continuation) = AsyncThrowingStream.makeStream(
+            of: String.self,
+            bufferingPolicy: .bufferingNewest(1)
+        )
+        let task = Task {
+            do {
+                var answer = ""
+                for try await chunk in try model.generateContentStream(contents) {
+                    try Self.checkBlocked(chunk)
+                    if let text = chunk.text, !text.isEmpty {
+                        answer += text
+                        continuation.yield(answer)
                     }
-                    guard !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-                        throw AIError.emptyAnswer
-                    }
-                    continuation.finish()
-                } catch {
-                    continuation.finish(throwing: Self.mapped(error))
                 }
+                guard !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                    throw AIError.emptyAnswer
+                }
+                continuation.finish()
+            } catch {
+                continuation.finish(throwing: Self.mapped(error))
             }
-            continuation.onTermination = { _ in task.cancel() }
         }
+        continuation.onTermination = { _ in task.cancel() }
+        return stream
     }
 
     func quiz(instructions: String, transcript: String) async throws -> QuizDraft {

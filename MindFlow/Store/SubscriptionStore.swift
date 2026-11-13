@@ -22,6 +22,7 @@ final class SubscriptionStore {
     init(listen: Bool = true) {
         guard listen else { return }
         updates = Task { [weak self] in
+            await self?.refresh()
             for await update in Transaction.updates {
                 if case .verified(let transaction) = update {
                     await transaction.finish()
@@ -29,7 +30,10 @@ final class SubscriptionStore {
                 await self?.refresh()
             }
         }
-        Task { await refresh() }
+    }
+
+    isolated deinit {
+        updates?.cancel()
     }
 
     /// Re-reads the current entitlements: after a purchase, a restore, or

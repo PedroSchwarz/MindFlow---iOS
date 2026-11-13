@@ -44,27 +44,31 @@ struct OnDeviceProvider: AIProvider {
             [prompt, $0.describedText(limit: Self.inputBudget / 2)].filter { !$0.isEmpty }.joined(separator: "\n\n")
         } ?? prompt
         let fullPrompt = Self.prompt(withFile, after: history)
-        return AsyncThrowingStream { continuation in
-            let task = Task {
-                do {
-                    let session = LanguageModelSession(instructions: instructions)
-                    var latest = ""
-                    for try await snapshot in session.streamResponse(to: fullPrompt) {
-                        latest = snapshot.content
-                        continuation.yield(latest)
-                    }
-                    if latest.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                        throw AIError.emptyAnswer
-                    }
-                    continuation.finish()
-                } catch let error as LanguageModelSession.GenerationError {
-                    continuation.finish(throwing: Self.mapped(error))
-                } catch {
-                    continuation.finish(throwing: error)
+        // Each value is the whole answer so far, so only the newest matters.
+        let (stream, continuation) = AsyncThrowingStream.makeStream(
+            of: String.self,
+            bufferingPolicy: .bufferingNewest(1)
+        )
+        let task = Task {
+            do {
+                let session = LanguageModelSession(instructions: instructions)
+                var latest = ""
+                for try await snapshot in session.streamResponse(to: fullPrompt) {
+                    latest = snapshot.content
+                    continuation.yield(latest)
                 }
+                if latest.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    throw AIError.emptyAnswer
+                }
+                continuation.finish()
+            } catch let error as LanguageModelSession.GenerationError {
+                continuation.finish(throwing: Self.mapped(error))
+            } catch {
+                continuation.finish(throwing: error)
             }
-            continuation.onTermination = { _ in task.cancel() }
         }
+        continuation.onTermination = { _ in task.cancel() }
+        return stream
     }
 
     func quiz(instructions: String, transcript: String) async throws -> QuizDraft {

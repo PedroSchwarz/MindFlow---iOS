@@ -24,13 +24,28 @@ import Testing
         return router
     }
 
-    @Test func cloudIsAllowedByDefault() {
+    @Test func cloudWaitsForTheLearnersChoice() throws {
         let router = AIRouter(
-            cloud: nil,
+            cloud: GeminiProvider(modelName: "gemini-test"),
             defaults: UserDefaults(suiteName: "AIRouterTests-\(UUID().uuidString)")!,
             onDeviceStatus: { .available }
         )
-        #expect(router.allowsCloud)
+        router.hasPremium = true
+        #expect(!router.allowsCloud)
+        #expect(!router.hasChosenCloud)
+        #expect(try router.provider(for: .answer(.student), inputLength: 100).kind == .onDevice, "nothing is sent yet")
+
+        router.allowsCloud = true
+        #expect(router.hasChosenCloud)
+        #expect(try router.provider(for: .answer(.student), inputLength: 100).kind == .cloud)
+    }
+
+    @Test func remembersTheChoice() {
+        let defaults = UserDefaults(suiteName: "AIRouterTests-\(UUID().uuidString)")!
+        AIRouter(cloud: nil, defaults: defaults, onDeviceStatus: { .available }).allowsCloud = false
+        let later = AIRouter(cloud: nil, defaults: defaults, onDeviceStatus: { .available })
+        #expect(later.hasChosenCloud)
+        #expect(!later.allowsCloud)
     }
 
     // MARK: Premium

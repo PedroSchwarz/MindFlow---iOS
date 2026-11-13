@@ -4,6 +4,22 @@
     "" : {
       "shouldTranslate" : false
     },
+    "Allow Cloud AI" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir IA en la nube"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir IA na nuvem"
+          }
+        }
+      }
+    },
     "Cloud" : {
       "localizations" : {
         "es" : {
@@ -52,6 +68,22 @@
         }
       }
     },
+    "Google doesn't use your requests to train its models." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google no usa tus solicitudes para entrenar sus modelos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Google não usa suas solicitações para treinar os modelos dele."
+          }
+        }
+      }
+    },
     "Its lessons are deleted too. Review cards from them stay." : {
       "localizations" : {
         "es" : {
@@ -64,6 +96,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "As lições dela também são excluídas. Os cartões de revisão que vieram delas ficam."
+          }
+        }
+      }
+    },
+    "Just the conversation you're in, with any photo, PDF or recording you add. Never your name, Apple Account or location." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo la conversación en la que estás, con las fotos, PDF o grabaciones que añadas. Nunca tu nombre, tu Cuenta de Apple ni tu ubicación."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só a conversa atual, com as fotos, PDFs ou gravações que você adicionar. Nunca seu nome, sua Conta Apple ou sua localização."
           }
         }
       }
@@ -128,6 +176,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouça primeiro e depois diga você. Com o MindFlow Premium, você descobre o quanto chegou perto."
+          }
+        }
+      }
+    },
+    "MindFlow answers on your device whenever it can. Full lessons, photos, pronunciation feedback and questions your device can't handle are sent to Google's Gemini to be answered." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MindFlow responde en tu dispositivo siempre que puede. Las lecciones completas, las fotos, los comentarios de pronunciación y las preguntas que tu dispositivo no puede resolver se envían a Gemini de Google para responderlas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O MindFlow responde no seu aparelho sempre que pode. Lições completas, fotos, feedback de pronúncia e perguntas que seu aparelho não consegue resolver são enviados ao Gemini do Google para serem respondidos."
+          }
+        }
+      }
+    },
+    "Not used for training" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se usa para entrenar"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não é usado para treinamento"
+          }
+        }
+      }
+    },
+    "Only what's needed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo lo necesario"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só o necessário"
+          }
+        }
+      }
+    },
+    "Read the Privacy Policy" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer la Política de privacidad"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ler a Política de Privacidade"
           }
         }
       }
@@ -234,6 +346,54 @@
         }
       }
     },
+    "Use cloud AI?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Usar IA en la nube?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar IA na nuvem?"
+          }
+        }
+      }
+    },
+    "Use On-Device Only" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar solo en el dispositivo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar só no aparelho"
+          }
+        }
+      }
+    },
+    "Without it, MindFlow works on your device only. Change it any time in Settings." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin ella, MindFlow funciona solo en tu dispositivo. Puedes cambiarlo cuando quieras en Ajustes."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem ela, o MindFlow funciona só no seu aparelho. Mude quando quiser nos Ajustes."
+          }
+        }
+      }
+    },
     "Written in the cloud" : {
       "localizations" : {
         "es" : {
@@ -262,6 +422,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Você usou as respostas grátis na nuvem deste mês. O MindFlow Premium libera lições ilimitadas."
+          }
+        }
+      }
+    },
+    "Your choice" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tú decides"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você decide"
           }
         }
       }

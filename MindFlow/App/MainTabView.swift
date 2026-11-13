@@ -7,6 +7,8 @@ struct MainTabView: View {
     @Query(sort: \ReviewCard.dueAt) private var cards: [ReviewCard]
     @Environment(\.scenePhase) private var scenePhase
     @Environment(ReviewReminders.self) private var reminders
+    @Environment(AIRouter.self) private var router
+    @State private var asksForCloudConsent = false
 
     /// Read on every render; `scenePhase` re-renders it on returning.
     private var dueCount: Int {
@@ -35,6 +37,12 @@ struct MainTabView: View {
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
+        // Right after onboarding, or on the next launch for anyone who never
+        // chose: before anything can be sent to the cloud.
+        .onChange(of: router.hasChosenCloud, initial: true) { _, hasChosen in
+            asksForCloudConsent = !hasChosen && router.isCloudConfigured
+        }
+        .sheet(isPresented: $asksForCloudConsent) { CloudConsentSheet() }
         #if DEBUG
         .onAppear(perform: seedLessons)
         #endif

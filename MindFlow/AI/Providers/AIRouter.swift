@@ -14,10 +14,18 @@ import Observation
 ///    is off or not configured.
 @Observable
 final class AIRouter: AIProviderSource {
-    /// The learner's choice to let requests leave the device at all.
+    /// The learner's choice to let requests leave the device at all. Off
+    /// until they've chosen: nothing is sent without their permission.
     var allowsCloud: Bool {
-        didSet { defaults.set(allowsCloud, forKey: Self.allowsCloudKey) }
+        didSet {
+            defaults.set(allowsCloud, forKey: Self.allowsCloudKey)
+            hasChosenCloud = true
+        }
     }
+
+    /// Whether the learner has said yes or no to cloud AI, here or in
+    /// Settings. Until then the app asks (see `CloudConsentSheet`).
+    private(set) var hasChosenCloud: Bool
 
     /// Set from `SubscriptionStore`.
     var hasPremium = false
@@ -43,7 +51,9 @@ final class AIRouter: AIProviderSource {
         self.allowance = allowance ?? CloudAllowance(defaults: defaults)
         self.readOnDeviceStatus = onDeviceStatus
         self.onDeviceStatus = onDeviceStatus()
-        self.allowsCloud = defaults.object(forKey: Self.allowsCloudKey) as? Bool ?? true
+        let choice = defaults.object(forKey: Self.allowsCloudKey) as? Bool
+        self.allowsCloud = choice ?? false
+        self.hasChosenCloud = choice != nil
     }
 
     var isCloudConfigured: Bool { cloud != nil }

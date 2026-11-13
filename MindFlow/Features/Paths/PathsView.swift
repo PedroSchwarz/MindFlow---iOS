@@ -4,6 +4,7 @@ import SwiftUI
 /// The Paths tab: goals broken into lessons taken in order.
 struct PathsView: View {
     @Query(sort: \LearningPath.createdAt, order: .reverse) private var paths: [LearningPath]
+    @Query(PathsView.recentLessons) private var recentLessons: [Conversation]
     @Environment(\.modelContext) private var modelContext
     @State private var route: [PathsRoute] = []
     @State private var showsNewPath = false
@@ -24,7 +25,11 @@ struct PathsView: View {
                     }
                 } else {
                     ScrollView {
-                        LazyVStack(spacing: 14) {
+                        LazyVStack(alignment: .leading, spacing: 14) {
+                            if !recentLessons.isEmpty {
+                                RecentLessonsSection(lessons: recentLessons)
+                                CardListHeader(title: "Paths")
+                            }
                             ForEach(paths) { path in
                                 NavigationLink(value: PathsRoute.path(path)) {
                                     PathCard(path: path)
@@ -84,6 +89,16 @@ struct PathsView: View {
         #endif
     }
 
+    /// The latest lessons taken in paths, for quick access.
+    private static var recentLessons: FetchDescriptor<Conversation> {
+        var descriptor = FetchDescriptor<Conversation>(
+            predicate: #Predicate { $0.pathStep != nil },
+            sortBy: [SortDescriptor(\.updatedAt, order: .reverse)]
+        )
+        descriptor.fetchLimit = 5
+        return descriptor
+    }
+
     #if DEBUG
     /// Launch with `-SeedPath YES` to add a path with its first step passed.
     private func seedSamplePath() {
@@ -106,7 +121,11 @@ struct PathsView: View {
             goal: "Understand how investing works", plan: plan, topic: Topic.find("technology"),
             level: .beginner, into: modelContext
         )
-        _ = path.orderedSteps.first?.recordQuiz(correct: 4, of: 5)
+        guard let first = path.orderedSteps.first else { return }
+        _ = first.recordQuiz(correct: 4, of: 5)
+        let lesson = Conversation(title: first.title, mode: .beginner, topic: path.topic)
+        modelContext.insert(lesson)
+        lesson.pathStep = first
     }
     #endif
 }

@@ -47,7 +47,8 @@ enum Prompts {
             + "[phrase](speak:), so the app can read it aloud. One phrase or sentence per link, only "
             + "text in \(language.nativeName) inside it, and translations or notes outside it. Include "
             + "a few short phrases to practice saying aloud. Spell every word with its own letters and "
-            + "accents, never transliterated."
+            + "accents, never transliterated. A link holds only real words as they are written, never "
+            + "a pronunciation guide or IPA: put any pronunciation hint after the link, in plain letters."
     }
 
     static func starters(languageCode: String) -> String {

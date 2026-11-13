@@ -34,6 +34,7 @@ struct MindFlowApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .dismissesKeyboardOnTapOutside()
                 .environment(router)
                 .environment(profile)
                 .environment(subscriptions)

@@ -25,6 +25,7 @@ struct ComposeBar: View {
     @State private var showsCamera = false
     @State private var isPreparing = false
     @State private var attachError: String?
+    @State private var showsAttachError = false
 
     private var hasAttachment: Bool { attachment?.wrappedValue != nil }
 
@@ -105,8 +106,7 @@ struct ComposeBar: View {
                 }
             }
         }
-        .alert("Couldn't attach this", isPresented: Binding(get: { attachError != nil }, set: { if !$0 { attachError = nil } })) {
-            Button("OK", role: .cancel) {}
+        .alert("Couldn't attach this", isPresented: $showsAttachError) {
         } message: {
             Text(attachError ?? "")
         }
@@ -182,6 +182,7 @@ struct ComposeBar: View {
                 withAnimation(.smooth) { attachment?.wrappedValue = file }
             } catch {
                 attachError = error.localizedDescription
+                showsAttachError = true
             }
         }
     }
@@ -195,6 +196,7 @@ struct ComposeBar: View {
                 withAnimation(.smooth) { attachment?.wrappedValue = file }
             } catch {
                 attachError = error.localizedDescription
+                showsAttachError = true
             }
         }
     }

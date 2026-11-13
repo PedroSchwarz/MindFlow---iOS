@@ -135,7 +135,10 @@ private struct ReviewSession: View {
                             insertion: .move(edge: .trailing).combined(with: .opacity),
                             removal: .move(edge: .leading).combined(with: .opacity)
                         ))
-                        .onTapGesture { reveal() }
+                        // A shortcut for the Show answer button, which VoiceOver
+                        // uses; a Button here would swallow taps on links.
+                        .onTapGesture(perform: reveal)
+                        .accessibilityAddTraits(isRevealed ? [] : .isButton)
                         .shadow(color: .black.opacity(0.06), radius: 10, y: 3)
                 }
                 .background(alignment: .bottom) { DeckLayers(count: min(dueCount - 1, 2)) }
@@ -304,7 +307,7 @@ private struct GradeBar: View {
                             Text(grade.title)
                                 .font(.subheadline.weight(.semibold))
                             Text(Self.interval(schedule.next(grade, now: now).dueAt.timeIntervalSince(now)))
-                                .font(.caption2)
+                                .font(.caption)
                                 .opacity(0.75)
                         }
                         .frame(maxWidth: .infinity)
@@ -459,16 +462,16 @@ private struct Forecast: View {
                  : "Nothing due this week")
                 .font(.subheadline.weight(.semibold))
             HStack(alignment: .bottom, spacing: 8) {
-                ForEach(Array(days.enumerated()), id: \.element.id) { index, day in
+                ForEach(days.enumerated(), id: \.element.id) { index, day in
                     VStack(spacing: 6) {
                         Text(day.count, format: .number)
-                            .font(.caption2.weight(.semibold))
+                            .font(.caption.weight(.semibold))
                             .foregroundStyle(day.count > 0 ? .primary : .tertiary)
                         RoundedRectangle(cornerRadius: 6)
                             .fill(day.count > 0 ? AnyShapeStyle(.tint) : AnyShapeStyle(.quaternary))
                             .frame(height: day.count > 0 ? max(10, 72 * CGFloat(day.count) / CGFloat(peak)) : 6)
                         (index == 0 ? Text("Today") : Text(day.date, format: .dateTime.weekday(.abbreviated)))
-                            .font(.caption2)
+                            .font(.caption)
                             .foregroundStyle(index == 0 ? .primary : .secondary)
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
@@ -619,10 +622,15 @@ private struct StatusLine<Title: View>: View {
 }
 
 #Preview {
-    let container = try! ModelContainer(
-        for: Schema(AppSchema.models),
-        configurations: ModelConfiguration(isStoredInMemoryOnly: true)
-    )
+    let container: ModelContainer
+    do {
+        container = try ModelContainer(
+            for: Schema(AppSchema.models),
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        )
+    } catch {
+        fatalError("Couldn't make the preview store: \(error)")
+    }
     let card = ReviewCard(
         front: "Why does sleep matter for memory?",
         back: "**It consolidates what you learned**\n\nDeep sleep replays the day's memories.",

@@ -143,7 +143,8 @@ private struct StreakGoalCard: View {
         VStack(alignment: .leading, spacing: 20) {
             HStack(spacing: 16) {
                 Image(systemName: snapshot.streakDays > 0 ? "flame.fill" : "flame")
-                    .font(.system(size: 40))
+                    .font(.largeTitle)
+                    .imageScale(.large)
                     .foregroundStyle(snapshot.streakDays > 0 ? AnyShapeStyle(.orange.gradient) : AnyShapeStyle(.secondary))
                     .symbolEffect(.bounce, options: .nonRepeating, value: snapshot.streakDays)
                     .accessibilityHidden(true)

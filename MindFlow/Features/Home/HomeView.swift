@@ -207,7 +207,7 @@ private struct TopicFilterBar: View {
     @Binding var selection: String?
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
+        ScrollView(.horizontal) {
             HStack(spacing: 8) {
                 chip(title: "All", symbol: "square.grid.2x2", color: .accentColor, id: nil)
                 ForEach(topics) { topic in
@@ -218,6 +218,7 @@ private struct TopicFilterBar: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
         }
+        .scrollIndicators(.hidden)
         .sensoryFeedback(.selection, trigger: selection)
     }
 

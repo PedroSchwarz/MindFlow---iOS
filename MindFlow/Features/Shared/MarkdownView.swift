@@ -56,11 +56,12 @@ struct MarkdownView: View {
                     Capsule().fill(.tint).frame(width: 3)
                 }
         case .code(let content):
-            ScrollView(.horizontal, showsIndicators: false) {
+            ScrollView(.horizontal) {
                 Text(content)
                     .font(.callout.monospaced())
                     .padding(14)
             }
+            .scrollIndicators(.hidden)
             .background(.fill.tertiary, in: .rect(cornerRadius: 12))
         }
     }

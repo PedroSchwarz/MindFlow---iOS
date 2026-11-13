@@ -472,7 +472,7 @@ private struct StepRow: View {
                     .foregroundStyle(.white)
             case .locked:
                 Image(systemName: "lock.fill")
-                    .font(.caption2)
+                    .font(.caption)
                     .foregroundStyle(.secondary)
             }
         }
@@ -627,7 +627,7 @@ struct NewPathView: View {
                 .animation(.smooth(duration: 0.2), value: isGoalFocused)
 
             if trimmedGoal.isEmpty {
-                ScrollView(.horizontal, showsIndicators: false) {
+                ScrollView(.horizontal) {
                     HStack(spacing: 8) {
                         ForEach(Self.ideas) { idea in
                             Button {
@@ -649,6 +649,7 @@ struct NewPathView: View {
                     }
                     .padding(.horizontal, 20)
                 }
+                .scrollIndicators(.hidden)
                 .padding(.horizontal, -20)
                 .scrollClipDisabled()
                 .transition(.opacity)
@@ -670,7 +671,7 @@ struct NewPathView: View {
 
     private var topicSection: some View {
         CardSection(title: "Topic", footer: "Optional. Examples in each lesson come from it.") {
-            ScrollView(.horizontal, showsIndicators: false) {
+            ScrollView(.horizontal) {
                 HStack(spacing: 8) {
                     TopicChip(title: "Any", symbol: "circle.dashed", color: .accentColor, isSelected: topicID == nil) {
                         withAnimation(.snappy) { topicID = nil }
@@ -683,6 +684,7 @@ struct NewPathView: View {
                 }
                 .padding(.horizontal, 20)
             }
+            .scrollIndicators(.hidden)
             .padding(.horizontal, -20)
             .scrollClipDisabled()
         }
@@ -884,22 +886,28 @@ private struct TopicChip: View {
 }
 
 #Preview {
-    let container = try! ModelContainer(
-        for: Schema(AppSchema.models),
-        configurations: ModelConfiguration(isStoredInMemoryOnly: true)
-    )
-    let plan = try! PathPlan(
-        PathPlanDraft(
-            title: "Investing basics",
-            summary: "Understand where your money goes and why.",
-            steps: [
-                PathPlanDraftStep(title: "What a stock is", objective: "Explain what owning a share means."),
-                PathPlanDraftStep(title: "Bonds and interest", objective: "Compare a bond with a savings account."),
-                PathPlanDraftStep(title: "Index funds", objective: "Say why diversification lowers risk."),
-            ]
-        ),
-        goal: "Understand how investing works"
-    )
+    let container: ModelContainer
+    let plan: PathPlan
+    do {
+        container = try ModelContainer(
+            for: Schema(AppSchema.models),
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        )
+        plan = try PathPlan(
+            PathPlanDraft(
+                title: "Investing basics",
+                summary: "Understand where your money goes and why.",
+                steps: [
+                    PathPlanDraftStep(title: "What a stock is", objective: "Explain what owning a share means."),
+                    PathPlanDraftStep(title: "Bonds and interest", objective: "Compare a bond with a savings account."),
+                    PathPlanDraftStep(title: "Index funds", objective: "Say why diversification lowers risk."),
+                ]
+            ),
+            goal: "Understand how investing works"
+        )
+    } catch {
+        fatalError("Couldn't make the preview data: \(error)")
+    }
     LearningPath.insert(goal: "Understand how investing works", plan: plan, topic: nil, level: .beginner, into: container.mainContext)
     return PathsView()
         .modelContainer(container)

@@ -4,422 +4,6 @@
     "" : {
       "shouldTranslate" : false
     },
-    "%lld of %lld right. Review the misses and try again." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld de %2$lld correctas. Repasa los fallos e inténtalo otra vez."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld de %2$lld certas. Revise os erros e tente de novo."
-          }
-        }
-      }
-    },
-    "%lld of %lld right. Review will help it stick." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld de %2$lld correctas. El repaso te ayudará a recordarlo."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld de %2$lld certas. A revisão vai ajudar a fixar."
-          }
-        }
-      }
-    },
-    "%lld of %lld right. You'll get there." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld de %2$lld correctas. Lo conseguirás."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld de %2$lld certas. Você chega lá."
-          }
-        }
-      }
-    },
-    "^[%lld card](inflect: true)" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "^[%lld tarjeta](inflect: true)"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "^[%lld cartão](inflect: true)"
-          }
-        }
-      }
-    },
-    "^[%lld card](inflect: true) reviewed. Each one comes back just before you'd forget it." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "^[%lld tarjeta repasada](inflect: true). Cada una vuelve justo antes de que la olvides."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "^[%lld cartão revisado](inflect: true). Cada um volta pouco antes de você esquecer."
-          }
-        }
-      }
-    },
-    "^[%lld card](inflect: true) this week" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "^[%lld tarjeta](inflect: true) esta semana"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "^[%lld cartão](inflect: true) esta semana"
-          }
-        }
-      }
-    },
-    "Answer" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Respuesta"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resposta"
-          }
-        }
-      }
-    },
-    "Coming up" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Próximamente"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Em breve"
-          }
-        }
-      }
-    },
-    "Correct" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Correctas"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Certas"
-          }
-        }
-      }
-    },
-    "Earlier" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Antes"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anteriores"
-          }
-        }
-      }
-    },
-    "Learning" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aprendiendo"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aprendendo"
-          }
-        }
-      }
-    },
-    "Missed" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Falladas"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erradas"
-          }
-        }
-      }
-    },
-    "New" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nueva"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Novo"
-          }
-        }
-      }
-    },
-    "Next card" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Próxima tarjeta"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Próximo cartão"
-          }
-        }
-      }
-    },
-    "Nice work." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buen trabajo."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bom trabalho."
-          }
-        }
-      }
-    },
-    "No cards are waiting. Take a quiz after a lesson to add more." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No hay tarjetas pendientes. Haz un cuestionario después de una lección para añadir más."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nenhum cartão pendente. Faça um quiz depois de uma lição para adicionar mais."
-          }
-        }
-      }
-    },
-    "Nothing due this week" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nada pendiente esta semana"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nada pendente esta semana"
-          }
-        }
-      }
-    },
-    "Previous 7 days" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Últimos 7 días"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Últimos 7 dias"
-          }
-        }
-      }
-    },
-    "Question %lld, correct" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pregunta %lld, correcta"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pergunta %lld, certa"
-          }
-        }
-      }
-    },
-    "Question %lld, missed" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pregunta %lld, fallada"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pergunta %lld, errada"
-          }
-        }
-      }
-    },
-    "Relearning" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reaprendiendo"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reaprendendo"
-          }
-        }
-      }
-    },
-    "Session done" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sesión terminada"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sessão concluída"
-          }
-        }
-      }
-    },
-    "Today" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hoy"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hoje"
-          }
-        }
-      }
-    },
-    "Worth another read." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vale la pena volver a leerla."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vale a pena reler."
-          }
-        }
-      }
-    },
-    "Yesterday" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ayer"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ontem"
-          }
-        }
-      }
-    },
-    "Your answers" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tus respuestas"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suas respostas"
-          }
-        }
-      }
-    },
     "·" : {
       "localizations" : {
         "es" : {
@@ -547,6 +131,54 @@
         }
       }
     },
+    "%lld of %lld right. Review the misses and try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld correctas. Repasa los fallos e inténtalo otra vez."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld certas. Revise os erros e tente de novo."
+          }
+        }
+      }
+    },
+    "%lld of %lld right. Review will help it stick." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld correctas. El repaso te ayudará a recordarlo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld certas. A revisão vai ajudar a fixar."
+          }
+        }
+      }
+    },
+    "%lld of %lld right. You'll get there." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld correctas. Lo conseguirás."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld certas. Você chega lá."
+          }
+        }
+      }
+    },
     "%lld of %lld selected" : {
       "localizations" : {
         "en" : {
@@ -661,6 +293,22 @@
         }
       }
     },
+    "^[%lld card](inflect: true)" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "^[%lld tarjeta](inflect: true)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "^[%lld cartão](inflect: true)"
+          }
+        }
+      }
+    },
     "^[%lld card](inflect: true) left" : {
       "localizations" : {
         "es" : {
@@ -689,6 +337,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "^[%lld cartão pronto](inflect: true). Alguns minutos agora ajudam a fixar."
+          }
+        }
+      }
+    },
+    "^[%lld card](inflect: true) reviewed. Each one comes back just before you'd forget it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "^[%lld tarjeta repasada](inflect: true). Cada una vuelve justo antes de que la olvides."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "^[%lld cartão revisado](inflect: true). Cada um volta pouco antes de você esquecer."
+          }
+        }
+      }
+    },
+    "^[%lld card](inflect: true) this week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "^[%lld tarjeta](inflect: true) esta semana"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "^[%lld cartão](inflect: true) esta semana"
           }
         }
       }
@@ -897,6 +577,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quase lá"
+          }
+        }
+      }
+    },
+    "Answer" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respuesta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resposta"
           }
         }
       }
@@ -1349,6 +1045,22 @@
         }
       }
     },
+    "Coming up" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximamente"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em breve"
+          }
+        }
+      }
+    },
     "Complete" : {
       "localizations" : {
         "es" : {
@@ -1393,6 +1105,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continuar lição"
+          }
+        }
+      }
+    },
+    "Correct" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correctas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certas"
           }
         }
       }
@@ -1665,6 +1393,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pendente agora"
+          }
+        }
+      }
+    },
+    "Earlier" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anteriores"
           }
         }
       }
@@ -2405,6 +2149,22 @@
         }
       }
     },
+    "Learning" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprendiendo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprendendo"
+          }
+        }
+      }
+    },
     "Lessons" : {
       "localizations" : {
         "es" : {
@@ -2725,6 +2485,22 @@
         }
       }
     },
+    "Missed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falladas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erradas"
+          }
+        }
+      }
+    },
     "More" : {
       "localizations" : {
         "es" : {
@@ -2805,6 +2581,22 @@
         }
       }
     },
+    "New" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nueva"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo"
+          }
+        }
+      }
+    },
     "New lessons use this level" : {
       "localizations" : {
         "es" : {
@@ -2853,6 +2645,22 @@
         }
       }
     },
+    "Next card" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próxima tarjeta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximo cartão"
+          }
+        }
+      }
+    },
     "Next question" : {
       "localizations" : {
         "es" : {
@@ -2865,6 +2673,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Próxima pergunta"
+          }
+        }
+      }
+    },
+    "Nice work." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buen trabajo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bom trabalho."
+          }
+        }
+      }
+    },
+    "No cards are waiting. Take a quiz after a lesson to add more." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay tarjetas pendientes. Haz un cuestionario después de una lección para añadir más."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum cartão pendente. Faça um quiz depois de uma lição para adicionar mais."
           }
         }
       }
@@ -2997,6 +2837,22 @@
         }
       }
     },
+    "Nothing due this week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada pendiente esta semana"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada pendente esta semana"
+          }
+        }
+      }
+    },
     "Notifications are off for MindFlow." : {
       "localizations" : {
         "es" : {
@@ -3030,6 +2886,7 @@
       }
     },
     "OK" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -3509,6 +3366,22 @@
         }
       }
     },
+    "Previous 7 days" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Últimos 7 días"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Últimos 7 dias"
+          }
+        }
+      }
+    },
     "Privacy Policy" : {
       "localizations" : {
         "es" : {
@@ -3639,6 +3512,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pergunta %1$lld de %2$lld"
+          }
+        }
+      }
+    },
+    "Question %lld, correct" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pregunta %lld, correcta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pergunta %lld, certa"
+          }
+        }
+      }
+    },
+    "Question %lld, missed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pregunta %lld, fallada"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pergunta %lld, errada"
           }
         }
       }
@@ -3905,6 +3810,22 @@
         }
       }
     },
+    "Relearning" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reaprendiendo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reaprendendo"
+          }
+        }
+      }
+    },
     "Remind me" : {
       "localizations" : {
         "es" : {
@@ -4141,6 +4062,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Intensa"
+          }
+        }
+      }
+    },
+    "Session done" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sesión terminada"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sessão concluída"
           }
         }
       }
@@ -4705,6 +4642,22 @@
         }
       }
     },
+    "Today" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoje"
+          }
+        }
+      }
+    },
     "Today: %lld of %lld" : {
       "localizations" : {
         "en" : {
@@ -5149,6 +5102,22 @@
         }
       }
     },
+    "Worth another read." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vale la pena volver a leerla."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vale a pena reler."
+          }
+        }
+      }
+    },
     "Writing your quiz…" : {
       "localizations" : {
         "es" : {
@@ -5209,6 +5178,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Amarelo"
+          }
+        }
+      }
+    },
+    "Yesterday" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayer"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ontem"
           }
         }
       }
@@ -5279,6 +5264,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sua resposta, incorreta"
+          }
+        }
+      }
+    },
+    "Your answers" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus respuestas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suas respostas"
           }
         }
       }

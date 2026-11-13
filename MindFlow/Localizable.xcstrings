@@ -52,6 +52,22 @@
         }
       }
     },
+    "Its lessons are deleted too. Review cards from them stay." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sus lecciones también se eliminan. Las tarjetas de repaso que salieron de ellas se conservan."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As lições dela também são excluídas. Os cartões de revisão que vieram delas ficam."
+          }
+        }
+      }
+    },
     "Language paths are part of Premium" : {
       "localizations" : {
         "es" : {
@@ -2279,22 +2295,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "É assim que o MindFlow vai te cumprimentar."
-          }
-        }
-      }
-    },
-    "Its lessons stay in your Library." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sus lecciones se quedan en tu Biblioteca."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As lições dela continuam na sua Biblioteca."
           }
         }
       }

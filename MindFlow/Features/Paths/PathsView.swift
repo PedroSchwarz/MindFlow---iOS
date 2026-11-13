@@ -79,8 +79,14 @@ struct PathsView: View {
             }
             #endif
             .deletePathConfirmation(path: $pathToDelete) { path in
-                route.removeAll { $0 == .path(path) }
-                withAnimation { modelContext.delete(path) }
+                let lessons = path.lessons
+                route.removeAll { destination in
+                    switch destination {
+                    case .path(let shown): shown == path
+                    case .lesson(let shown): lessons.contains(shown)
+                    }
+                }
+                withAnimation { path.delete(from: modelContext) }
                 modelContext.saveChanges()
             }
         }
@@ -140,7 +146,7 @@ extension View {
         ) { target in
             Button("Delete path", role: .destructive) { onDelete(target) }
         } message: { _ in
-            Text("Its lessons stay in your Library.")
+            Text("Its lessons are deleted too. Review cards from them stay.")
         }
     }
 }

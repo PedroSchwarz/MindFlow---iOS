@@ -90,4 +90,18 @@ final class LearningPath {
         guard let index = steps.firstIndex(where: { $0 === step }) else { return .locked }
         return index == 0 || steps[index - 1].isPassed ? .available : .locked
     }
+
+    /// The lessons taken in its steps, in step order.
+    var lessons: [Conversation] {
+        orderedSteps.compactMap(\.conversation)
+    }
+
+    /// Deletes the path with its steps and their lessons. Review cards and
+    /// quiz results made from those lessons stay: what was learned is kept.
+    func delete(from context: ModelContext) {
+        for lesson in lessons {
+            context.delete(lesson)
+        }
+        context.delete(self)
+    }
 }

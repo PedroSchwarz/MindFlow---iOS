@@ -121,16 +121,25 @@ import Testing
         #expect(steps[0].isPassed)
     }
 
-    @Test func deletingThePathKeepsItsLessons() throws {
-        let conversation = Conversation(title: "Stocks", mode: .beginner)
-        context.insert(conversation)
-        conversation.pathStep = steps[0]
+    @Test func deletingThePathDeletesItsLessonsButKeepsTheirCards() throws {
+        let lesson = Conversation(title: "Stocks", mode: .beginner)
+        context.insert(lesson)
+        lesson.pathStep = steps[0]
+        let message = Message(role: .user, text: "Stocks")
+        context.insert(message)
+        message.conversation = lesson
+        let other = Conversation(title: "Why is the sky blue?", mode: .quick)
+        context.insert(other)
+        context.insert(ReviewCard(front: "A share is…", back: "Part of a company", schedule: CardSchedule(easeFactor: 2.5, intervalDays: 0, repetitions: 0, dueAt: .now), conversationID: lesson.id))
         try context.save()
 
-        context.delete(path)
+        path.delete(from: context)
         try context.save()
 
+        #expect(try context.fetchCount(FetchDescriptor<LearningPath>()) == 0)
         #expect(try context.fetchCount(FetchDescriptor<PathStep>()) == 0)
-        #expect(try context.fetchCount(FetchDescriptor<Conversation>()) == 1)
+        #expect(try context.fetch(FetchDescriptor<Conversation>()).map(\.title) == ["Why is the sky blue?"])
+        #expect(try context.fetchCount(FetchDescriptor<Message>()) == 0)
+        #expect(try context.fetchCount(FetchDescriptor<ReviewCard>()) == 1, "what was learned stays")
     }
 }

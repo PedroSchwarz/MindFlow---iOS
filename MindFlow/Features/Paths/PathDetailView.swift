@@ -63,7 +63,7 @@ struct PathDetailView: View {
         }
         .deletePathConfirmation(path: $pathToDelete) { path in
             route.removeAll()
-            modelContext.delete(path)
+            path.delete(from: modelContext)
             modelContext.saveChanges()
         }
     }

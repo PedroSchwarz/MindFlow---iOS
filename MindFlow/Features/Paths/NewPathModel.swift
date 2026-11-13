@@ -23,19 +23,22 @@ final class NewPathModel {
         let goal = trimmedGoal
         guard !goal.isEmpty, !isPlanning else { return nil }
         let topic = Topic.find(topicID)
+        // Picked on the sheet, or plain from the goal ("learn German"), so
+        // the planner plans speaking lessons and the path turns practice on.
+        let language = practiceLanguage ?? PracticeLanguage.learned(in: goal)
         error = nil
         isPlanning = true
         defer { isPlanning = false }
         do {
             let provider = try providers.provider(for: .plan, inputLength: goal.count)
             let draft = try await provider.plan(
-                instructions: Prompts.plan(level: level, topic: topic, practicing: practiceLanguage),
+                instructions: Prompts.plan(level: level, topic: topic, practicing: language),
                 goal: goal
             )
             let plan = try PathPlan(draft, goal: goal)
             let path = LearningPath.insert(
                 goal: goal, plan: plan, topic: topic, level: level,
-                practiceLanguage: practiceLanguage, into: context
+                practiceLanguage: language, into: context
             )
             context.saveChanges()
             return path

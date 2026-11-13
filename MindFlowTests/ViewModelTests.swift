@@ -126,6 +126,16 @@ private func question(_ text: String, correct: Int = 0) -> QuizDraftQuestion {
         #expect(try context.fetchCount(FetchDescriptor<LearningPath>()) == 1)
     }
 
+    @Test func turnsOnSpeakingPracticeForALanguageGoal() async throws {
+        let model = NewPathModel()
+        model.goal = "I want to learn German for an Europe trip next year"
+
+        let path = try #require(await model.create(using: source, in: context))
+
+        #expect(path.practiceLanguage == .german, "even when the planner leaves it out")
+        #expect(source.provider.lastInstructions?.contains("wants to speak Deutsch") == true)
+    }
+
     @Test func reportsAPlanTooShortToUse() async throws {
         source.provider.planDraft = PathPlanDraft(title: "Thin", summary: "", steps: [])
         let model = NewPathModel()

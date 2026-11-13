@@ -13,7 +13,7 @@ import Observation
 /// 4. Otherwise `AIError.needsPremium`, or `AIError.unavailable` when cloud AI
 ///    is off or not configured.
 @Observable
-final class AIRouter {
+final class AIRouter: AIProviderSource {
     /// The learner's choice to let requests leave the device at all.
     var allowsCloud: Bool {
         didSet { defaults.set(allowsCloud, forKey: Self.allowsCloudKey) }

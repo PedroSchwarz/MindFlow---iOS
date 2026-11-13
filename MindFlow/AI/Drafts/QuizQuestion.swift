@@ -24,9 +24,10 @@ struct QuizQuestion: Identifiable, Equatable {
 
         let correct = options[draft.correctIndex]
         let shuffled = options.shuffled()
+        guard let correctIndex = shuffled.firstIndex(of: correct) else { return nil }
         self.question = question
         self.options = shuffled
-        self.correctIndex = shuffled.firstIndex(of: correct)!
+        self.correctIndex = correctIndex
         self.explanation = draft.explanation.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 

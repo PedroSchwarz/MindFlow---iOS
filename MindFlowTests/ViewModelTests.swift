@@ -1,0 +1,214 @@
+import Foundation
+import SwiftData
+import Testing
+@testable import MindFlow
+
+/// An in-memory store for each test.
+private func makeContext() throws -> ModelContext {
+    let container = try ModelContainer(
+        for: Schema(AppSchema.models),
+        configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+    )
+    return ModelContext(container)
+}
+
+private func question(_ text: String, correct: Int = 0) -> QuizDraftQuestion {
+    QuizDraftQuestion(question: text, options: ["A", "B", "C", "D"], correctIndex: correct, explanation: "Because.")
+}
+
+@Suite struct QuizViewModelTests {
+    let context: ModelContext
+    let conversation: Conversation
+    let source = FakeProviderSource()
+
+    init() throws {
+        context = try makeContext()
+        conversation = Conversation(title: "Why is the sky blue?", mode: .student)
+        context.insert(conversation)
+        let answer = Message(role: .model, text: "Rayleigh scattering.", source: .onDevice)
+        context.insert(answer)
+        answer.conversation = conversation
+        source.provider.quizDraft = QuizDraft(questions: [question("One?"), question("Two?", correct: 2)])
+    }
+
+    @Test func loadsTheFirstQuestion() async {
+        let model = QuizViewModel()
+        await model.load(conversation: conversation, router: source)
+        #expect(model.phase == .question(index: 0))
+        #expect(model.questions.count == 2)
+        #expect(model.source == .onDevice)
+    }
+
+    @Test func scoresAnswersAndFinishes() async throws {
+        let model = QuizViewModel()
+        await model.load(conversation: conversation, router: source)
+
+        // Options are shuffled, so answer by each question's own index.
+        let right = try #require(model.current).correctIndex
+        let wrong = (right + 1) % 4
+        model.select(right)
+        model.select(wrong)
+        #expect(model.selectedIndex == right, "the first pick sticks")
+        model.next()
+        let missed = (try #require(model.current).correctIndex + 1) % 4
+        model.select(missed)
+        model.next()
+
+        #expect(model.phase == .finished)
+        #expect(model.score == 1)
+        #expect(model.answers == [right, missed])
+        #expect(model.progress == 1)
+    }
+
+    @Test func finishedQuizBecomesCards() async {
+        let model = QuizViewModel()
+        await model.load(conversation: conversation, router: source)
+        #expect(model.reviewCards(for: conversation).isEmpty, "no cards before the end")
+
+        for _ in model.questions {
+            model.select(0)
+            model.next()
+        }
+
+        let cards = model.reviewCards(for: conversation)
+        #expect(cards.map(\.front) == ["One?", "Two?"])
+        #expect(cards.allSatisfy { $0.conversationID == conversation.id })
+    }
+
+    @Test func showsWhyNoQuizCouldBeMade() async {
+        source.failure = .needsPremium
+        let model = QuizViewModel()
+        await model.load(conversation: conversation, router: source)
+        #expect(model.phase == .failed(.needsPremium))
+    }
+
+    @Test func rejectsAQuizWithNoUsableQuestions() async {
+        source.provider.quizDraft = QuizDraft(questions: [])
+        let model = QuizViewModel()
+        await model.load(conversation: conversation, router: source)
+        #expect(model.phase == .failed(.invalidQuiz))
+    }
+}
+
+@Suite struct NewPathModelTests {
+    let context: ModelContext
+    let source = FakeProviderSource()
+
+    init() throws {
+        context = try makeContext()
+        source.provider.planDraft = PathPlanDraft(
+            title: "Investing basics",
+            summary: "Where money goes.",
+            steps: ["Stocks", "Bonds", "Funds"].map { PathPlanDraftStep(title: $0, objective: "Explain \($0).") }
+        )
+    }
+
+    @Test func blankGoalCantBeCreated() async {
+        let model = NewPathModel()
+        model.goal = "   "
+        #expect(!model.canCreate)
+        #expect(await model.create(using: source, in: context) == nil)
+        #expect(source.requests.isEmpty, "no model is asked")
+    }
+
+    @Test func plansAndStoresThePath() async throws {
+        let model = NewPathModel()
+        model.goal = "  Learn to invest  "
+        model.level = .beginner
+
+        let path = try #require(await model.create(using: source, in: context))
+
+        #expect(path.goal == "Learn to invest")
+        #expect(path.level == .beginner)
+        #expect(path.orderedSteps.map(\.title) == ["Stocks", "Bonds", "Funds"])
+        #expect(!model.isPlanning)
+        #expect(model.error == nil)
+        #expect(try context.fetchCount(FetchDescriptor<LearningPath>()) == 1)
+    }
+
+    @Test func reportsAPlanTooShortToUse() async throws {
+        source.provider.planDraft = PathPlanDraft(title: "Thin", summary: "", steps: [])
+        let model = NewPathModel()
+        model.goal = "Learn to invest"
+
+        #expect(await model.create(using: source, in: context) == nil)
+        #expect(model.error == .invalidPlan)
+        #expect(try context.fetchCount(FetchDescriptor<LearningPath>()) == 0)
+    }
+
+    @Test func reportsWhenNoModelCanPlan() async {
+        source.failure = .unavailable
+        let model = NewPathModel()
+        model.goal = "Learn to invest"
+
+        #expect(await model.create(using: source, in: context) == nil)
+        #expect(model.error == .unavailable)
+        #expect(model.canCreate, "it can be tried again")
+    }
+
+    @Test func otherErrorsReadAsNetworkErrors() async {
+        source.provider.failure = URLError(.notConnectedToInternet)
+        let model = NewPathModel()
+        model.goal = "Learn to invest"
+
+        _ = await model.create(using: source, in: context)
+        guard case .network = model.error else {
+            Issue.record("Expected a network error, got \(String(describing: model.error))")
+            return
+        }
+    }
+}
+
+@Suite struct LessonViewModelTests {
+    let context: ModelContext
+    let conversation: Conversation
+    let source = FakeProviderSource()
+
+    init() throws {
+        context = try makeContext()
+        conversation = Conversation(title: "Why is the sky blue?", mode: .quick)
+        context.insert(conversation)
+    }
+
+    @Test func storesTheFinishedAnswer() async {
+        let model = LessonViewModel(conversation: conversation)
+        model.send("Why is the sky blue?", router: source, context: context)
+        await model.waitForAnswer()
+
+        let messages = conversation.orderedMessages
+        #expect(messages.map(\.role) == [.user, .model])
+        #expect(messages.last?.text == "A short answer.")
+        #expect(messages.last?.source == .onDevice)
+        #expect(model.streamingText == nil)
+        #expect(!model.isGenerating)
+        #expect(model.canQuiz)
+    }
+
+    @Test func blankQuestionsAreIgnored() {
+        let model = LessonViewModel(conversation: conversation)
+        model.send("  ", router: source, context: context)
+        #expect(conversation.orderedMessages.isEmpty)
+        #expect(source.requests.isEmpty)
+    }
+
+    @Test func keepsTheQuestionWhenNoModelCanAnswer() async {
+        source.failure = .needsPremium
+        let model = LessonViewModel(conversation: conversation)
+        model.send("Why is the sky blue?", router: source, context: context)
+        await model.waitForAnswer()
+
+        #expect(model.error == .needsPremium)
+        #expect(conversation.pendingQuestion?.text == "Why is the sky blue?", "it can be answered later")
+    }
+
+    @Test func namesAnUntitledLessonAfterItsAnswer() async {
+        conversation.isUntitled = true
+        source.provider.answerSnapshots = ["# Light and the sky\n\nBlue light scatters most."]
+        let model = LessonViewModel(conversation: conversation)
+        model.send("What's in this photo?", router: source, context: context)
+        await model.waitForAnswer()
+
+        #expect(conversation.title == "Light and the sky")
+        #expect(!conversation.isUntitled)
+    }
+}

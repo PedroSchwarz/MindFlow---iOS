@@ -27,12 +27,12 @@ final class LessonViewModel {
     }
 
     /// Answers the question left waiting, e.g. right after it was asked.
-    func answerPendingQuestion(router: AIRouter, context: ModelContext) {
+    func answerPendingQuestion(router: any AIProviderSource, context: ModelContext) {
         guard !isGenerating, conversation.pendingQuestion != nil else { return }
         generate(router: router, context: context)
     }
 
-    func send(_ text: String, attachment: Attachment? = nil, router: AIRouter, context: ModelContext) {
+    func send(_ text: String, attachment: Attachment? = nil, router: any AIProviderSource, context: ModelContext) {
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty || attachment != nil, !isGenerating else { return }
         let message = Message(role: .user, text: text)
@@ -44,13 +44,18 @@ final class LessonViewModel {
         generate(router: router, context: context)
     }
 
+    /// Returns once the answer being written is stored or has failed.
+    func waitForAnswer() async {
+        await task?.value
+    }
+
     func cancel() {
         task?.cancel()
         task = nil
         streamingText = nil
     }
 
-    private func generate(router: AIRouter, context: ModelContext) {
+    private func generate(router: any AIProviderSource, context: ModelContext) {
         let messages = conversation.orderedMessages
         guard let question = messages.last, question.role == .user else { return }
         let history = messages.dropLast().map {

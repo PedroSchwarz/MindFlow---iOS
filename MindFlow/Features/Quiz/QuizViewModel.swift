@@ -19,7 +19,7 @@ final class QuizViewModel {
     /// The option picked per question, `nil` for ones not reached.
     private(set) var answers: [Int?] = []
 
-    func load(conversation: Conversation, router: AIRouter) async {
+    func load(conversation: Conversation, router: any AIProviderSource) async {
         phase = .loading
         let messages = conversation.orderedMessages
         let transcript = Prompts.transcript(messages)

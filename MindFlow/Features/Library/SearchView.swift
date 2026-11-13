@@ -29,7 +29,7 @@ struct SearchView: View {
                         ContentUnavailableView.search
                     }
                 } else {
-                    ConversationList(conversations: results, zoom: zoom)
+                    ConversationList(conversations: results, zoom: zoom, selectedTopicID: .constant(nil))
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

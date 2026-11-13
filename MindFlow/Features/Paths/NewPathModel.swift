@@ -16,6 +16,11 @@ final class NewPathModel {
     var trimmedGoal: String { goal.trimmingCharacters(in: .whitespacesAndNewlines) }
     var canCreate: Bool { !trimmedGoal.isEmpty && !isPlanning }
 
+    /// Picked on the sheet, or plain from the goal ("learn German").
+    var languageToPractice: PracticeLanguage? {
+        practiceLanguage ?? PracticeLanguage.learned(in: trimmedGoal)
+    }
+
     /// Has a model plan the path and stores it with its steps. Returns the
     /// new path, or `nil` when nothing was made; `error` then says why,
     /// unless the request was cancelled.
@@ -23,9 +28,8 @@ final class NewPathModel {
         let goal = trimmedGoal
         guard !goal.isEmpty, !isPlanning else { return nil }
         let topic = Topic.find(topicID)
-        // Picked on the sheet, or plain from the goal ("learn German"), so
-        // the planner plans speaking lessons and the path turns practice on.
-        let language = practiceLanguage ?? PracticeLanguage.learned(in: goal)
+        // So the planner plans speaking lessons and the path turns practice on.
+        let language = languageToPractice
         error = nil
         isPlanning = true
         defer { isPlanning = false }

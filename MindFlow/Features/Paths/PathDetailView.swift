@@ -6,12 +6,18 @@ struct PathDetailView: View {
     @Binding var route: [PathsRoute]
 
     @Environment(\.modelContext) private var modelContext
+    @Environment(SubscriptionStore.self) private var subscriptions
     @State private var pathToDelete: LearningPath?
+    @State private var showsPaywall = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
                 PathHeader(path: path)
+
+                if path.practiceLanguage != nil, !subscriptions.hasPremium {
+                    LanguagePremiumNotice { showsPaywall = true }
+                }
 
                 VStack(spacing: 0) {
                     let steps = path.orderedSteps
@@ -31,6 +37,7 @@ struct PathDetailView: View {
         }
         .readableWidth()
         .cardBackground()
+        .sheet(isPresented: $showsPaywall) { PaywallView() }
         .navigationTitle(path.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

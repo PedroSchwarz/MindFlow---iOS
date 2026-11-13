@@ -4,6 +4,134 @@
     "" : {
       "shouldTranslate" : false
     },
+    "For a language you want to speak, lessons mark phrases to hear and say aloud. Language paths are part of Premium." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para un idioma que quieres hablar, las lecciones marcan frases para escuchar y decir en voz alta. Las rutas de idiomas son parte de Premium."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para um idioma que você quer falar, as lições marcam frases para ouvir e dizer em voz alta. Trilhas de idiomas fazem parte do Premium."
+          }
+        }
+      }
+    },
+    "Language paths are part of Premium" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las rutas de idiomas son parte de Premium"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trilhas de idiomas fazem parte do Premium"
+          }
+        }
+      }
+    },
+    "Learning %@ takes accurate phrases, grammar and pronunciation. The AI on this device can get them wrong, so language paths use our advanced AI, included with MindFlow Premium." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprender %@ requiere frases, gramática y pronunciación precisas. La IA de este dispositivo puede equivocarse, así que las rutas de idiomas usan nuestra IA avanzada, incluida en MindFlow Premium."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprender %@ exige frases, gramática e pronúncia precisas. A IA deste dispositivo pode errar, então as trilhas de idiomas usam nossa IA avançada, incluída no MindFlow Premium."
+          }
+        }
+      }
+    },
+    "Lessons here are written on your device, which can get languages wrong. Premium uses our advanced AI for accurate language lessons and pronunciation feedback." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las lecciones de esta ruta se escriben en tu dispositivo, que puede equivocarse con los idiomas. Premium usa nuestra IA avanzada para lecciones de idiomas precisas y comentarios de pronunciación."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As lições desta trilha são escritas no seu dispositivo, que pode errar com idiomas. O Premium usa nossa IA avançada para lições de idiomas precisas e feedback de pronúncia."
+          }
+        }
+      }
+    },
+    "Real phrases with translations, built around everyday situations." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frases reales con traducciones, pensadas para situaciones cotidianas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frases reais com tradução, pensadas para situações do dia a dia."
+          }
+        }
+      }
+    },
+    "Recent lessons" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecciones recientes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lições recentes"
+          }
+        }
+      }
+    },
+    "Reliable lessons" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecciones fiables"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lições confiáveis"
+          }
+        }
+      }
+    },
+    "Say a phrase aloud and hear how close you came, sound by sound." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di una frase en voz alta y descubre qué tan cerca estuviste, sonido por sonido."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diga uma frase em voz alta e veja o quanto chegou perto, som por som."
+          }
+        }
+      }
+    },
     "·" : {
       "localizations" : {
         "es" : {

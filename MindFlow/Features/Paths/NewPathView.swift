@@ -9,11 +9,14 @@ struct NewPathView: View {
 
     @Environment(AIRouter.self) private var router
     @Environment(ProfileStore.self) private var profile
+    @Environment(SubscriptionStore.self) private var subscriptions
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
     @State private var model = NewPathModel()
     @State private var showsPaywall = false
+    /// A language path a free learner tried to create, waiting on Premium.
+    @State private var languageNeedingPremium: PracticeLanguage?
     @FocusState private var isGoalFocused: Bool
 
     private var topics: [Topic] {
@@ -55,7 +58,19 @@ struct NewPathView: View {
                 }
             }
             .sheet(isPresented: $showsPaywall) { PaywallView() }
-            .onAppear { isGoalFocused = true }
+            .sheet(item: $languageNeedingPremium) { language in
+                LanguagePremiumSheet(language: language, onUnlocked: create)
+            }
+            .onAppear {
+                isGoalFocused = true
+                #if DEBUG
+                // Launch with `-ShowLanguagePremium YES` to see the sheet.
+                if UserDefaults.standard.bool(forKey: "ShowLanguagePremium") {
+                    isGoalFocused = false
+                    languageNeedingPremium = .german
+                }
+                #endif
+            }
             .interactiveDismissDisabled(model.isPlanning)
             .sensoryFeedback(.selection, trigger: model.level)
             .sensoryFeedback(.selection, trigger: model.topicID)
@@ -69,6 +84,12 @@ struct NewPathView: View {
     private func create() {
         guard model.canCreate else { return }
         isGoalFocused = false
+        // Lessons written on the device get languages wrong too often:
+        // language paths are Premium, asked before anything is planned.
+        if let language = model.languageToPractice, !subscriptions.hasPremium {
+            languageNeedingPremium = language
+            return
+        }
         Task {
             if let path = await model.create(using: router, in: modelContext) {
                 dismiss()

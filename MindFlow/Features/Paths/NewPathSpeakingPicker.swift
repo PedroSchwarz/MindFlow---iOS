@@ -3,11 +3,14 @@ import SwiftUI
 /// The language lessons practice speaking, or automatic.
 struct NewPathSpeakingPicker: View {
     @Bindable var model: NewPathModel
+    @Environment(SubscriptionStore.self) private var subscriptions
 
     var body: some View {
         CardSection(
             title: "Speaking practice",
-            footer: "For a language you want to speak, lessons mark phrases to hear and say aloud."
+            footer: subscriptions.hasPremium
+                ? "For a language you want to speak, lessons mark phrases to hear and say aloud."
+                : "For a language you want to speak, lessons mark phrases to hear and say aloud. Language paths are part of Premium."
         ) {
             Menu {
                 Picker("Speaking practice", selection: $model.practiceLanguage) {
@@ -39,6 +42,14 @@ struct NewPathSpeakingPicker: View {
                             .foregroundStyle(.secondary)
                     }
                     Spacer(minLength: 8)
+                    if !subscriptions.hasPremium {
+                        Text("Premium")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.tint)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(.tint.opacity(0.12), in: .capsule)
+                    }
                     Image(systemName: "chevron.up.chevron.down")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.tertiary)

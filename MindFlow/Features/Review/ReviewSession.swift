@@ -1,11 +1,13 @@
 import SwiftUI
 
+/// The card up next, its answer once revealed, and the grade buttons.
 struct ReviewSession: View {
     let card: ReviewCard
     let dueCount: Int
     let reviewedCount: Int
-    @Binding var isRevealed: Bool
+    let isRevealed: Bool
     let now: Date
+    let onReveal: () -> Void
     let onGrade: (ReviewGrade) -> Void
 
     private var progress: Double {
@@ -70,6 +72,6 @@ struct ReviewSession: View {
 
     private func reveal() {
         guard !isRevealed else { return }
-        withAnimation(Theme.Motion.standard) { isRevealed = true }
+        onReveal()
     }
 }

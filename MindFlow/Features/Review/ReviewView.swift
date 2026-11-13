@@ -7,13 +7,8 @@ struct ReviewView: View {
     @Query(sort: \ReviewCard.dueAt) private var cards: [ReviewCard]
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.modelContext) private var modelContext
-    @State private var now = Date.now
-    @State private var isRevealed = false
-    @State private var reviewedCount = 0
-    @State private var sessionGrades: [ReviewGrade: Int] = [:]
+    @State private var session = ReviewSessionModel()
     @State private var showsAllCards = false
-
-    private var due: [ReviewCard] { cards.filter { $0.schedule.isDue(now) } }
 
     var body: some View {
         NavigationStack {
@@ -32,7 +27,7 @@ struct ReviewView: View {
                 .sheet(isPresented: $showsAllCards) { CardListView() }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { now = .now }
+            if phase == .active { session.refresh() }
         }
         #if DEBUG
         .onAppear {
@@ -45,7 +40,7 @@ struct ReviewView: View {
             // Brings back cards that came due meanwhile, like a lapse's
             // ten-minute relearn.
             while !Task.isCancelled {
-                now = .now
+                session.refresh()
                 try? await Task.sleep(for: .seconds(30))
             }
         }
@@ -59,17 +54,18 @@ struct ReviewView: View {
             } description: {
                 Text("Take a quiz after a lesson and its questions become cards, spaced out so they stick.")
             }
-        } else if let card = due.first {
+        } else if case let due = session.due(cards), let card = due.first {
             ReviewSession(
                 card: card,
                 dueCount: due.count,
-                reviewedCount: reviewedCount,
-                isRevealed: $isRevealed,
-                now: now,
+                reviewedCount: session.reviewedCount,
+                isRevealed: session.isRevealed,
+                now: session.now,
+                onReveal: reveal,
                 onGrade: { grade(card, $0) }
             )
         } else {
-            CaughtUpView(cards: cards, reviewedCount: reviewedCount, sessionGrades: sessionGrades, now: now)
+            CaughtUpView(cards: cards, reviewedCount: session.reviewedCount, sessionGrades: session.grades, now: session.now)
         }
     }
 
@@ -88,15 +84,13 @@ struct ReviewView: View {
     }
     #endif
 
+    private func reveal() {
+        withAnimation(Theme.Motion.standard) { session.reveal() }
+    }
+
     private func grade(_ card: ReviewCard, _ grade: ReviewGrade) {
-        let now = Date.now
         withAnimation(Theme.Motion.standard) {
-            card.review(grade, now: now)
-            modelContext.insert(ReviewLog(card: card, grade: grade, now: now))
-            self.now = now
-            isRevealed = false
-            reviewedCount += 1
-            sessionGrades[grade, default: 0] += 1
+            session.grade(card, grade, in: modelContext)
         }
         modelContext.saveChanges()
     }

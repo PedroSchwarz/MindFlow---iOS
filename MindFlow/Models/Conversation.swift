@@ -7,6 +7,8 @@ import SwiftData
 /// One lesson or quick question and its follow-ups.
 @Model
 final class Conversation {
+    #Index<Conversation>([\.updatedAt])
+
     var id: UUID = UUID()
     /// The first question, used as the conversation's title.
     var title: String = ""
@@ -70,6 +72,8 @@ final class Conversation {
 
 @Model
 final class Message {
+    #Index<Message>([\.roleRaw])
+
     var id: UUID = UUID()
     var roleRaw: String = MessageRole.user.rawValue
     var text: String = ""

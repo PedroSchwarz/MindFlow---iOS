@@ -5,6 +5,8 @@ import SwiftData
 /// and the level suggestion.
 @Model
 final class QuizResult {
+    #Index<QuizResult>([\.createdAt])
+
     var id: UUID = UUID()
     var conversationID: UUID?
     var interestID: String?
@@ -29,6 +31,8 @@ final class QuizResult {
 /// One review of a card, for daily activity: a card only holds its latest.
 @Model
 final class ReviewLog {
+    #Index<ReviewLog>([\.reviewedAt])
+
     var id: UUID = UUID()
     var cardID: UUID?
     /// A `ReviewGrade` raw value.

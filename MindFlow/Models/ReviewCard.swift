@@ -5,6 +5,8 @@ import SwiftData
 /// conversation is deleted: what was learned stays.
 @Model
 final class ReviewCard {
+    #Index<ReviewCard>([\.dueAt])
+
     var id: UUID = UUID()
     /// The conversation it came from, if it still exists.
     var conversationID: UUID?
@@ -69,12 +71,4 @@ final class ReviewCard {
             )
         }
     }
-}
-
-/// Every model in the store, for the app and previews alike.
-enum AppSchema {
-    static let models: [any PersistentModel.Type] = [
-        Conversation.self, Message.self, ReviewCard.self, LearningPath.self, PathStep.self,
-        QuizResult.self, ReviewLog.self,
-    ]
 }

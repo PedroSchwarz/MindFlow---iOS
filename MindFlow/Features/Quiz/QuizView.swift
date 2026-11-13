@@ -39,6 +39,7 @@ struct QuizView: View {
             for card in model.reviewCards(for: conversation) { modelContext.insert(card) }
             pathOutcome = conversation.pathStep?.recordQuiz(correct: model.score, of: model.questions.count)
             modelContext.insert(QuizResult(conversation: conversation, correct: model.score, of: model.questions.count))
+            modelContext.saveChanges()
         }
         .sensoryFeedback(trigger: model.selectedIndex) { _, selected in
             guard let selected, let current = model.current else { return nil }

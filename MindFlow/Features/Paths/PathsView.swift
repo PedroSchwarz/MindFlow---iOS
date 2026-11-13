@@ -82,6 +82,7 @@ struct PathsView: View {
             .deletePathConfirmation(path: $pathToDelete) { path in
                 route.removeAll { $0 == .path(path) }
                 withAnimation { modelContext.delete(path) }
+                modelContext.saveChanges()
             }
         }
         #if DEBUG
@@ -285,6 +286,7 @@ struct PathDetailView: View {
         .deletePathConfirmation(path: $pathToDelete) { path in
             route.removeAll()
             modelContext.delete(path)
+            modelContext.saveChanges()
         }
     }
 
@@ -300,6 +302,7 @@ struct PathDetailView: View {
         let message = Message(role: .user, text: step.title)
         modelContext.insert(message)
         message.conversation = conversation
+        modelContext.saveChanges()
         route.append(.lesson(conversation))
     }
 }
@@ -795,6 +798,7 @@ struct NewPathView: View {
                     goal: goal, plan: plan, topic: topic, level: level,
                     practiceLanguage: practiceLanguage, into: modelContext
                 )
+                modelContext.saveChanges()
                 dismiss()
                 onCreated(path)
             } catch is CancellationError {

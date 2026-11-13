@@ -15,7 +15,11 @@ struct MindFlowApp: App {
         // when the build is signed with it, and stays local otherwise.
         let configuration = ModelConfiguration(schema: schema, cloudKitDatabase: .automatic)
         do {
-            return try ModelContainer(for: schema, configurations: configuration)
+            return try ModelContainer(
+                for: schema,
+                migrationPlan: MindFlowMigrationPlan.self,
+                configurations: configuration
+            )
         } catch {
             fatalError("Couldn't open the database: \(error)")
         }

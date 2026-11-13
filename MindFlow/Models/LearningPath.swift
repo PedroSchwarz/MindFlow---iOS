@@ -4,6 +4,8 @@ import SwiftData
 /// A goal broken into lessons taken in order, each passed with a quiz.
 @Model
 final class LearningPath {
+    #Index<LearningPath>([\.createdAt])
+
     var id: UUID = UUID()
     /// What the learner asked for, as typed.
     var goal: String = ""

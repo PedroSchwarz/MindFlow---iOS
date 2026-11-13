@@ -40,6 +40,7 @@ final class LessonViewModel {
         message.conversation = conversation
         context.insert(message)
         conversation.updatedAt = .now
+        context.saveChanges()
         generate(router: router, context: context)
     }
 
@@ -112,6 +113,7 @@ final class LessonViewModel {
                 context.insert(reply)
                 conversation.updatedAt = .now
                 conversation.takeTitle(from: reply.text)
+                context.saveChanges()
             } catch is CancellationError {
                 // Left the lesson: the question stays, ready to be answered.
             } catch {

@@ -55,7 +55,7 @@ struct SearchView: View {
                             description: Text("Find any question, lesson or answer.")
                         )
                     } else {
-                        ContentUnavailableView.search(text: query)
+                        ContentUnavailableView.search
                     }
                 } else {
                     ConversationList(conversations: results, zoom: zoom)
@@ -88,12 +88,12 @@ private struct ConversationList: View {
                             .cardRow()
                             .swipeActions {
                                 Button("Delete", systemImage: "trash", role: .destructive) {
-                                    withAnimation { modelContext.delete(conversation) }
+                                    delete(conversation)
                                 }
                             }
                             .contextMenu {
                                 Button("Delete", systemImage: "trash", role: .destructive) {
-                                    withAnimation { modelContext.delete(conversation) }
+                                    delete(conversation)
                                 }
                             }
                     }
@@ -107,6 +107,11 @@ private struct ConversationList: View {
         .scrollContentBackground(.hidden)
         .cardBackground()
         .readableWidth()
+    }
+
+    private func delete(_ conversation: Conversation) {
+        withAnimation { modelContext.delete(conversation) }
+        modelContext.saveChanges()
     }
 }
 

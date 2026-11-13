@@ -178,6 +178,7 @@ struct HomeView: View {
 
     private func delete(_ conversation: Conversation) {
         withAnimation { modelContext.delete(conversation) }
+        modelContext.saveChanges()
     }
 
     /// Saves the question and opens the lesson, which writes the answer.
@@ -193,6 +194,7 @@ struct HomeView: View {
         message.attachment = file
         message.conversation = conversation
         modelContext.insert(message)
+        modelContext.saveChanges()
         draft = ""
         attachment = nil
         path.append(conversation)

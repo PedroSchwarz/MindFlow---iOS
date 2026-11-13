@@ -98,6 +98,7 @@ struct ReviewView: View {
             reviewedCount += 1
             sessionGrades[grade, default: 0] += 1
         }
+        modelContext.saveChanges()
     }
 }
 
@@ -534,12 +535,12 @@ private struct CardListView: View {
                         .cardRow()
                         .swipeActions {
                             Button("Delete", systemImage: "trash", role: .destructive) {
-                                withAnimation { modelContext.delete(card) }
+                                delete(card)
                             }
                         }
                         .contextMenu {
                             Button("Delete", systemImage: "trash", role: .destructive) {
-                                withAnimation { modelContext.delete(card) }
+                                delete(card)
                             }
                         }
                 }
@@ -549,7 +550,7 @@ private struct CardListView: View {
             .cardBackground()
             .overlay {
                 if results.isEmpty, !query.isEmpty {
-                    ContentUnavailableView.search(text: query)
+                    ContentUnavailableView.search
                 }
             }
             .searchable(text: $query, prompt: "Search cards")
@@ -561,6 +562,11 @@ private struct CardListView: View {
                 }
             }
         }
+    }
+
+    private func delete(_ card: ReviewCard) {
+        withAnimation { modelContext.delete(card) }
+        modelContext.saveChanges()
     }
 }
 

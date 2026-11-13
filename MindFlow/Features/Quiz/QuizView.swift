@@ -89,7 +89,7 @@ struct QuizView: View {
             .transition(.asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)).combined(with: .opacity))
 
         case .finished:
-            ResultPage(score: model.score, total: model.questions.count, pathOutcome: pathOutcome) { dismiss() }
+            ResultPage(questions: model.questions, answers: model.answers, score: model.score, pathOutcome: pathOutcome) { dismiss() }
                 .transition(.opacity.combined(with: .scale(scale: 0.95)))
         }
     }
@@ -261,48 +261,48 @@ private struct OptionButton: View {
 }
 
 private struct ResultPage: View {
+    let questions: [QuizQuestion]
+    let answers: [Int?]
     let score: Int
-    let total: Int
     let pathOutcome: PathStepOutcome?
     let onDone: () -> Void
 
+    private var total: Int { questions.count }
     private var ratio: Double { total == 0 ? 0 : Double(score) / Double(total) }
 
     var body: some View {
-        VStack(spacing: 20) {
-            Spacer()
-            VStack(spacing: 14) {
-                Image(systemName: ratio >= 0.8 ? "star.fill" : ratio >= 0.5 ? "hand.thumbsup.fill" : "arrow.clockwise")
-                    .font(.system(size: 34, weight: .semibold))
-                    .foregroundStyle(.tint)
-                    .frame(width: 76, height: 76)
-                    .background(.tint.opacity(0.15), in: .rect(cornerRadius: 22))
-                    .symbolEffect(.bounce, options: .nonRepeating)
-                Text("\(score) of \(total)")
-                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
-                    .contentTransition(.numericText())
-                Text(ratio >= 0.8 ? "You've got this." : ratio >= 0.5 ? "Nice work. Review the misses and try again." : "Worth another read. You'll get there.")
-                    .font(.title3)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                hero
+                HStack(spacing: 12) {
+                    ResultStat(symbol: "checkmark", color: .green, value: score, label: "Correct")
+                    ResultStat(symbol: "xmark", color: .orange, value: total - score, label: "Missed")
+                }
+                if let pathOutcome {
+                    PathOutcomeView(outcome: pathOutcome)
+                }
+                ReminderOffer()
+                CardSection(
+                    title: "Your answers",
+                    footer: total - score == 0
+                        ? "Every question is now a card in Review."
+                        : "The questions you missed are ready in Review."
+                ) {
+                    VStack(spacing: 10) {
+                        ForEach(Array(questions.enumerated()), id: \.element.id) { index, question in
+                            AnswerRow(
+                                number: index + 1,
+                                question: question,
+                                answer: index < answers.count ? answers[index] : nil
+                            )
+                        }
+                    }
+                }
+                .padding(.top, 8)
             }
-            .frame(maxWidth: .infinity)
-            .card(padding: 24, cornerRadius: 28)
-            if let pathOutcome {
-                PathOutcomeView(outcome: pathOutcome)
-                    .padding(.top, 8)
-            }
-            ReminderOffer()
-            Label(
-                total - score == 0
-                    ? "Every question is now a card in Review."
-                    : "The questions you missed are ready in Review.",
-                systemImage: "rectangle.stack"
-            )
-            .font(.subheadline)
-            .foregroundStyle(.secondary)
-            .padding(.top, 8)
-            Spacer()
+            .padding(20)
+        }
+        .safeAreaInset(edge: .bottom) {
             Button(action: onDone) {
                 Text("Done")
                     .font(.headline)
@@ -311,10 +311,134 @@ private struct ResultPage: View {
             }
             .buttonStyle(.glassProminent)
             .controlSize(.large)
+            .padding(.horizontal, 20)
+            .padding(.bottom, 8)
+            .readableBar()
         }
-        .padding(20)
-        .readableBar()
         .sensoryFeedback(.success, trigger: true)
+    }
+
+    private var hero: some View {
+        VStack(spacing: 16) {
+            ScoreRing(ratio: ratio, symbol: ratio >= 0.8 ? "star.fill" : ratio >= 0.5 ? "hand.thumbsup.fill" : "arrow.clockwise")
+            VStack(spacing: 6) {
+                Text(ratio >= 0.8 ? "You've got this." : ratio >= 0.5 ? "Nice work." : "Worth another read.")
+                    .font(.title2.bold())
+                Text(ratio >= 0.8 ? "\(score) of \(total) right. Review will help it stick." : ratio >= 0.5 ? "\(score) of \(total) right. Review the misses and try again." : "\(score) of \(total) right. You'll get there.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .card(padding: 24, cornerRadius: 28)
+    }
+}
+
+/// The share of right answers as a ring, filling in when it appears.
+private struct ScoreRing: View {
+    let ratio: Double
+    let symbol: String
+    @State private var shown = 0.0
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .stroke(.tint.opacity(0.15), lineWidth: 12)
+            Circle()
+                .trim(from: 0, to: shown)
+                .stroke(.tint, style: StrokeStyle(lineWidth: 12, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+            VStack(spacing: 2) {
+                Image(systemName: symbol)
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(.tint)
+                    .symbolEffect(.bounce, options: .nonRepeating)
+                Text(ratio, format: .percent.precision(.fractionLength(0)))
+                    .font(.system(.title, design: .rounded, weight: .bold))
+                    .monospacedDigit()
+            }
+        }
+        .frame(width: 132, height: 132)
+        .padding(.top, 4)
+        .onAppear {
+            withAnimation(.smooth(duration: 0.9).delay(0.15)) { shown = max(ratio, 0.001) }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(ratio, format: .percent.precision(.fractionLength(0))))
+    }
+}
+
+private struct ResultStat: View {
+    let symbol: String
+    let color: Color
+    let value: Int
+    let label: LocalizedStringKey
+
+    var body: some View {
+        HStack(spacing: 12) {
+            IconTile(symbol: symbol, color: color, size: 36)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(value, format: .number)
+                    .font(.system(.title2, design: .rounded, weight: .bold))
+                Text(label)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .card(padding: 14, cornerRadius: 20)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// One question, whether it was right, and the right answer when it wasn't.
+private struct AnswerRow: View {
+    let number: Int
+    let question: QuizQuestion
+    let answer: Int?
+
+    private var isCorrect: Bool { answer == question.correctIndex }
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            IconTile(
+                symbol: isCorrect ? "checkmark" : "xmark",
+                color: isCorrect ? .green : .orange,
+                size: 30
+            )
+            VStack(alignment: .leading, spacing: 6) {
+                Text(question.question)
+                    .font(.subheadline.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+                if !isCorrect, let answer, question.options.indices.contains(answer) {
+                    Label(question.options[answer], systemImage: "xmark")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .labelStyle(AnswerLabelStyle())
+                }
+                if question.options.indices.contains(question.correctIndex) {
+                    Label(question.options[question.correctIndex], systemImage: "checkmark")
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(.green)
+                        .labelStyle(AnswerLabelStyle())
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .card(padding: 14, cornerRadius: 18)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(isCorrect ? Text("Question \(number), correct") : Text("Question \(number), missed"))
+        .accessibilityValue(Text(question.question))
+    }
+}
+
+/// A small symbol tight against its text.
+private struct AnswerLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            configuration.icon.font(.caption2.weight(.bold))
+            configuration.title.fixedSize(horizontal: false, vertical: true)
+        }
     }
 }
 

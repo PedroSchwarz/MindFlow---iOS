@@ -4,6 +4,70 @@
     "" : {
       "shouldTranslate" : false
     },
+    "%lld of %lld right. Review the misses and try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld correctas. Repasa los fallos e inténtalo otra vez."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld certas. Revise os erros e tente de novo."
+          }
+        }
+      }
+    },
+    "%lld of %lld right. Review will help it stick." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld correctas. El repaso te ayudará a recordarlo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld certas. A revisão vai ajudar a fixar."
+          }
+        }
+      }
+    },
+    "%lld of %lld right. You'll get there." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld correctas. Lo conseguirás."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld certas. Você chega lá."
+          }
+        }
+      }
+    },
+    "Correct" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correctas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certas"
+          }
+        }
+      }
+    },
     "Earlier" : {
       "localizations" : {
         "es" : {
@@ -16,6 +80,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anteriores"
+          }
+        }
+      }
+    },
+    "Missed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falladas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erradas"
+          }
+        }
+      }
+    },
+    "Nice work." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buen trabajo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bom trabalho."
           }
         }
       }
@@ -52,6 +148,38 @@
         }
       }
     },
+    "Question %lld, correct" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pregunta %lld, correcta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pergunta %lld, certa"
+          }
+        }
+      }
+    },
+    "Question %lld, missed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pregunta %lld, fallada"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pergunta %lld, errada"
+          }
+        }
+      }
+    },
     "Today" : {
       "localizations" : {
         "es" : {
@@ -68,6 +196,22 @@
         }
       }
     },
+    "Worth another read." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vale la pena volver a leerla."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vale a pena reler."
+          }
+        }
+      }
+    },
     "Yesterday" : {
       "localizations" : {
         "es" : {
@@ -80,6 +224,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ontem"
+          }
+        }
+      }
+    },
+    "Your answers" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus respuestas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suas respostas"
           }
         }
       }
@@ -2565,22 +2725,6 @@
         }
       }
     },
-    "Nice work. Review the misses and try again." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buen trabajo. Repasa los fallos e inténtalo otra vez."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bom trabalho. Revise os erros e tente de novo."
-          }
-        }
-      }
-    },
     "No cards yet" : {
       "localizations" : {
         "es" : {
@@ -4857,22 +5001,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Por que o pão cresce?"
-          }
-        }
-      }
-    },
-    "Worth another read. You'll get there." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vale la pena volver a leerla. Lo conseguirás."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vale a pena reler. Você chega lá."
           }
         }
       }

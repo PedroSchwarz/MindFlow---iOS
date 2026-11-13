@@ -52,6 +52,86 @@
         }
       }
     },
+    "^[%lld card](inflect: true)" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "^[%lld tarjeta](inflect: true)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "^[%lld cartão](inflect: true)"
+          }
+        }
+      }
+    },
+    "^[%lld card](inflect: true) reviewed. Each one comes back just before you'd forget it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "^[%lld tarjeta repasada](inflect: true). Cada una vuelve justo antes de que la olvides."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "^[%lld cartão revisado](inflect: true). Cada um volta pouco antes de você esquecer."
+          }
+        }
+      }
+    },
+    "^[%lld card](inflect: true) this week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "^[%lld tarjeta](inflect: true) esta semana"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "^[%lld cartão](inflect: true) esta semana"
+          }
+        }
+      }
+    },
+    "Answer" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respuesta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resposta"
+          }
+        }
+      }
+    },
+    "Coming up" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximamente"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em breve"
+          }
+        }
+      }
+    },
     "Correct" : {
       "localizations" : {
         "es" : {
@@ -84,6 +164,22 @@
         }
       }
     },
+    "Learning" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprendiendo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprendendo"
+          }
+        }
+      }
+    },
     "Missed" : {
       "localizations" : {
         "es" : {
@@ -96,6 +192,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erradas"
+          }
+        }
+      }
+    },
+    "New" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nueva"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo"
+          }
+        }
+      }
+    },
+    "Next card" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próxima tarjeta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximo cartão"
           }
         }
       }
@@ -116,18 +244,34 @@
         }
       }
     },
-    "No cards are waiting." : {
+    "No cards are waiting. Take a quiz after a lesson to add more." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No hay tarjetas pendientes."
+            "value" : "No hay tarjetas pendientes. Haz un cuestionario después de una lección para añadir más."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nenhum cartão pendente."
+            "value" : "Nenhum cartão pendente. Faça um quiz depois de uma lição para adicionar mais."
+          }
+        }
+      }
+    },
+    "Nothing due this week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada pendiente esta semana"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada pendente esta semana"
           }
         }
       }
@@ -176,6 +320,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pergunta %lld, errada"
+          }
+        }
+      }
+    },
+    "Relearning" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reaprendiendo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reaprendendo"
+          }
+        }
+      }
+    },
+    "Session done" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sesión terminada"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sessão concluída"
           }
         }
       }
@@ -513,22 +689,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "^[%lld cartão pronto](inflect: true). Alguns minutos agora ajudam a fixar."
-          }
-        }
-      }
-    },
-    "^[%lld card](inflect: true) reviewed. Nice work." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "^[%lld tarjeta repasada](inflect: true). ¡Buen trabajo!"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "^[%lld cartão revisado](inflect: true). Muito bem!"
           }
         }
       }
@@ -2689,22 +2849,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Novo tema"
-          }
-        }
-      }
-    },
-    "Next card %@." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Próxima tarjeta %@."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Próximo cartão %@."
           }
         }
       }

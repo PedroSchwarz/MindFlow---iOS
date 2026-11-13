@@ -10,6 +10,7 @@ struct ReviewView: View {
     @State private var now = Date.now
     @State private var isRevealed = false
     @State private var reviewedCount = 0
+    @State private var sessionGrades: [ReviewGrade: Int] = [:]
     @State private var showsAllCards = false
 
     private var due: [ReviewCard] { cards.filter { $0.schedule.isDue(now) } }
@@ -68,7 +69,7 @@ struct ReviewView: View {
                 onGrade: { grade(card, $0) }
             )
         } else {
-            CaughtUpView(cards: cards, reviewedCount: reviewedCount)
+            CaughtUpView(cards: cards, reviewedCount: reviewedCount, sessionGrades: sessionGrades, now: now)
         }
     }
 
@@ -95,6 +96,7 @@ struct ReviewView: View {
             self.now = now
             isRevealed = false
             reviewedCount += 1
+            sessionGrades[grade, default: 0] += 1
         }
     }
 }
@@ -125,13 +127,19 @@ private struct ReviewSession: View {
                         .contentTransition(.numericText())
                 }
 
-                CardFace(card: card, isRevealed: isRevealed)
-                    .id(card.id)
-                    .transition(.asymmetric(
-                        insertion: .move(edge: .trailing).combined(with: .opacity),
-                        removal: .move(edge: .leading).combined(with: .opacity)
-                    ))
-                    .onTapGesture { reveal() }
+                ZStack {
+                    CardFace(card: card, isRevealed: isRevealed)
+                        .id(card.id)
+                        .transition(.asymmetric(
+                            insertion: .move(edge: .trailing).combined(with: .opacity),
+                            removal: .move(edge: .leading).combined(with: .opacity)
+                        ))
+                        .onTapGesture { reveal() }
+                        .shadow(color: .black.opacity(0.06), radius: 10, y: 3)
+                }
+                .background(alignment: .bottom) { DeckLayers(count: min(dueCount - 1, 2)) }
+                .padding(.bottom, CGFloat(min(dueCount - 1, 2)) * 10)
+                .animation(.smooth, value: dueCount)
             }
             .padding(20)
         }
@@ -166,19 +174,41 @@ private struct ReviewSession: View {
     }
 }
 
+/// The cards still waiting, peeking out under the current one.
+private struct DeckLayers: View {
+    let count: Int
+
+    var body: some View {
+        ZStack(alignment: .bottom) {
+            ForEach((0..<max(count, 0)).reversed(), id: \.self) { index in
+                let depth = CGFloat(index + 1)
+                RoundedRectangle(cornerRadius: 28)
+                    .fill(Color(.secondarySystemGroupedBackground))
+                    .opacity(1 - Double(depth) * 0.25)
+                    .shadow(color: .black.opacity(0.06), radius: 6, y: 2)
+                    .padding(.horizontal, depth * 14)
+                    .offset(y: depth * 10)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
 private struct CardFace: View {
     let card: ReviewCard
     let isRevealed: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            if let topic = card.topic {
-                HStack(spacing: 10) {
+            HStack(spacing: 10) {
+                if let topic = card.topic {
                     IconTile(symbol: topic.symbol, color: topic.color, size: 32)
                     Text(topic.name)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(topic.color)
                 }
+                Spacer(minLength: 8)
+                CardStatusTag(card: card)
             }
 
             Text(card.front)
@@ -186,19 +216,75 @@ private struct CardFace: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             if isRevealed {
-                Divider()
-                MarkdownView(text: card.back)
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                VStack(alignment: .leading, spacing: 10) {
+                    Label("Answer", systemImage: "lightbulb.fill")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    MarkdownView(text: card.back)
+                }
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color(.tertiarySystemGroupedBackground), in: .rect(cornerRadius: 18))
+                .transition(.opacity.combined(with: .scale(scale: 0.97, anchor: .top)))
             } else {
-                Label("Recall the answer, then tap to check.", systemImage: "hand.tap")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+                VStack(spacing: 10) {
+                    Image(systemName: "hand.tap.fill")
+                        .font(.title2)
+                        .foregroundStyle(.tint)
+                        .symbolEffect(.pulse, options: .repeating)
+                    Text("Recall the answer, then tap to check.")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                .padding(16)
+                .frame(maxWidth: .infinity, minHeight: 140)
+                .background {
+                    RoundedRectangle(cornerRadius: 18)
+                        .strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
+                        .foregroundStyle(.quaternary)
+                }
+                .transition(.opacity)
             }
         }
-        .frame(minHeight: 240, alignment: .topLeading)
         .card(padding: 22, cornerRadius: 28)
         .accessibilityElement(children: .contain)
         .accessibilityHint(isRevealed ? "" : "Double-tap to show the answer")
+    }
+}
+
+/// Where a card is in learning: new, being relearned, learning or mastered.
+private struct CardStatusTag: View {
+    let card: ReviewCard
+
+    var body: some View {
+        Label(title, systemImage: symbol)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(color)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(color.opacity(0.14), in: .capsule)
+    }
+
+    private var isNew: Bool { card.lastReviewedAt == nil }
+    private var isRelearning: Bool { !isNew && card.repetitions == 0 }
+
+    private var title: LocalizedStringKey {
+        if isNew { return "New" }
+        if isRelearning { return "Relearning" }
+        return card.schedule.isMastered ? "Mastered" : "Learning"
+    }
+
+    private var symbol: String {
+        if isNew { return "sparkles" }
+        if isRelearning { return "arrow.counterclockwise" }
+        return card.schedule.isMastered ? "checkmark.seal.fill" : "chart.line.uptrend.xyaxis"
+    }
+
+    private var color: Color {
+        if isNew { return .accentColor }
+        if isRelearning { return .orange }
+        return card.schedule.isMastered ? .green : .teal
     }
 }
 
@@ -264,40 +350,136 @@ private extension ReviewGrade {
 private struct CaughtUpView: View {
     let cards: [ReviewCard]
     let reviewedCount: Int
+    let sessionGrades: [ReviewGrade: Int]
+    let now: Date
 
     private var next: ReviewCard? { cards.min { $0.dueAt < $1.dueAt } }
     private var masteredCount: Int { cards.count { $0.schedule.isMastered } }
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                VStack(alignment: .leading, spacing: 14) {
-                    IconTile(symbol: "checkmark.seal.fill", color: .green, size: 56)
-                    Text("All caught up")
-                        .font(.title.bold())
-                    VStack(alignment: .leading, spacing: 4) {
-                        if reviewedCount > 0 {
-                            Text("^[\(reviewedCount) card](inflect: true) reviewed. Nice work.")
-                        }
-                        if let next {
-                            Text("Next card \(next.dueAt, format: .relative(presentation: .named)).")
-                        } else {
-                            Text("No cards are waiting.")
-                        }
-                    }
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 16) {
+                hero
+
+                CardSection(title: "Coming up") {
+                    Forecast(cards: cards, now: now)
+                        .card(padding: 18, cornerRadius: 24)
                 }
-                .card(padding: 22)
+                .padding(.top, 8)
 
                 HStack(spacing: 12) {
                     Stat(symbol: "rectangle.stack", color: .accentColor, value: cards.count, label: "Cards")
+                    Stat(symbol: "chart.line.uptrend.xyaxis", color: .teal, value: cards.count - masteredCount, label: "Learning")
                     Stat(symbol: "checkmark.seal", color: .green, value: masteredCount, label: "Mastered")
                 }
             }
             .padding(20)
         }
         .sensoryFeedback(.success, trigger: reviewedCount > 0)
+    }
+
+    private var hero: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .top) {
+                IconTile(symbol: "checkmark.seal.fill", color: .green, size: 56)
+                    .symbolEffect(.bounce, options: .nonRepeating)
+                Spacer()
+                if let next {
+                    VStack(alignment: .trailing, spacing: 2) {
+                        Text("Next card")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Text(next.dueAt, format: .relative(presentation: .named))
+                            .font(.subheadline.weight(.semibold))
+                    }
+                }
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                Text(reviewedCount > 0 ? "Session done" : "All caught up")
+                    .font(.title.bold())
+                Text(reviewedCount > 0
+                     ? "^[\(reviewedCount) card](inflect: true) reviewed. Each one comes back just before you'd forget it."
+                     : "No cards are waiting. Take a quiz after a lesson to add more.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if reviewedCount > 0 {
+                HStack(spacing: 8) {
+                    ForEach(ReviewGrade.allCases, id: \.self) { grade in
+                        VStack(spacing: 2) {
+                            Text(sessionGrades[grade, default: 0], format: .number)
+                                .font(.system(.title3, design: .rounded, weight: .bold))
+                                .foregroundStyle(grade.tint)
+                            Text(grade.title)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                        .background(grade.tint.opacity(0.1), in: .rect(cornerRadius: 14))
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+            }
+        }
+        .card(padding: 22)
+    }
+}
+
+/// How many cards come due on each of the next seven days.
+private struct Forecast: View {
+    let cards: [ReviewCard]
+    let now: Date
+
+    private struct Day: Identifiable {
+        let date: Date
+        let count: Int
+        var id: Date { date }
+    }
+
+    private var days: [Day] {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: now)
+        return (0..<7).compactMap { offset in
+            guard let start = calendar.date(byAdding: .day, value: offset, to: today),
+                  let end = calendar.date(byAdding: .day, value: 1, to: start) else { return nil }
+            let count = cards.count { $0.dueAt < end && (offset == 0 || $0.dueAt >= start) }
+            return Day(date: start, count: count)
+        }
+    }
+
+    var body: some View {
+        let days = days
+        let peak = max(days.map(\.count).max() ?? 0, 1)
+        VStack(alignment: .leading, spacing: 14) {
+            Text(days.contains { $0.count > 0 }
+                 ? "^[\(days.reduce(0) { $0 + $1.count }) card](inflect: true) this week"
+                 : "Nothing due this week")
+                .font(.subheadline.weight(.semibold))
+            HStack(alignment: .bottom, spacing: 8) {
+                ForEach(Array(days.enumerated()), id: \.element.id) { index, day in
+                    VStack(spacing: 6) {
+                        Text(day.count, format: .number)
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(day.count > 0 ? .primary : .tertiary)
+                        RoundedRectangle(cornerRadius: 6)
+                            .fill(day.count > 0 ? AnyShapeStyle(.tint) : AnyShapeStyle(.quaternary))
+                            .frame(height: day.count > 0 ? max(10, 72 * CGFloat(day.count) / CGFloat(peak)) : 6)
+                        (index == 0 ? Text("Today") : Text(day.date, format: .dateTime.weekday(.abbreviated)))
+                            .font(.caption2)
+                            .foregroundStyle(index == 0 ? .primary : .secondary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(day.date, format: .dateTime.weekday(.wide)))
+                    .accessibilityValue(Text("^[\(day.count) card](inflect: true)"))
+                }
+            }
+            .frame(height: 112, alignment: .bottom)
+        }
     }
 }
 
@@ -308,19 +490,21 @@ private struct Stat: View {
     let label: LocalizedStringKey
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            IconTile(symbol: symbol, color: color, size: 36)
-            VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 10) {
+            IconTile(symbol: symbol, color: color, size: 32)
+            VStack(alignment: .leading, spacing: 0) {
                 Text(value, format: .number)
-                    .font(.system(.title, design: .rounded, weight: .bold))
+                    .font(.system(.title2, design: .rounded, weight: .bold))
                     .foregroundStyle(.primary)
                     .contentTransition(.numericText())
                 Text(label)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
         }
-        .card(padding: 16, cornerRadius: 20)
+        .card(padding: 14, cornerRadius: 20)
         .accessibilityElement(children: .combine)
     }
 }

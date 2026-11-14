@@ -37,6 +37,7 @@ struct MainTabView: View {
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
+        .task { QuestionLog.backfill(in: modelContext) }
         // Right after onboarding, or on the next launch for anyone who never
         // chose: before anything can be sent to the cloud.
         .onChange(of: router.hasChosenCloud, initial: true) { _, hasChosen in
@@ -88,6 +89,7 @@ struct MainTabView: View {
             let question = Message(role: .user, text: title)
             modelContext.insert(question)
             question.conversation = conversation
+            QuestionLog.record(question, in: modelContext)
             let answer = Message(role: .model, text: "**A short answer.**\n\nA sample lesson for screenshots.", source: .onDevice)
             modelContext.insert(answer)
             answer.conversation = conversation

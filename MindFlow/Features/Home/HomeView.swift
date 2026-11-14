@@ -199,6 +199,7 @@ struct HomeView: View {
         message.attachment = file
         message.conversation = conversation
         modelContext.insert(message)
+        QuestionLog.record(message, in: modelContext)
         modelContext.saveChanges()
         draft = ""
         attachment = nil

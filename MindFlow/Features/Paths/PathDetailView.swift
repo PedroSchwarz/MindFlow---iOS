@@ -80,6 +80,7 @@ struct PathDetailView: View {
         let message = Message(role: .user, text: step.title)
         modelContext.insert(message)
         message.conversation = conversation
+        QuestionLog.record(message, in: modelContext)
         modelContext.saveChanges()
         route.append(.lesson(conversation))
     }

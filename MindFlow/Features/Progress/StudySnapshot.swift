@@ -23,11 +23,14 @@ struct StudySnapshot {
         questions: [Message],
         conversations: [Conversation],
         quizzes: [QuizResult],
+        questionLogs: [QuestionLog],
         reviews: [ReviewLog],
         cards: [ReviewCard],
         now: Date = .now
     ) {
-        let activity = questions.map(\.createdAt) + quizzes.map(\.createdAt) + reviews.map(\.reviewedAt)
+        // From logs rather than lessons, so deleting a lesson or path keeps
+        // the days it was studied. Totals below count what's still kept.
+        let activity = QuestionLog.dates(questionLogs) + quizzes.map(\.createdAt) + reviews.map(\.reviewedAt)
         streakDays = StudyStats.streakDays(activity, now: now)
         weekActions = StudyStats.actionsPerDay(activity, now: now)
         questionCount = questions.count

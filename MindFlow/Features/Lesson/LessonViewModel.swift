@@ -42,6 +42,7 @@ final class LessonViewModel {
         message.attachment = attachment
         message.conversation = conversation
         context.insert(message)
+        QuestionLog.record(message, in: context)
         conversation.updatedAt = .now
         context.saveChanges()
         generate(router: router, context: context)

@@ -8,6 +8,7 @@ struct StudyQuery<Content: View>: View {
     @Query(filter: #Predicate<Message> { $0.roleRaw == "user" }) private var questions: [Message]
     @Query private var conversations: [Conversation]
     @Query private var quizzes: [QuizResult]
+    @Query private var questionLogs: [QuestionLog]
     @Query private var reviews: [ReviewLog]
     @Query private var cards: [ReviewCard]
     @Environment(\.scenePhase) private var scenePhase
@@ -19,6 +20,7 @@ struct StudyQuery<Content: View>: View {
             questions: questions,
             conversations: conversations,
             quizzes: quizzes,
+            questionLogs: questionLogs,
             reviews: reviews,
             cards: cards
         ))

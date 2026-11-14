@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 import Testing
 @testable import MindFlow
 
@@ -95,5 +96,68 @@ import Testing
         ))
         #expect(recommendation.change == .reviewFirst)
         #expect(recommendation.level == .student)
+    }
+}
+
+@MainActor
+@Suite struct QuestionLogTests {
+    private let container: ModelContainer
+    private let context: ModelContext
+    private let defaults: UserDefaults
+
+    init() throws {
+        container = try ModelContainer(
+            for: Schema(AppSchema.models),
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        )
+        context = ModelContext(container)
+        defaults = UserDefaults(suiteName: "QuestionLogTests-\(UUID())")!
+    }
+
+    private func ask(_ text: String) -> Message {
+        let conversation = Conversation(title: text, mode: .student, topic: nil)
+        context.insert(conversation)
+        let message = Message(role: .user, text: text)
+        context.insert(message)
+        message.conversation = conversation
+        return message
+    }
+
+    private func logs() throws -> [QuestionLog] {
+        try context.fetch(FetchDescriptor<QuestionLog>())
+    }
+
+    @Test func deletingALessonKeepsItsQuestionInTheLog() throws {
+        let question = ask("Why is the sky blue?")
+        QuestionLog.record(question, in: context)
+        try context.save()
+
+        context.delete(try #require(question.conversation))
+        try context.save()
+
+        #expect(try context.fetchCount(FetchDescriptor<Message>()) == 0)
+        #expect(try logs().map(\.id) == [question.id])
+    }
+
+    @Test func backfillLogsEarlierQuestionsOnce() throws {
+        let logged = ask("Logged already")
+        QuestionLog.record(logged, in: context)
+        _ = ask("Asked before the log")
+        let answer = Message(role: .model, text: "Not a question")
+        context.insert(answer)
+        try context.save()
+
+        QuestionLog.backfill(in: context, defaults: defaults)
+        #expect(try logs().count == 2)
+
+        _ = ask("Asked after the backfill, without logging")
+        try context.save()
+        QuestionLog.backfill(in: context, defaults: defaults)
+        #expect(try logs().count == 2, "runs once per device")
+    }
+
+    @Test func aQuestionLoggedTwiceCountsOnce() throws {
+        let question = ask("Synced from two devices")
+        #expect(QuestionLog.dates([QuestionLog(question: question), QuestionLog(question: question)]) == [question.createdAt])
     }
 }

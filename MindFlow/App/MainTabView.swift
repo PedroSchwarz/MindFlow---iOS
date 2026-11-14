@@ -40,8 +40,8 @@ struct MainTabView: View {
         .task { QuestionLog.backfill(in: modelContext) }
         // Right after onboarding, or on the next launch for anyone who never
         // chose: before anything can be sent to the cloud.
-        .onChange(of: router.hasChosenCloud, initial: true) { _, hasChosen in
-            asksForCloudConsent = !hasChosen && router.isCloudConfigured
+        .onChange(of: router.needsCloudConsent, initial: true) { _, needed in
+            asksForCloudConsent = needed
         }
         .sheet(isPresented: $asksForCloudConsent) { CloudConsentSheet() }
         #if DEBUG

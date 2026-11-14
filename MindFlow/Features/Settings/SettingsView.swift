@@ -10,6 +10,7 @@ struct SettingsView: View {
 
     @State private var showsPaywall = false
     @State private var showsManageSubscription = false
+    @State private var showsCloudConsent = false
 
     var body: some View {
         @Bindable var router = router
@@ -65,12 +66,20 @@ struct SettingsView: View {
             }
 
             Section {
-                Toggle(isOn: $router.allowsCloud) {
+                // Turning it on the first time goes through the age check.
+                Toggle(isOn: Binding(
+                    get: { router.allowsCloud },
+                    set: { on in
+                        if on, router.age == nil { showsCloudConsent = true } else { router.allowsCloud = on }
+                    }
+                )) {
                     Label("Cloud AI (Gemini)", systemImage: "cloud")
                 }
-                .disabled(!router.isCloudConfigured)
+                .disabled(!router.isCloudConfigured || router.age == .minor)
             } footer: {
-                if router.isCloudConfigured {
+                if router.age == .minor {
+                    Text("Cloud AI is only for adults, so MindFlow works on this device only.")
+                } else if router.isCloudConfigured {
                     Text("When on, full lessons and anything this device can't handle go to Gemini. Only the conversation you're in is sent, and answers show where they were written.")
                 } else {
                     Text("Cloud AI isn't set up in this build.")
@@ -103,6 +112,7 @@ struct SettingsView: View {
         .onAppear { router.refreshStatus() }
         .task { await reminders.refreshPermission() }
         .sheet(isPresented: $showsPaywall) { PaywallView() }
+        .sheet(isPresented: $showsCloudConsent) { CloudConsentSheet() }
         .manageSubscriptionsSheet(isPresented: $showsManageSubscription)
     }
 

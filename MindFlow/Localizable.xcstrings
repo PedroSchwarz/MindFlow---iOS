@@ -20,6 +20,102 @@
         }
       }
     },
+    "Choose" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolher"
+          }
+        }
+      }
+    },
+    "Cloud AI is only for adults, so everything MindFlow does for you stays on this device." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La IA en la nube es solo para adultos, así que todo lo que MindFlow hace por ti se queda en este dispositivo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A IA na nuvem é só para adultos, então tudo o que o MindFlow faz por você fica neste dispositivo."
+          }
+        }
+      }
+    },
+    "Cloud AI is only for adults, so MindFlow works on this device only." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La IA en la nube es solo para adultos, así que MindFlow funciona solo en este dispositivo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A IA na nuvem é só para adultos, então o MindFlow funciona só neste dispositivo."
+          }
+        }
+      }
+    },
+    "Cloud AI is only for adults. Your answer stays on this device." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La IA en la nube es solo para adultos. Tu respuesta se queda en este dispositivo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A IA na nuvem é só para adultos. Sua resposta fica neste dispositivo."
+          }
+        }
+      }
+    },
+    "MindFlow will use your device" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MindFlow usará tu dispositivo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O MindFlow vai usar seu dispositivo"
+          }
+        }
+      }
+    },
+    "Month" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mês"
+          }
+        }
+      }
+    },
     "Say your answer aloud." : {
       "localizations" : {
         "es" : {
@@ -32,6 +128,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diga sua resposta em voz alta."
+          }
+        }
+      }
+    },
+    "When were you born?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cuándo naciste?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando você nasceu?"
+          }
+        }
+      }
+    },
+    "Year" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Año"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ano"
           }
         }
       }

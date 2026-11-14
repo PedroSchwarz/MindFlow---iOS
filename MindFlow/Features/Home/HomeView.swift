@@ -5,6 +5,7 @@ struct HomeView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(ProfileStore.self) private var profile
     @Environment(SubscriptionStore.self) private var subscriptions
+    @Environment(AIRouter.self) private var router
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Query(sort: \Conversation.updatedAt, order: .reverse) private var conversations: [Conversation]
 
@@ -14,8 +15,9 @@ struct HomeView: View {
     @AppStorage(LessonMode.storageKey) private var mode = LessonMode.student
     @State private var selectedTopicID: String?
     @State private var showsSettings = false
-    @State private var showsPaywall = false
-    @State private var showsProgress = false
+    /// One slot for Home's sheets, so asking for one while another is up
+    /// replaces it instead of leaving a flag stuck on.
+    @State private var sheet: HomeSheet?
     /// The paywall is offered once, right after onboarding.
     @AppStorage("premiumOffered") private var premiumOffered = false
     @Namespace private var zoom
@@ -68,14 +70,17 @@ struct HomeView: View {
             .navigationTitle(profile.displayName.isEmpty ? "MindFlow" : "Hi, \(profile.displayName)")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    StreakChip { showsProgress = true }
+                    StreakChip { sheet = .progress }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Settings", systemImage: "gearshape") { showsSettings = true }
                 }
             }
-            .sheet(isPresented: $showsProgress) {
-                ProgressScreen()
+            .sheet(item: $sheet) { sheet in
+                switch sheet {
+                case .progress: ProgressScreen()
+                case .paywall: PaywallView()
+                }
             }
             .safeAreaInset(edge: .bottom) {
                 ComposeBar(
@@ -94,23 +99,23 @@ struct HomeView: View {
             .navigationDestination(isPresented: $showsSettings) {
                 SettingsView()
             }
-            .sheet(isPresented: $showsPaywall) {
-                PaywallView()
-            }
             #if DEBUG
             // Launch with `-ShowSettings YES` to open on Settings, or
             // `-ShowProgress YES` on Progress.
             .onAppear {
                 if UserDefaults.standard.bool(forKey: "ShowSettings") { showsSettings = true }
-                if UserDefaults.standard.bool(forKey: "ShowProgress") { showsProgress = true }
+                if UserDefaults.standard.bool(forKey: "ShowProgress") { sheet = .progress }
             }
             #endif
-            .task {
-                guard !premiumOffered else { return }
-                premiumOffered = true
-                // Let the move from onboarding to Home finish first.
+            // After the cloud AI question, which the tab view asks first:
+            // two sheets at once would leave only one on screen.
+            .task(id: router.hasChosenCloud) {
+                guard !premiumOffered, router.hasChosenCloud || !router.isCloudConfigured else { return }
+                // Let the move from onboarding, or the consent sheet, finish first.
                 try? await Task.sleep(for: .seconds(0.6))
-                if !subscriptions.hasPremium { showsPaywall = true }
+                guard !Task.isCancelled, !premiumOffered else { return }
+                premiumOffered = true
+                if !subscriptions.hasPremium, sheet == nil { sheet = .paywall }
             }
         }
     }

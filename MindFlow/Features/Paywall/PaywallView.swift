@@ -3,11 +3,22 @@ import SwiftUI
 
 /// The system subscription store with MindFlow Premium's pitch on top. StoreKit
 /// draws the plans, prices, trial terms, purchase and restore.
+///
+/// A minor gets `PremiumUnavailableView` instead, wherever Premium is offered.
 struct PaywallView: View {
     @Environment(SubscriptionStore.self) private var subscriptions
+    @Environment(AIRouter.self) private var router
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
+        if router.age == .minor {
+            PremiumUnavailableView()
+        } else {
+            store
+        }
+    }
+
+    private var store: some View {
         SubscriptionStoreView(productIDs: SubscriptionStore.productIDs) {
             PaywallHeader()
         }
@@ -36,4 +47,5 @@ struct PaywallView: View {
 #Preview {
     PaywallView()
         .environment(SubscriptionStore(listen: false))
+        .environment(AIRouter(cloud: nil))
 }

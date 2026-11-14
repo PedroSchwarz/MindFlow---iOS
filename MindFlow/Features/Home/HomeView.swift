@@ -115,7 +115,7 @@ struct HomeView: View {
                 try? await Task.sleep(for: .seconds(0.6))
                 guard !Task.isCancelled, !premiumOffered else { return }
                 premiumOffered = true
-                if !subscriptions.hasPremium, sheet == nil { sheet = .paywall }
+                if !subscriptions.hasPremium, router.age != .minor, sheet == nil { sheet = .paywall }
             }
         }
     }

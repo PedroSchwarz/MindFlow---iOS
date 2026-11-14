@@ -37,6 +37,9 @@ struct SettingsView: View {
                     Label("MindFlow Premium is active", systemImage: "checkmark.seal.fill")
                         .foregroundStyle(.tint)
                     Button("Manage Subscription") { showsManageSubscription = true }
+                } else if router.age == .minor {
+                    Label("Not available", systemImage: "sparkles")
+                        .foregroundStyle(.secondary)
                 } else {
                     Button {
                         showsPaywall = true
@@ -47,7 +50,9 @@ struct SettingsView: View {
             } header: {
                 Text("MindFlow Premium")
             } footer: {
-                if !subscriptions.hasPremium {
+                if router.age == .minor, !subscriptions.hasPremium {
+                    Text("Premium's features use cloud AI, which is only for adults.")
+                } else if !subscriptions.hasPremium {
                     Text("Unlimited full lessons. Free: \(router.allowance.remaining) of \(CloudAllowance.monthlyLimit) cloud answers left this month.")
                 }
             }

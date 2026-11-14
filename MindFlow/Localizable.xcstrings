@@ -84,6 +84,38 @@
         }
       }
     },
+    "Language paths aren't available" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las rutas de idiomas no están disponibles"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As trilhas de idiomas não estão disponíveis"
+          }
+        }
+      }
+    },
+    "Learning %@ takes accurate phrases, grammar and pronunciation. The AI on this device can get them wrong, so language paths use cloud AI, which is only for adults." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprender %@ requiere frases, gramática y pronunciación precisas. La IA de este dispositivo puede equivocarse, así que las rutas de idiomas usan la IA en la nube, que es solo para adultos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprender %@ exige frases, gramática e pronúncia precisas. A IA deste dispositivo pode errar, então as trilhas de idiomas usam a IA na nuvem, que é só para adultos."
+          }
+        }
+      }
+    },
     "MindFlow will use your device" : {
       "localizations" : {
         "es" : {
@@ -116,6 +148,86 @@
         }
       }
     },
+    "Not available" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No disponible"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indisponível"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Premium isn't available" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premium no está disponible"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Premium não está disponível"
+          }
+        }
+      }
+    },
+    "Premium's features use cloud AI, which is only for adults." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las funciones de Premium usan la IA en la nube, que es solo para adultos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os recursos do Premium usam a IA na nuvem, que é só para adultos."
+          }
+        }
+      }
+    },
+    "Premium's features use cloud AI, which is only for adults. Everything MindFlow does on this device stays free." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las funciones de Premium usan la IA en la nube, que es solo para adultos. Todo lo que MindFlow hace en este dispositivo sigue siendo gratis."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os recursos do Premium usam a IA na nuvem, que é só para adultos. Tudo o que o MindFlow faz neste dispositivo continua grátis."
+          }
+        }
+      }
+    },
     "Say your answer aloud." : {
       "localizations" : {
         "es" : {
@@ -128,6 +240,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diga sua resposta em voz alta."
+          }
+        }
+      }
+    },
+    "This needs cloud AI, which is only for adults." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esto necesita la IA en la nube, que es solo para adultos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isto precisa da IA na nuvem, que é só para adultos."
           }
         }
       }

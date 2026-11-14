@@ -181,8 +181,9 @@ import Testing
     @Test func aMinorNeverGetsCloudAI() {
         let router = self.router(onDevice: .unavailable, premium: true, age: .minor)
         #expect(!router.allowsCloud, "turned off for good")
-        #expect(throws: AIError.unavailable) { try router.provider(for: .quiz, inputLength: 10) }
-        #expect(throws: AIError.unavailable) { try router.pronunciationProvider() }
+        #expect(throws: AIError.adultsOnly) { try router.provider(for: .quiz, inputLength: 10) }
+        #expect(throws: AIError.adultsOnly) { try router.provider(for: .quiz, inputLength: 10, needsVision: true) }
+        #expect(throws: AIError.adultsOnly) { try router.pronunciationProvider() }
     }
 
     @Test func cloudAIWaitsForTheAgeCheck() {

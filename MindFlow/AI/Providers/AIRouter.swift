@@ -97,7 +97,7 @@ final class AIRouter: AIProviderSource {
     /// Gemini for pronunciation feedback, which only it can hear: Premium
     /// only, and never from the free allowance.
     func pronunciationProvider() throws -> GeminiProvider {
-        guard mayUseCloud, let cloud else { throw AIError.unavailable }
+        guard mayUseCloud, let cloud else { throw age == .minor ? AIError.adultsOnly : .unavailable }
         guard hasPremium else { throw AIError.premiumFeature }
         return cloud
     }
@@ -107,7 +107,7 @@ final class AIRouter: AIProviderSource {
     func provider(for task: AITask, inputLength: Int, needsVision: Bool = false) throws -> any AIProvider {
         refreshStatus()
         if needsVision {
-            guard mayUseCloud, let cloud else { throw AIError.imageNeedsCloud }
+            guard mayUseCloud, let cloud else { throw age == .minor ? AIError.adultsOnly : .imageNeedsCloud }
             if hasPremium { return cloud }
             guard allowance.remaining > 0 else { throw AIError.needsPremium }
             allowance.consume()
@@ -127,6 +127,6 @@ final class AIRouter: AIProviderSource {
             allowance.consume()
             return cloud
         }
-        throw AIError.unavailable
+        throw age == .minor ? AIError.adultsOnly : .unavailable
     }
 }

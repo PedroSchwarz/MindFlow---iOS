@@ -4,17 +4,29 @@ import FoundationModels
 /// A checked quiz question, with its options shuffled so the right one isn't
 /// always in the same place.
 struct QuizQuestion: Identifiable, Equatable {
+    /// Spoken questions in a quiz on a lesson practicing a language.
+    static let spokenCount = 2
+    /// The answer to a spoken question that wasn't said well enough: no
+    /// option, so it counts as missed.
+    static let missedSpoken = -1
+
     let id = UUID()
     let question: String
     let options: [String]
     let correctIndex: Int
     let explanation: String
+    /// Answered by saying the correct option aloud. The options stay for a
+    /// learner who can't speak right now.
+    var isSpoken: Bool
 
-    /// `nil` when the model's question can't be used.
+    var correctAnswer: String { options[correctIndex] }
+
+    /// `nil` when the model's question can't be used. Options are tapped and
+    /// spoken answers compared as plain text, so speak links are dropped.
     init?(_ draft: QuizDraftQuestion) {
         let options = draft.options
-            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-        let question = draft.question.trimmingCharacters(in: .whitespacesAndNewlines)
+            .map { SpeakLinks.stripped($0).trimmingCharacters(in: .whitespacesAndNewlines) }
+        let question = SpeakLinks.stripped(draft.question).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !question.isEmpty,
               options.count >= 2,
               !options.contains(where: \.isEmpty),
@@ -28,12 +40,37 @@ struct QuizQuestion: Identifiable, Equatable {
         self.question = question
         self.options = shuffled
         self.correctIndex = correctIndex
-        self.explanation = draft.explanation.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.explanation = SpeakLinks.stripped(draft.explanation).trimmingCharacters(in: .whitespacesAndNewlines)
+        self.isSpoken = draft.spoken == true
     }
 
-    static func validated(_ draft: QuizDraft, limit: Int = 5) throws -> [QuizQuestion] {
-        let questions = draft.questions.compactMap(QuizQuestion.init).prefix(limit)
+    /// The usable questions, up to `limit`. Without `phrases` (a lesson not
+    /// practicing a language) none is spoken. With them, `spokenCount` are:
+    /// the ones the model marked first, then any whose answer is a phrase
+    /// the lesson taught, since the model doesn't always mark them.
+    static func validated(_ draft: QuizDraft, limit: Int = 5, phrases: Set<String>? = nil) throws -> [QuizQuestion] {
+        var questions = Array(draft.questions.compactMap(QuizQuestion.init).prefix(limit))
         guard !questions.isEmpty else { throw AIError.invalidQuiz }
-        return Array(questions)
+
+        let taught = Set((phrases ?? []).map(normalized))
+        var spoken = 0
+        for index in questions.indices {
+            let marked = phrases != nil && questions[index].isSpoken && spoken < spokenCount
+            questions[index].isSpoken = marked
+            if marked { spoken += 1 }
+        }
+        for index in questions.indices where spoken < spokenCount && !questions[index].isSpoken {
+            guard taught.contains(normalized(questions[index].correctAnswer)) else { continue }
+            questions[index].isSpoken = true
+            spoken += 1
+        }
+        return questions
+    }
+
+    /// "Guten Tag!" and "guten tag" are the same phrase.
+    private static func normalized(_ phrase: String) -> String {
+        phrase
+            .lowercased()
+            .trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters))
     }
 }

@@ -106,19 +106,38 @@ enum Prompts {
             + "goal is written in, even when the goal is to learn another language."
     }
 
-    static func quiz(_ mode: LessonMode, explainIn: String? = nil) -> String {
+    static func quiz(_ mode: LessonMode, explainIn: String? = nil, practicing: PracticeLanguage? = nil) -> String {
         let language = explainIn.map {
             "Write the questions and explanations in \($0), quoting words of any language being learned as they are."
         } ?? "Use the language of the conversation."
+        let spoken = practicing.map { spokenQuiz($0) } ?? ""
         return "You write quizzes that check what a learner understood from a conversation. "
             + "Write \(quizLength) multiple-choice questions for \(mode.audience) about the most "
             + "important ideas in it, from recall to applying them. Each has four plausible options "
-            + "with exactly one correct, and a one-sentence explanation of why. \(language)"
+            + "with exactly one correct, and a one-sentence explanation of why. \(language)\(spoken)"
     }
 
-    static func transcript(_ messages: [Message]) -> String {
+    /// Asks for the questions a learner of `language` answers aloud.
+    private static func spokenQuiz(_ language: PracticeLanguage) -> String {
+        let name = language.nativeName
+        return " The learner is practicing speaking \(name). Make exactly \(QuizQuestion.spokenCount) of "
+            + "the questions spoken, setting spoken to true: ask how to say something from the "
+            + "conversation in \(name), without giving the phrase away, and make the correct option "
+            + "that phrase in \(name), one of the [phrase](speak:) phrases in the conversation, so the "
+            + "learner answers by saying it aloud. The other options are plausible \(name) phrases. "
+            + "Leave spoken out for the rest. Write questions, options and explanations as plain "
+            + "text, without links. Spell every word with its own letters and accents (ü, ß, ç, ã), "
+            + "never transliterated."
+    }
+
+    /// The conversation as text. `keepingPhrases` leaves the phrases to say
+    /// marked as speak links, so a quiz knows which to ask about.
+    static func transcript(_ messages: [Message], keepingPhrases: Bool = false) -> String {
         messages
-            .map { "\($0.role == .user ? "Learner" : "Answer"):\n\(SpeakLinks.stripped($0.text))" }
+            .map { message in
+                let text = keepingPhrases ? message.text : SpeakLinks.stripped(message.text)
+                return "\(message.role == .user ? "Learner" : "Answer"):\n\(text)"
+            }
             .joined(separator: "\n\n")
     }
 }

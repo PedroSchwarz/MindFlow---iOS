@@ -27,6 +27,40 @@ import Testing
         #expect(QuizQuestion(draft(options: ["A", " ", "B", "C"])) == nil)
     }
 
+    private func spoken(_ answer: String, marked: Bool? = nil) -> QuizDraftQuestion {
+        QuizDraftQuestion(
+            question: "How do you say it?",
+            options: [answer, "Tschüss", "Danke", "Bitte"].map { $0 == answer ? $0 : "\($0) \(answer.count)" },
+            correctIndex: 0,
+            explanation: "[\(answer)](speak:) is how.",
+            spoken: marked
+        )
+    }
+
+    @Test func noSpokenQuestionsOutsideALanguageLesson() throws {
+        let questions = try QuizQuestion.validated(QuizDraft(questions: [spoken("Hallo", marked: true)]))
+        #expect(questions.allSatisfy { !$0.isSpoken })
+        #expect(questions[0].explanation == "Hallo is how.", "no links left to tap")
+    }
+
+    @Test func keepsTwoSpokenQuestionsTheModelMarked() throws {
+        let draft = QuizDraft(questions: [
+            spoken("Hallo", marked: true), spoken("Guten Tag", marked: true),
+            spoken("Danke schön", marked: true), draft(),
+        ])
+        let questions = try QuizQuestion.validated(draft, phrases: [])
+        #expect(questions.map(\.isSpoken) == [true, true, false, false])
+    }
+
+    @Test func makesQuestionsOnTaughtPhrasesSpokenWhenTheModelMarkedTooFew() throws {
+        let draft = QuizDraft(questions: [
+            draft(), spoken("Guten Morgen"), spoken("Wie geht's"), spoken("Auf Wiedersehen"),
+        ])
+        let questions = try QuizQuestion.validated(draft, phrases: ["guten morgen!", "Auf Wiedersehen"])
+        #expect(questions.map(\.isSpoken) == [false, true, false, true])
+        #expect(questions[1].correctAnswer == "Guten Morgen")
+    }
+
     @Test func validatedDropsBadQuestionsAndFailsWhenNoneAreLeft() throws {
         let mixed = QuizDraft(questions: [draft(), draft(correctIndex: 9)])
         #expect(try QuizQuestion.validated(mixed).count == 1)

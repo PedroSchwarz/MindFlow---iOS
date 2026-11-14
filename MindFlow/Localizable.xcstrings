@@ -20,6 +20,22 @@
         }
       }
     },
+    "Can't speak now" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No puedo hablar ahora"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não posso falar agora"
+          }
+        }
+      }
+    },
     "Cloud" : {
       "localizations" : {
         "es" : {
@@ -304,6 +320,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diga uma frase em voz alta e veja o quanto chegou perto, som por som."
+          }
+        }
+      }
+    },
+    "Say your answer aloud." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di tu respuesta en voz alta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diga sua resposta em voz alta."
           }
         }
       }

@@ -6,8 +6,14 @@ struct QuestionPage: View {
     let total: Int
     let progress: Double
     let selectedIndex: Int?
+    /// Spoken questions are answered in it; `nil` when there are none.
+    var language: PracticeLanguage?
     let onSelect: (Int) -> Void
+    var onSpoken: (PronunciationFeedback.Rating) -> Void = { _ in }
+    var onCantSpeak: () -> Void = {}
     let onNext: () -> Void
+
+    private var spokenLanguage: PracticeLanguage? { question.isSpoken ? language : nil }
 
     var body: some View {
         ScrollView {
@@ -20,17 +26,34 @@ struct QuestionPage: View {
                         .foregroundStyle(.secondary)
                 }
 
-                Text(question.question)
-                    .font(.title2.bold())
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(question.question)
+                        .font(.title2.bold())
+                    if spokenLanguage != nil {
+                        Label("Say your answer aloud.", systemImage: "waveform")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                }
 
-                VStack(spacing: 12) {
-                    ForEach(Array(question.options.enumerated()), id: \.offset) { index, option in
-                        QuizOptionButton(
-                            text: option,
-                            letter: String(UnicodeScalar(UInt8(65 + index))),
-                            state: state(of: index),
-                            action: { onSelect(index) }
-                        )
+                if let spokenLanguage {
+                    SpokenAnswer(
+                        phrase: question.correctAnswer,
+                        language: spokenLanguage,
+                        isAnswered: selectedIndex != nil,
+                        onRated: onSpoken,
+                        onCantSpeak: onCantSpeak
+                    )
+                } else {
+                    VStack(spacing: 12) {
+                        ForEach(Array(question.options.enumerated()), id: \.offset) { index, option in
+                            QuizOptionButton(
+                                text: option,
+                                letter: String(UnicodeScalar(UInt8(65 + index))),
+                                state: state(of: index),
+                                action: { onSelect(index) }
+                            )
+                        }
                     }
                 }
 
@@ -48,6 +71,7 @@ struct QuestionPage: View {
             }
             .padding(Theme.Spacing.page)
             .animation(Theme.Motion.standard, value: selectedIndex)
+            .animation(Theme.Motion.standard, value: question.isSpoken)
         }
         .safeAreaInset(edge: .bottom) {
             if selectedIndex != nil {

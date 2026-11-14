@@ -11,4 +11,6 @@ nonisolated struct QuizDraftQuestion: Codable, Sendable {
     var correctIndex: Int
     @Guide(description: "Why that answer is correct, in one sentence")
     var explanation: String
+    @Guide(description: "Answered by saying the correct option aloud instead of picking it; only when asked for")
+    var spoken: Bool?
 }

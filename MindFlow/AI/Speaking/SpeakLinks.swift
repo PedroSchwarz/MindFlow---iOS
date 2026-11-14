@@ -13,6 +13,11 @@ nonisolated enum SpeakLinks {
         text.replacing(pattern()) { String($0.output.1) }
     }
 
+    /// The phrases `text` marks to hear and say, in order.
+    static func phrases(in text: String) -> [String] {
+        text.matches(of: pattern()).map { String($0.output.1) }
+    }
+
     /// `text` with each speak link carrying its phrase, so a tap knows what
     /// to practice: `[Hallo](speak:Hallo)`, percent-encoded.
     static func addressed(_ text: String) -> String {

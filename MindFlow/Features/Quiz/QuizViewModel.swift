@@ -18,19 +18,31 @@ final class QuizViewModel {
     private(set) var score = 0
     /// The option picked per question, `nil` for ones not reached.
     private(set) var answers: [Int?] = []
+    /// The language spoken questions are answered in; `nil` when there are
+    /// none.
+    private(set) var practiceLanguage: PracticeLanguage?
 
-    func load(conversation: Conversation, router: any AIProviderSource) async {
+    /// `canCheckSpeech` is whether a spoken answer can be rated (Premium and
+    /// cloud AI): without it, a language lesson's quiz is all multiple choice.
+    func load(conversation: Conversation, router: any AIProviderSource, canCheckSpeech: Bool = false) async {
         phase = .loading
         let messages = conversation.orderedMessages
-        let transcript = Prompts.transcript(messages)
+        let speaking = canCheckSpeech ? conversation.practiceLanguage : nil
+        let transcript = Prompts.transcript(messages, keepingPhrases: speaking != nil)
         do {
             let provider = try router.provider(for: .quiz, inputLength: transcript.count)
             source = provider.kind
             let draft = try await provider.quiz(
-                instructions: Prompts.quiz(conversation.mode, explainIn: conversation.explanationLanguage),
+                instructions: Prompts.quiz(
+                    conversation.mode,
+                    explainIn: conversation.explanationLanguage,
+                    practicing: speaking
+                ),
                 transcript: transcript
             )
-            questions = try QuizQuestion.validated(draft, limit: Prompts.quizLength)
+            let phrases = speaking.map { _ in Set(messages.flatMap { SpeakLinks.phrases(in: $0.text) }) }
+            questions = try QuizQuestion.validated(draft, limit: Prompts.quizLength, phrases: phrases)
+            practiceLanguage = questions.contains(where: \.isSpoken) ? speaking : nil
             score = 0
             answers = Array(repeating: nil, count: questions.count)
             selectedIndex = nil
@@ -60,6 +72,20 @@ final class QuizViewModel {
         selectedIndex = option
         answers[index] = option
         if option == current.correctIndex { score += 1 }
+    }
+
+    /// Answers the current spoken question with how it was said: good or
+    /// close is right, try again misses it.
+    func answerSpoken(_ rating: PronunciationFeedback.Rating) {
+        guard let current, current.isSpoken else { return }
+        select(rating == .tryAgain ? QuizQuestion.missedSpoken : current.correctIndex)
+    }
+
+    /// The learner can't speak right now: this and the rest of the spoken
+    /// questions are answered by picking an option instead.
+    func cantSpeak() {
+        guard selectedIndex == nil, case .question(let index) = phase else { return }
+        for later in index..<questions.count { questions[later].isSpoken = false }
     }
 
     func next() {

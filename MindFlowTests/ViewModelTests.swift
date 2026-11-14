@@ -82,6 +82,89 @@ private func question(_ text: String, correct: Int = 0) -> QuizDraftQuestion {
         #expect(model.phase == .failed(.needsPremium))
     }
 
+    /// A lesson in a path learning German, which taught "Guten Tag".
+    private func germanLesson() throws -> Conversation {
+        let plan = try PathPlan(
+            PathPlanDraft(
+                title: "German",
+                summary: "",
+                steps: ["Hallo", "Zahlen", "Im Café"].map { PathPlanDraftStep(title: $0, objective: "Greet.") }
+            ),
+            goal: "I want to learn German"
+        )
+        let path = LearningPath.insert(
+            goal: "I want to learn German", plan: plan, topic: nil, level: .beginner,
+            practiceLanguage: .german, into: context
+        )
+        let lesson = Conversation(title: "Hallo", mode: .beginner)
+        context.insert(lesson)
+        lesson.pathStep = try #require(path.orderedSteps.first)
+        let answer = Message(role: .model, text: "Say [Guten Tag](speak:) to greet.", source: .cloud)
+        context.insert(answer)
+        answer.conversation = lesson
+        source.provider.quizDraft = QuizDraft(questions: [
+            QuizDraftQuestion(
+                question: "How do you greet someone?",
+                options: ["Guten Tag", "Tschüss", "Danke", "Bitte"],
+                correctIndex: 0,
+                explanation: "It means good day."
+            ),
+            question("Two?"),
+        ])
+        return lesson
+    }
+
+    @Test func asksALanguageLessonForSpokenQuestions() async throws {
+        let lesson = try germanLesson()
+        let model = QuizViewModel()
+        await model.load(conversation: lesson, router: source, canCheckSpeech: true)
+
+        #expect(model.practiceLanguage == .german)
+        #expect(model.questions.map(\.isSpoken) == [true, false], "a taught phrase is said even unmarked")
+        let instructions = try #require(source.provider.lastInstructions)
+        #expect(instructions.contains("spoken"))
+    }
+
+    @Test func noSpokenQuestionsWhenAnswersCantBeChecked() async throws {
+        let lesson = try germanLesson()
+        let model = QuizViewModel()
+        await model.load(conversation: lesson, router: source, canCheckSpeech: false)
+
+        #expect(model.practiceLanguage == nil)
+        #expect(model.questions.allSatisfy { !$0.isSpoken })
+    }
+
+    @Test func scoresSpokenAnswersByHowTheyWereSaid() async throws {
+        let model = QuizViewModel()
+        await model.load(conversation: try germanLesson(), router: source, canCheckSpeech: true)
+
+        model.answerSpoken(.close)
+        #expect(model.score == 1, "close enough counts")
+        model.next()
+        model.answerSpoken(.good)
+        #expect(model.selectedIndex == nil, "not a spoken question")
+    }
+
+    @Test func aMissedSpokenAnswerPicksNoOption() async throws {
+        let model = QuizViewModel()
+        await model.load(conversation: try germanLesson(), router: source, canCheckSpeech: true)
+
+        model.answerSpoken(.tryAgain)
+        #expect(model.score == 0)
+        #expect(model.answers.first == QuizQuestion.missedSpoken)
+    }
+
+    @Test func cantSpeakTurnsTheRestIntoMultipleChoice() async throws {
+        let model = QuizViewModel()
+        await model.load(conversation: try germanLesson(), router: source, canCheckSpeech: true)
+
+        model.cantSpeak()
+        #expect(model.questions.allSatisfy { !$0.isSpoken })
+        let right = try #require(model.current).correctIndex
+        model.select(right)
+        #expect(model.score == 1)
+    }
+
     @Test func rejectsAQuizWithNoUsableQuestions() async {
         source.provider.quizDraft = QuizDraft(questions: [])
         let model = QuizViewModel()

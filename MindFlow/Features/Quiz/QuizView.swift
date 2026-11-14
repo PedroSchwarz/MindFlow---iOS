@@ -33,7 +33,7 @@ struct QuizView: View {
                     }
                 }
         }
-        .task { await model.load(conversation: conversation, router: router) }
+        .task { await load() }
         .onChange(of: model.phase) { _, phase in
             guard phase == .finished else { return }
             for card in model.reviewCards(for: conversation) { modelContext.insert(card) }
@@ -45,6 +45,12 @@ struct QuizView: View {
             guard let selected, let current = model.current else { return nil }
             return selected == current.correctIndex ? .success : .error
         }
+    }
+
+    /// Spoken questions only when an answer can be rated.
+    private func load() async {
+        let canCheckSpeech = (try? router.pronunciationProvider()) != nil
+        await model.load(conversation: conversation, router: router, canCheckSpeech: canCheckSpeech)
     }
 
     @ViewBuilder
@@ -70,7 +76,7 @@ struct QuizView: View {
                         .buttonStyle(.borderedProminent)
                 }
                 Button("Try again") {
-                    Task { await model.load(conversation: conversation, router: router) }
+                    Task { await load() }
                 }
                 .buttonStyle(.bordered)
             }
@@ -83,7 +89,10 @@ struct QuizView: View {
                 total: model.questions.count,
                 progress: model.progress,
                 selectedIndex: model.selectedIndex,
+                language: model.practiceLanguage,
                 onSelect: model.select,
+                onSpoken: model.answerSpoken,
+                onCantSpeak: { withAnimation(Theme.Motion.standard) { model.cantSpeak() } },
                 onNext: { withAnimation(Theme.Motion.standard) { model.next() } }
             )
             .id(index)

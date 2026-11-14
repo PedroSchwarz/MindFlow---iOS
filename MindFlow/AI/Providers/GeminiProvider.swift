@@ -163,8 +163,12 @@ struct GeminiProvider: AIProvider {
                     maximum: 3
                 ),
                 "explanation": .string(description: "Why that answer is correct, in one sentence"),
+                "spoken": .boolean(
+                    description: "Answered by saying the correct option aloud instead of picking it; only when asked for"
+                ),
             ],
-            propertyOrdering: ["question", "options", "correctIndex", "explanation"]
+            optionalProperties: ["spoken"],
+            propertyOrdering: ["question", "options", "correctIndex", "explanation", "spoken"]
         )),
     ])
 

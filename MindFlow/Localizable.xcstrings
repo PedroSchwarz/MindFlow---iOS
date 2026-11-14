@@ -4,22 +4,6 @@
     "" : {
       "shouldTranslate" : false
     },
-    "Allow Cloud AI" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitir IA en la nube"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitir IA na nuvem"
-          }
-        }
-      }
-    },
     "Can't speak now" : {
       "localizations" : {
         "es" : {
@@ -36,294 +20,6 @@
         }
       }
     },
-    "Cloud" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nube"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuvem"
-          }
-        }
-      }
-    },
-    "For a language you want to speak, lessons mark phrases to hear and say aloud. Language paths are part of Premium." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Para un idioma que quieres hablar, las lecciones marcan frases para escuchar y decir en voz alta. Las rutas de idiomas son parte de Premium."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Para um idioma que você quer falar, as lições marcam frases para ouvir e dizer em voz alta. Trilhas de idiomas fazem parte do Premium."
-          }
-        }
-      }
-    },
-    "Full lessons with advanced AI" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lecciones completas con IA avanzada"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lições completas com IA avançada"
-          }
-        }
-      }
-    },
-    "Google doesn't use your requests to train its models." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Google no usa tus solicitudes para entrenar sus modelos."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Google não usa suas solicitações para treinar os modelos dele."
-          }
-        }
-      }
-    },
-    "Its lessons are deleted too. Review cards from them stay." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sus lecciones también se eliminan. Las tarjetas de repaso que salieron de ellas se conservan."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As lições dela também são excluídas. Os cartões de revisão que vieram delas ficam."
-          }
-        }
-      }
-    },
-    "Just the conversation you're in, with any photo, PDF or recording you add. Never your name, Apple Account or location." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solo la conversación en la que estás, con las fotos, PDF o grabaciones que añadas. Nunca tu nombre, tu Cuenta de Apple ni tu ubicación."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Só a conversa atual, com as fotos, PDFs ou gravações que você adicionar. Nunca seu nome, sua Conta Apple ou sua localização."
-          }
-        }
-      }
-    },
-    "Language paths are part of Premium" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las rutas de idiomas son parte de Premium"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trilhas de idiomas fazem parte do Premium"
-          }
-        }
-      }
-    },
-    "Learning %@ takes accurate phrases, grammar and pronunciation. The AI on this device can get them wrong, so language paths use our advanced AI, included with MindFlow Premium." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aprender %@ requiere frases, gramática y pronunciación precisas. La IA de este dispositivo puede equivocarse, así que las rutas de idiomas usan nuestra IA avanzada, incluida en MindFlow Premium."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aprender %@ exige frases, gramática e pronúncia precisas. A IA deste aparelho pode errar, então as trilhas de idiomas usam nossa IA avançada, incluída no MindFlow Premium."
-          }
-        }
-      }
-    },
-    "Lessons here are written on your device, which can get languages wrong. Premium uses our advanced AI for accurate language lessons and pronunciation feedback." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las lecciones de esta ruta se escriben en tu dispositivo, que puede equivocarse con los idiomas. Premium usa nuestra IA avanzada para lecciones de idiomas precisas y comentarios de pronunciación."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As lições desta trilha são escritas no seu aparelho, que pode errar com idiomas. O Premium usa nossa IA avançada para lições de idiomas precisas e feedback de pronúncia."
-          }
-        }
-      }
-    },
-    "Listen first, then say it yourself. With MindFlow Premium, you'll hear how close you came." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escucha primero y luego dilo tú. Con MindFlow Premium, sabrás cuánto te acercaste."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouça primeiro e depois diga você. Com o MindFlow Premium, você descobre o quanto chegou perto."
-          }
-        }
-      }
-    },
-    "MindFlow answers on your device whenever it can. Full lessons, photos, pronunciation feedback and questions your device can't handle are sent to Google's Gemini to be answered." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MindFlow responde en tu dispositivo siempre que puede. Las lecciones completas, las fotos, los comentarios de pronunciación y las preguntas que tu dispositivo no puede resolver se envían a Gemini de Google para responderlas."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O MindFlow responde no seu aparelho sempre que pode. Lições completas, fotos, feedback de pronúncia e perguntas que seu aparelho não consegue resolver são enviados ao Gemini do Google para serem respondidos."
-          }
-        }
-      }
-    },
-    "Not used for training" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se usa para entrenar"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não é usado para treinamento"
-          }
-        }
-      }
-    },
-    "Only what's needed" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solo lo necesario"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Só o necessário"
-          }
-        }
-      }
-    },
-    "Read the Privacy Policy" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Leer la Política de privacidad"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ler a Política de Privacidade"
-          }
-        }
-      }
-    },
-    "Real phrases with translations, built around everyday situations." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Frases reales con traducciones, pensadas para situaciones cotidianas."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Frases reais com tradução, pensadas para situações do dia a dia."
-          }
-        }
-      }
-    },
-    "Recent lessons" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lecciones recientes"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lições recentes"
-          }
-        }
-      }
-    },
-    "Reliable lessons" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lecciones fiables"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lições confiáveis"
-          }
-        }
-      }
-    },
-    "Say a phrase aloud and hear how close you came, sound by sound." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Di una frase en voz alta y descubre qué tan cerca estuviste, sonido por sonido."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diga uma frase em voz alta e veja o quanto chegou perto, som por som."
-          }
-        }
-      }
-    },
     "Say your answer aloud." : {
       "localizations" : {
         "es" : {
@@ -336,140 +32,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diga sua resposta em voz alta."
-          }
-        }
-      }
-    },
-    "This photo has no text to read on this device. Turn on cloud AI in Settings to learn from it." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta foto no tiene texto que leer en este dispositivo. Activa la IA en la nube en Ajustes para aprender de ella."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta foto não tem texto para ler neste aparelho. Ative a IA na nuvem nos Ajustes para aprender com ela."
-          }
-        }
-      }
-    },
-    "Unlimited full lessons. Free: %lld of %lld cloud answers left this month." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Unlimited full lessons. Free: %1$lld of %2$lld cloud answers left this month."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lecciones completas ilimitadas. Gratis: te quedan %1$lld de %2$lld respuestas en la nube este mes."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lições completas ilimitadas. Grátis: restam %1$lld de %2$lld respostas na nuvem este mês."
-          }
-        }
-      }
-    },
-    "Use cloud AI?" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Usar IA en la nube?"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usar IA na nuvem?"
-          }
-        }
-      }
-    },
-    "Use On-Device Only" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usar solo en el dispositivo"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usar só no aparelho"
-          }
-        }
-      }
-    },
-    "Without it, MindFlow works on your device only. Change it any time in Settings." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sin ella, MindFlow funciona solo en tu dispositivo. Puedes cambiarlo cuando quieras en Ajustes."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sem ela, o MindFlow funciona só no seu aparelho. Mude quando quiser nos Ajustes."
-          }
-        }
-      }
-    },
-    "Written in the cloud" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escrito en la nube"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escrito na nuvem"
-          }
-        }
-      }
-    },
-    "You've used this month's free cloud answers. MindFlow Premium unlocks unlimited lessons." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Has usado las respuestas gratis en la nube de este mes. MindFlow Premium desbloquea lecciones ilimitadas."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você usou as respostas grátis na nuvem deste mês. O MindFlow Premium libera lições ilimitadas."
-          }
-        }
-      }
-    },
-    "Your choice" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tú decides"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você decide"
           }
         }
       }
@@ -1003,6 +565,22 @@
         }
       }
     },
+    "Allow Cloud AI" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir IA en la nube"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir IA na nuvem"
+          }
+        }
+      }
+    },
     "Allow in Settings" : {
       "localizations" : {
         "es" : {
@@ -1447,6 +1025,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limpar"
+          }
+        }
+      }
+    },
+    "Cloud" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nube"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuvem"
           }
         }
       }
@@ -2059,6 +1653,38 @@
         }
       }
     },
+    "For a language you want to speak, lessons mark phrases to hear and say aloud. Language paths are part of Premium." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para un idioma que quieres hablar, las lecciones marcan frases para escuchar y decir en voz alta. Las rutas de idiomas son parte de Premium."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para um idioma que você quer falar, as lições marcam frases para ouvir e dizer em voz alta. Trilhas de idiomas fazem parte do Premium."
+          }
+        }
+      }
+    },
+    "Full lessons with advanced AI" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecciones completas con IA avanzada"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lições completas com IA avançada"
+          }
+        }
+      }
+    },
     "Gaming" : {
       "localizations" : {
         "es" : {
@@ -2231,6 +1857,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bom"
+          }
+        }
+      }
+    },
+    "Google doesn't use your requests to train its models." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google no usa tus solicitudes para entrenar sus modelos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Google não usa suas solicitações para treinar os modelos dele."
           }
         }
       }
@@ -2507,6 +2149,38 @@
         }
       }
     },
+    "Its lessons are deleted too. Review cards from them stay." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sus lecciones también se eliminan. Las tarjetas de repaso que salieron de ellas se conservan."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As lições dela também são excluídas. Os cartões de revisão que vieram delas ficam."
+          }
+        }
+      }
+    },
+    "Just the conversation you're in, with any photo, PDF or recording you add. Never your name, Apple Account or location." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo la conversación en la que estás, con las fotos, PDF o grabaciones que añadas. Nunca tu nombre, tu Cuenta de Apple ni tu ubicación."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só a conversa atual, com as fotos, PDFs ou gravações que você adicionar. Nunca seu nome, sua Conta Apple ou sua localização."
+          }
+        }
+      }
+    },
     "Keep at least one. Starter questions on Home come from these." : {
       "localizations" : {
         "es" : {
@@ -2535,6 +2209,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Idioma não compatível"
+          }
+        }
+      }
+    },
+    "Language paths are part of Premium" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las rutas de idiomas son parte de Premium"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trilhas de idiomas fazem parte do Premium"
           }
         }
       }
@@ -2583,6 +2273,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aprendendo"
+          }
+        }
+      }
+    },
+    "Learning %@ takes accurate phrases, grammar and pronunciation. The AI on this device can get them wrong, so language paths use our advanced AI, included with MindFlow Premium." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprender %@ requiere frases, gramática y pronunciación precisas. La IA de este dispositivo puede equivocarse, así que las rutas de idiomas usan nuestra IA avanzada, incluida en MindFlow Premium."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprender %@ exige frases, gramática e pronúncia precisas. A IA deste aparelho pode errar, então as trilhas de idiomas usam nossa IA avançada, incluída no MindFlow Premium."
           }
         }
       }
@@ -2651,6 +2357,22 @@
         }
       }
     },
+    "Lessons here are written on your device, which can get languages wrong. Premium uses our advanced AI for accurate language lessons and pronunciation feedback." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las lecciones de esta ruta se escriben en tu dispositivo, que puede equivocarse con los idiomas. Premium usa nuestra IA avanzada para lecciones de idiomas precisas y comentarios de pronunciación."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As lições desta trilha são escritas no seu aparelho, que pode errar com idiomas. O Premium usa nossa IA avançada para lições de idiomas precisas e feedback de pronúncia."
+          }
+        }
+      }
+    },
     "Lessons on a topic show up here." : {
       "localizations" : {
         "es" : {
@@ -2711,6 +2433,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvir"
+          }
+        }
+      }
+    },
+    "Listen first, then say it yourself. With MindFlow Premium, you'll hear how close you came." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escucha primero y luego dilo tú. Con MindFlow Premium, sabrás cuánto te acercaste."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouça primeiro e depois diga você. Com o MindFlow Premium, você descobre o quanto chegou perto."
           }
         }
       }
@@ -2839,6 +2577,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "MindFlow %@"
+          }
+        }
+      }
+    },
+    "MindFlow answers on your device whenever it can. Full lessons, photos, pronunciation feedback and questions your device can't handle are sent to Google's Gemini to be answered." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MindFlow responde en tu dispositivo siempre que puede. Las lecciones completas, las fotos, los comentarios de pronunciación y las preguntas que tu dispositivo no puede resolver se envían a Gemini de Google para responderlas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O MindFlow responde no seu aparelho sempre que pode. Lições completas, fotos, feedback de pronúncia e perguntas que seu aparelho não consegue resolver são enviados ao Gemini do Google para serem respondidos."
           }
         }
       }
@@ -3243,6 +2997,22 @@
         }
       }
     },
+    "Not used for training" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se usa para entrenar"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não é usado para treinamento"
+          }
+        }
+      }
+    },
     "Nothing due this week" : {
       "localizations" : {
         "es" : {
@@ -3287,23 +3057,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desativado"
-          }
-        }
-      }
-    },
-    "OK" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OK"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OK"
           }
         }
       }
@@ -3416,6 +3169,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Só a conversa atual é enviada, e os recursos no aparelho continuam grátis."
+          }
+        }
+      }
+    },
+    "Only what's needed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo lo necesario"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só o necessário"
           }
         }
       }
@@ -4114,6 +3883,38 @@
         }
       }
     },
+    "Read the Privacy Policy" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer la Política de privacidad"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ler a Política de Privacidade"
+          }
+        }
+      }
+    },
+    "Real phrases with translations, built around everyday situations." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frases reales con traducciones, pensadas para situaciones cotidianas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frases reais com tradução, pensadas para situações do dia a dia."
+          }
+        }
+      }
+    },
     "Recall the answer, then tap to check." : {
       "localizations" : {
         "es" : {
@@ -4164,6 +3965,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seus últimos quizzes no nível %1$@ tiveram %2$@. Um nível mais leve vai ajudar a fixar."
+          }
+        }
+      }
+    },
+    "Recent lessons" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecciones recientes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lições recentes"
           }
         }
       }
@@ -4228,6 +4045,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reaprendendo"
+          }
+        }
+      }
+    },
+    "Reliable lessons" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecciones fiables"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lições confiáveis"
           }
         }
       }
@@ -4328,18 +4161,40 @@
         }
       }
     },
-    "Save %lld%%" : {
+    "Save %@" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ahorra un %lld %%"
+            "value" : "Ahorra un %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Economize %lld%%"
+            "value" : "Economize %@"
+          }
+        }
+      }
+    },
+    "Say a phrase aloud and hear how close you came, sound by sound." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di una frase en voz alta y descubre qué tan cerca estuviste, sonido por sonido."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diga uma frase em voz alta e veja o quanto chegou perto, som por som."
           }
         }
       }
@@ -5000,6 +4855,22 @@
         }
       }
     },
+    "This photo has no text to read on this device. Turn on cloud AI in Settings to learn from it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta foto no tiene texto que leer en este dispositivo. Activa la IA en la nube en Ajustes para aprender de ella."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta foto não tem texto para ler neste aparelho. Ative a IA na nuvem nos Ajustes para aprender com ela."
+          }
+        }
+      }
+    },
     "Time" : {
       "localizations" : {
         "es" : {
@@ -5230,6 +5101,28 @@
         }
       }
     },
+    "Unlimited full lessons. Free: %lld of %lld cloud answers left this month." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Unlimited full lessons. Free: %1$lld of %2$lld cloud answers left this month."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecciones completas ilimitadas. Gratis: te quedan %1$lld de %2$lld respuestas en la nube este mes."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lições completas ilimitadas. Grátis: restam %1$lld de %2$lld respostas na nuvem este mês."
+          }
+        }
+      }
+    },
     "Up next" : {
       "localizations" : {
         "es" : {
@@ -5274,6 +5167,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usar %@ nas novas lições"
+          }
+        }
+      }
+    },
+    "Use cloud AI?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Usar IA en la nube?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar IA na nuvem?"
+          }
+        }
+      }
+    },
+    "Use On-Device Only" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar solo en el dispositivo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar só no aparelho"
           }
         }
       }
@@ -5470,6 +5395,22 @@
         }
       }
     },
+    "Without it, MindFlow works on your device only. Change it any time in Settings." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin ella, MindFlow funciona solo en tu dispositivo. Puedes cambiarlo cuando quieras en Ajustes."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem ela, o MindFlow funciona só no seu aparelho. Mude quando quiser nos Ajustes."
+          }
+        }
+      }
+    },
     "Worth another read." : {
       "localizations" : {
         "es" : {
@@ -5498,6 +5439,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preparando seu quiz…"
+          }
+        }
+      }
+    },
+    "Written in the cloud" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escrito en la nube"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escrito na nuvem"
           }
         }
       }
@@ -5588,6 +5545,22 @@
         }
       }
     },
+    "You've used this month's free cloud answers. MindFlow Premium unlocks unlimited lessons." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has usado las respuestas gratis en la nube de este mes. MindFlow Premium desbloquea lecciones ilimitadas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você usou as respostas grátis na nuvem deste mês. O MindFlow Premium libera lições ilimitadas."
+          }
+        }
+      }
+    },
     "Your answer, incorrect" : {
       "localizations" : {
         "es" : {
@@ -5616,6 +5589,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suas respostas"
+          }
+        }
+      }
+    },
+    "Your choice" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tú decides"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você decide"
           }
         }
       }

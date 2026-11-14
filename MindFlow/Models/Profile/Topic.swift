@@ -32,7 +32,16 @@ nonisolated struct Topic: Identifiable, Hashable, Sendable {
         self.isCustom = isCustom
     }
 
-    static func == (lhs: Topic, rhs: Topic) -> Bool { lhs.id == rhs.id }
+    static func == (lhs: Topic, rhs: Topic) -> Bool {
+        lhs.id == rhs.id
+            && lhs.symbol == rhs.symbol
+            && lhs.color == rhs.color
+            && String(localized: lhs.name) == String(localized: rhs.name)
+            && lhs.starters.map { String(localized: $0) } == rhs.starters.map { String(localized: $0) }
+            && lhs.promptName == rhs.promptName
+            && lhs.isCustom == rhs.isCustom
+    }
+
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
 }
 

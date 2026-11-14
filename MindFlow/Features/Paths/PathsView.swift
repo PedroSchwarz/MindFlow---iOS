@@ -4,7 +4,7 @@ import SwiftUI
 /// The Paths tab: goals broken into lessons taken in order.
 struct PathsView: View {
     @Query(sort: \LearningPath.createdAt, order: .reverse) private var paths: [LearningPath]
-    @Query(PathsView.recentLessons) private var recentLessons: [Conversation]
+    @Query(PathsView.recentLessonsDescriptor) private var recentLessons: [Conversation]
     @Environment(\.modelContext) private var modelContext
     @State private var route: [PathsRoute] = []
     @State private var showsNewPath = false
@@ -96,7 +96,7 @@ struct PathsView: View {
     }
 
     /// The latest lessons taken in paths, for quick access.
-    private static var recentLessons: FetchDescriptor<Conversation> {
+    private static var recentLessonsDescriptor: FetchDescriptor<Conversation> {
         var descriptor = FetchDescriptor<Conversation>(
             predicate: #Predicate { $0.pathStep != nil },
             sortBy: [SortDescriptor(\.updatedAt, order: .reverse)]

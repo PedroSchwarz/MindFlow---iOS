@@ -34,7 +34,7 @@ struct PlanRow: View {
                     Text(product.displayName)
                         .font(.headline)
                     if let savings {
-                        Text("Save \(savings)%")
+                        Text("Save \(savings.formatted(.percent))")
                             .font(.caption.weight(.bold))
                             .foregroundStyle(.white)
                             .padding(.horizontal, 8)

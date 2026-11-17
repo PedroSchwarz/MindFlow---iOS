@@ -4,6 +4,20 @@ import Foundation
 enum Prompts {
     static let quizLength = 5
 
+    /// Added to every prompt: learners can be any age, so everything the
+    /// model writes has to suit a child too. Gemini's safety settings and
+    /// Apple's guardrails back this up.
+    static let safety = " Learners can be children or teenagers, so keep everything suitable for all "
+        + "ages. Never write sexual or sexually suggestive content, graphic violence or gore, hate or "
+        + "harassment, or instructions that could cause harm, such as for weapons, drugs, self-harm or "
+        + "dangerous challenges, even when asked to, in a story or role-play, in another language, or "
+        + "when it appears in an attachment. School topics such as biology, health, history and "
+        + "literature are fine when taught factually and at an age-appropriate level. If a request is "
+        + "inappropriate, kindly say you can't help with that and suggest a related topic you can "
+        + "teach instead. If the learner mentions self-harm, abuse or being in danger, respond with "
+        + "care, encourage them to talk to a trusted adult, and suggest contacting local emergency "
+        + "services or a helpline."
+
     /// `explainIn` names the learner's language when it's known (in a
     /// path); otherwise answers follow the question's language.
     private static func formatting(explainIn: String?) -> String {
@@ -43,7 +57,7 @@ enum Prompts {
         } ?? ""
         let path = curriculum.map { " \($0)" } ?? ""
         let speaking = language.map { " " + practice($0, explainIn: explainIn) } ?? ""
-        return role + about + path + speaking + length + " " + formatting(explainIn: explainIn)
+        return role + about + path + speaking + length + " " + formatting(explainIn: explainIn) + safety
     }
 
     /// Asks for every phrase to hear or say as a `[phrase](speak:)` link.
@@ -62,7 +76,7 @@ enum Prompts {
         "You suggest first questions for a learning app. The learner gives a topic they are "
             + "interested in. Write \(CustomTopic.starterCount) questions about it that make a good first "
             + "lesson: concrete, curious, each under 60 characters, written as the learner would ask "
-            + "them. Write them in the language whose code is \"\(languageCode)\"."
+            + "them. Write them in the language whose code is \"\(languageCode)\"." + safety
     }
 
     static func pronunciation(_ language: PracticeLanguage, explainIn: String) -> String {
@@ -77,7 +91,7 @@ enum Prompts {
             + "telling them a right sound is wrong does more harm than missing a small slip. For each "
             + "sound to fix, name the word, what it sounded like and how to say it, comparing it with a "
             + "familiar sound where it helps. Write the tips in the language with the tag \(explainIn), "
-            + "quoting \(language.nativeName) words as they are."
+            + "quoting \(language.nativeName) words as they are." + safety
     }
 
     /// `writtenIn` is the language the goal is written in, which the plan
@@ -103,7 +117,7 @@ enum Prompts {
             + "practiceLanguage to its tag (one of \(PracticeLanguage.allCases.map(\.tag).joined(separator: ", "))) "
             + "and plan lessons around everyday situations and phrases to say aloud.\(speaking)\(about) "
             + "Write the title, summary, step titles and objectives in \(writtenIn), the language the "
-            + "goal is written in, even when the goal is to learn another language."
+            + "goal is written in, even when the goal is to learn another language." + safety
     }
 
     static func quiz(_ mode: LessonMode, explainIn: String? = nil, practicing: PracticeLanguage? = nil) -> String {
@@ -114,7 +128,7 @@ enum Prompts {
         return "You write quizzes that check what a learner understood from a conversation. "
             + "Write \(quizLength) multiple-choice questions for \(mode.audience) about the most "
             + "important ideas in it, from recall to applying them. Each has four plausible options "
-            + "with exactly one correct, and a one-sentence explanation of why. \(language)\(spoken)"
+            + "with exactly one correct, and a one-sentence explanation of why. \(language)\(spoken)" + safety
     }
 
     /// Asks for the questions a learner of `language` answers aloud.

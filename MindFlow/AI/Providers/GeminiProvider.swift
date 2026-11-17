@@ -13,6 +13,16 @@ struct GeminiProvider: AIProvider {
     /// that won't stop ever reaches it.
     static let maximumAnswerTokens = 8_192
 
+    /// Stricter than Gemini's defaults, since learners can be any age.
+    /// Sexual content is held back at the lowest level; the rest from
+    /// medium, so history, biology and health lessons still get through.
+    private static let safetySettings = [
+        SafetySetting(harmCategory: .sexuallyExplicit, threshold: .blockLowAndAbove),
+        SafetySetting(harmCategory: .harassment, threshold: .blockMediumAndAbove),
+        SafetySetting(harmCategory: .hateSpeech, threshold: .blockMediumAndAbove),
+        SafetySetting(harmCategory: .dangerousContent, threshold: .blockMediumAndAbove),
+    ]
+
     /// Finish reasons that mean the answer was withheld.
     private static let blockedReasons: [FinishReason] = [
         .safety, .recitation, .blocklist, .prohibitedContent, .spii,
@@ -142,6 +152,7 @@ struct GeminiProvider: AIProvider {
         FirebaseAI.firebaseAI(backend: .googleAI()).generativeModel(
             modelName: modelName,
             generationConfig: config,
+            safetySettings: Self.safetySettings,
             systemInstruction: ModelContent(role: "system", parts: instructions)
         )
     }

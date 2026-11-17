@@ -27,12 +27,6 @@ final class AIRouter: AIProviderSource {
     /// Settings. Until then the app asks (see `CloudConsentSheet`).
     private(set) var hasChosenCloud: Bool
 
-    /// From the age check in `CloudConsentSheet`; `nil` until it's done.
-    /// Cloud AI is only used for an adult, whatever `allowsCloud` says.
-    private(set) var age: CloudAge? {
-        didSet { defaults.set(age?.rawValue, forKey: Self.ageKey) }
-    }
-
     /// Set from `SubscriptionStore`.
     var hasPremium = false
 
@@ -45,7 +39,6 @@ final class AIRouter: AIProviderSource {
     private let defaults: UserDefaults
     private let readOnDeviceStatus: () -> OnDeviceProvider.Status
     private static let allowsCloudKey = "allowsCloudAI"
-    private static let ageKey = "cloudAge"
 
     init(
         cloud: GeminiProvider? = GeminiProvider(),
@@ -61,22 +54,6 @@ final class AIRouter: AIProviderSource {
         let choice = defaults.object(forKey: Self.allowsCloudKey) as? Bool
         self.allowsCloud = choice ?? false
         self.hasChosenCloud = choice != nil
-        self.age = defaults.string(forKey: Self.ageKey).flatMap(CloudAge.init(rawValue:))
-    }
-
-    /// Records the age check. A minor's cloud AI is turned off for good.
-    func confirmAge(_ age: CloudAge) {
-        self.age = age
-        if age == .minor { allowsCloud = false }
-    }
-
-    /// Whether requests may go to the cloud: allowed, and old enough.
-    private var mayUseCloud: Bool { allowsCloud && age == .adult }
-
-    /// Whether to ask about cloud AI: never asked, or allowed before there
-    /// was an age check.
-    var needsCloudConsent: Bool {
-        isCloudConfigured && (!hasChosenCloud || (allowsCloud && age == nil))
     }
 
     var isCloudConfigured: Bool { cloud != nil }
@@ -91,13 +68,13 @@ final class AIRouter: AIProviderSource {
     /// allowance: on device, or Gemini with Premium.
     var canWriteStartersForFree: Bool {
         refreshStatus()
-        return onDeviceStatus == .available || (hasPremium && mayUseCloud && cloud != nil)
+        return onDeviceStatus == .available || (hasPremium && allowsCloud && cloud != nil)
     }
 
     /// Gemini for pronunciation feedback, which only it can hear: Premium
     /// only, and never from the free allowance.
     func pronunciationProvider() throws -> GeminiProvider {
-        guard mayUseCloud, let cloud else { throw age == .minor ? AIError.adultsOnly : .unavailable }
+        guard allowsCloud, let cloud else { throw AIError.unavailable }
         guard hasPremium else { throw AIError.premiumFeature }
         return cloud
     }
@@ -107,7 +84,7 @@ final class AIRouter: AIProviderSource {
     func provider(for task: AITask, inputLength: Int, needsVision: Bool = false) throws -> any AIProvider {
         refreshStatus()
         if needsVision {
-            guard mayUseCloud, let cloud else { throw age == .minor ? AIError.adultsOnly : .imageNeedsCloud }
+            guard allowsCloud, let cloud else { throw AIError.imageNeedsCloud }
             if hasPremium { return cloud }
             guard allowance.remaining > 0 else { throw AIError.needsPremium }
             allowance.consume()
@@ -115,7 +92,7 @@ final class AIRouter: AIProviderSource {
         }
         let isOnDeviceAvailable = onDeviceStatus == .available
         let fitsOnDevice = isOnDeviceAvailable && inputLength <= OnDeviceProvider.inputBudget
-        let cloud = mayUseCloud ? self.cloud : nil
+        let cloud = allowsCloud ? self.cloud : nil
         let unlimitedCloud = hasPremium ? cloud : nil
 
         if task.prefersCloud, let unlimitedCloud { return unlimitedCloud }
@@ -127,6 +104,6 @@ final class AIRouter: AIProviderSource {
             allowance.consume()
             return cloud
         }
-        throw age == .minor ? AIError.adultsOnly : .unavailable
+        throw AIError.unavailable
     }
 }

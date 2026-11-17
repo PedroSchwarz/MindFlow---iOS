@@ -16,8 +16,6 @@ enum AIError: LocalizedError, Equatable {
     /// A photo with no text to read needs Gemini, and cloud AI is off.
     case imageNeedsCloud
     case network(String)
-    /// Only cloud AI could do it, and the learner is under 18.
-    case adultsOnly
 
     var errorDescription: String? {
         switch self {
@@ -39,8 +37,6 @@ enum AIError: LocalizedError, Equatable {
             String(localized: "Pronunciation feedback comes with MindFlow Premium.")
         case .network(let detail):
             String(localized: "Couldn't reach the AI service. \(detail)")
-        case .adultsOnly:
-            String(localized: "This needs cloud AI, which is only for adults.")
         }
     }
 }

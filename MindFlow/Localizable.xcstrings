@@ -20,214 +20,6 @@
         }
       }
     },
-    "Choose" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elegir"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolher"
-          }
-        }
-      }
-    },
-    "Cloud AI is only for adults, so everything MindFlow does for you stays on this device." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La IA en la nube es solo para adultos, así que todo lo que MindFlow hace por ti se queda en este dispositivo."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A IA na nuvem é só para adultos, então tudo o que o MindFlow faz por você fica neste dispositivo."
-          }
-        }
-      }
-    },
-    "Cloud AI is only for adults, so MindFlow works on this device only." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La IA en la nube es solo para adultos, así que MindFlow funciona solo en este dispositivo."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A IA na nuvem é só para adultos, então o MindFlow funciona só neste dispositivo."
-          }
-        }
-      }
-    },
-    "Cloud AI is only for adults. Your answer stays on this device." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La IA en la nube es solo para adultos. Tu respuesta se queda en este dispositivo."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A IA na nuvem é só para adultos. Sua resposta fica neste dispositivo."
-          }
-        }
-      }
-    },
-    "Language paths aren't available" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las rutas de idiomas no están disponibles"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As trilhas de idiomas não estão disponíveis"
-          }
-        }
-      }
-    },
-    "Learning %@ takes accurate phrases, grammar and pronunciation. The AI on this device can get them wrong, so language paths use cloud AI, which is only for adults." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aprender %@ requiere frases, gramática y pronunciación precisas. La IA de este dispositivo puede equivocarse, así que las rutas de idiomas usan la IA en la nube, que es solo para adultos."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aprender %@ exige frases, gramática e pronúncia precisas. A IA deste dispositivo pode errar, então as trilhas de idiomas usam a IA na nuvem, que é só para adultos."
-          }
-        }
-      }
-    },
-    "MindFlow will use your device" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MindFlow usará tu dispositivo"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O MindFlow vai usar seu dispositivo"
-          }
-        }
-      }
-    },
-    "Month" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mes"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mês"
-          }
-        }
-      }
-    },
-    "Not available" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No disponible"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Indisponível"
-          }
-        }
-      }
-    },
-    "OK" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OK"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OK"
-          }
-        }
-      }
-    },
-    "Premium isn't available" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Premium no está disponible"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Premium não está disponível"
-          }
-        }
-      }
-    },
-    "Premium's features use cloud AI, which is only for adults." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las funciones de Premium usan la IA en la nube, que es solo para adultos."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Os recursos do Premium usam a IA na nuvem, que é só para adultos."
-          }
-        }
-      }
-    },
-    "Premium's features use cloud AI, which is only for adults. Everything MindFlow does on this device stays free." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las funciones de Premium usan la IA en la nube, que es solo para adultos. Todo lo que MindFlow hace en este dispositivo sigue siendo gratis."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Os recursos do Premium usam a IA na nuvem, que é só para adultos. Tudo o que o MindFlow faz neste dispositivo continua grátis."
-          }
-        }
-      }
-    },
     "Say your answer aloud." : {
       "localizations" : {
         "es" : {
@@ -240,54 +32,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diga sua resposta em voz alta."
-          }
-        }
-      }
-    },
-    "This needs cloud AI, which is only for adults." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esto necesita la IA en la nube, que es solo para adultos."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Isto precisa da IA na nuvem, que é só para adultos."
-          }
-        }
-      }
-    },
-    "When were you born?" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Cuándo naciste?"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando você nasceu?"
-          }
-        }
-      }
-    },
-    "Year" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Año"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ano"
           }
         }
       }
@@ -2421,18 +2165,18 @@
         }
       }
     },
-    "Just the conversation you're in, with any photo, PDF or recording you add. Never your name, Apple Account or location." : {
+    "The conversation you're in, any photo, PDF or recording you add, and the interests and language you picked so answers fit you. Never your name, Apple Account or location." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo la conversación en la que estás, con las fotos, PDF o grabaciones que añadas. Nunca tu nombre, tu Cuenta de Apple ni tu ubicación."
+            "value" : "La conversación en la que estás, las fotos, PDF o grabaciones que añadas, y los intereses e idioma que elegiste para que las respuestas se ajusten a ti. Nunca tu nombre, tu Cuenta de Apple ni tu ubicación."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Só a conversa atual, com as fotos, PDFs ou gravações que você adicionar. Nunca seu nome, sua Conta Apple ou sua localização."
+            "value" : "A conversa atual, as fotos, PDFs ou gravações que você adicionar, e os interesses e o idioma que você escolheu para as respostas combinarem com você. Nunca seu nome, sua Conta Apple ou sua localização."
           }
         }
       }
@@ -5877,6 +5621,102 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seu nome fica nos seus aparelhos e no seu iCloud."
+          }
+        }
+      }
+    },
+    "AI can get things wrong. Double-check important facts before relying on them." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La IA puede equivocarse. Comprueba los datos importantes antes de fiarte de ellos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A IA pode errar. Confira os fatos importantes antes de confiar neles."
+          }
+        }
+      }
+    },
+    "Check what matters" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprueba lo importante"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confira o que importa"
+          }
+        }
+      }
+    },
+    "Don't put things like your address, phone number or passwords in a lesson, since it may be sent to Gemini." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No pongas cosas como tu dirección, tu número de teléfono o contraseñas en una lección, ya que puede enviarse a Gemini."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não coloque coisas como seu endereço, telefone ou senhas em uma aula, já que ela pode ser enviada ao Gemini."
+          }
+        }
+      }
+    },
+    "How Google Handles Data" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo trata Google los datos"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como o Google trata os dados"
+          }
+        }
+      }
+    },
+    "If you're under 13, ask a parent or guardian before allowing cloud AI." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si tienes menos de 13 años, pregunta a tu madre, padre o tutor antes de permitir la IA en la nube."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se você tem menos de 13 anos, peça a um responsável antes de permitir a IA na nuvem."
+          }
+        }
+      }
+    },
+    "Keep private details out" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deja fuera los datos privados"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deixe dados pessoais de fora"
           }
         }
       }

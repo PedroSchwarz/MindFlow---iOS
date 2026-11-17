@@ -109,13 +109,13 @@ struct HomeView: View {
             #endif
             // After the cloud AI question, which the tab view asks first:
             // two sheets at once would leave only one on screen.
-            .task(id: router.needsCloudConsent) {
-                guard !premiumOffered, !router.needsCloudConsent else { return }
+            .task(id: router.hasChosenCloud) {
+                guard !premiumOffered, router.hasChosenCloud || !router.isCloudConfigured else { return }
                 // Let the move from onboarding, or the consent sheet, finish first.
                 try? await Task.sleep(for: .seconds(0.6))
                 guard !Task.isCancelled, !premiumOffered else { return }
                 premiumOffered = true
-                if !subscriptions.hasPremium, router.age != .minor, sheet == nil { sheet = .paywall }
+                if !subscriptions.hasPremium, sheet == nil { sheet = .paywall }
             }
         }
     }

@@ -36,7 +36,7 @@ struct HomeView: View {
 
     private var starters: [Starter] {
         // A row of three on iPad, two by two on iPhone.
-        Topic.starters(for: selectedTopic.map { [$0] } ?? profile.interests, count: sizeClass == .regular ? 6 : 4)
+        Topic.starters(for: selectedTopic.map { [$0] } ?? profile.interests, count: sizeClass == .regular ? 8 : 4)
     }
 
     var body: some View {
@@ -82,7 +82,7 @@ struct HomeView: View {
                 case .paywall: PaywallView()
                 }
             }
-            .safeAreaInset(edge: .bottom) {
+            .safeAreaBar(edge: .bottom) {
                 ComposeBar(
                     text: $draft,
                     mode: $mode,
@@ -123,7 +123,8 @@ struct HomeView: View {
     /// Each card keeps its place when the topic changes and only its
     /// question crossfades, so nothing slides across the grid.
     private var startersGrid: some View {
-        let columns = sizeClass == .regular ? 3 : 2
+        // An even count, so the grid splits cleanly at iPhone Duo's fold.
+        let columns = sizeClass == .regular ? 4 : 2
         // Each starter carries its slot, so a stale row never indexes into
         // a shorter list (as when the interests are reset).
         let slots = starters.enumerated().map { StarterSlot(index: $0.offset, starter: $0.element) }

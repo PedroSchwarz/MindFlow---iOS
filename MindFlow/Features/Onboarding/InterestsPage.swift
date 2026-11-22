@@ -43,7 +43,10 @@ struct InterestsPage: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button(allSelected ? "Clear" : "Select All") {
+                Button(
+                    allSelected ? "Clear" : "Select All",
+                    systemImage: allSelected ? "circle.dashed" : "checkmark.circle"
+                ) {
                     withAnimation(.snappy) {
                         selection = allSelected ? [] : allIDs
                     }

@@ -42,7 +42,7 @@ struct ResultPage: View {
             }
             .padding(Theme.Spacing.page)
         }
-        .safeAreaInset(edge: .bottom) {
+        .safeAreaBar(edge: .bottom) {
             Button(action: onDone) {
                 Text("Done")
                     .font(.headline)

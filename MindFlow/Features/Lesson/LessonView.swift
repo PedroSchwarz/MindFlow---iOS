@@ -68,7 +68,7 @@ struct LessonView: View {
                 .disabled(model.isGenerating)
             }
         }
-        .safeAreaInset(edge: .bottom) {
+        .safeAreaBar(edge: .bottom) {
             ComposeBar(
                 text: $followUp,
                 attachment: $followUpFile,

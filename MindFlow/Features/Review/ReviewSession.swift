@@ -45,7 +45,7 @@ struct ReviewSession: View {
             }
             .padding(Theme.Spacing.page)
         }
-        .safeAreaInset(edge: .bottom) {
+        .safeAreaBar(edge: .bottom) {
             Group {
                 if isRevealed {
                     GradeBar(schedule: card.schedule, now: now, onGrade: onGrade)

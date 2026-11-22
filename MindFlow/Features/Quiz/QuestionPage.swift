@@ -73,7 +73,7 @@ struct QuestionPage: View {
             .animation(Theme.Motion.standard, value: selectedIndex)
             .animation(Theme.Motion.standard, value: question.isSpoken)
         }
-        .safeAreaInset(edge: .bottom) {
+        .safeAreaBar(edge: .bottom) {
             if selectedIndex != nil {
                 Button(action: onNext) {
                     Text(number == total ? "See results" : "Next question")

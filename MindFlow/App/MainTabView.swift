@@ -9,6 +9,8 @@ struct MainTabView: View {
     @Environment(ReviewReminders.self) private var reminders
     @Environment(AIRouter.self) private var router
     @State private var asksForCloudConsent = false
+    /// Set by the Ask widget; Home clears it once the question field has focus.
+    @State private var asksQuestion = false
 
     /// Read on every render; `scenePhase` re-renders it on returning.
     private var dueCount: Int {
@@ -20,7 +22,7 @@ struct MainTabView: View {
     var body: some View {
         TabView(selection: $selection) {
             Tab("Home", systemImage: "sparkles", value: .home) {
-                HomeView()
+                HomeView(asksQuestion: $asksQuestion)
             }
             Tab("Paths", systemImage: "map", value: .paths) {
                 PathsView()
@@ -52,6 +54,7 @@ struct MainTabView: View {
         // Plans reminders again whenever a card's due date changes, so they
         // never announce cards already reviewed.
         .task(id: cards.map(\.dueAt)) {
+            WidgetSync.update(dueDates: cards.map(\.dueAt))
             await reminders.update(dueDates: cards.map(\.dueAt))
         }
         .onChange(of: scenePhase) { _, phase in
@@ -65,6 +68,15 @@ struct MainTabView: View {
             guard requested else { return }
             selection = .review
             reminders.openReviewRequested = false
+        }
+        .onOpenURL { url in
+            switch WidgetLink(url) {
+            case .review: selection = .review
+            case .ask:
+                selection = .home
+                asksQuestion = true
+            case nil: break
+            }
         }
     }
 

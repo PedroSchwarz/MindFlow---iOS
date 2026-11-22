@@ -13,6 +13,9 @@ struct ComposeBar: View {
     var attachment: Binding<Attachment?>?
     var placeholder: LocalizedStringKey = "Ask anything"
     var isBusy = false
+    /// Set to focus the field, as when the Ask widget opens the app; the
+    /// bar clears it once the field has focus.
+    var focusRequest: Binding<Bool>?
     let onSend: () -> Void
 
     @Environment(SubscriptionStore.self) private var subscriptions
@@ -88,6 +91,11 @@ struct ComposeBar: View {
         .padding(.horizontal, 16)
         .padding(.bottom, 8)
         .readableBar(ReadableWidth.column + 32)
+        .onChange(of: focusRequest?.wrappedValue ?? false, initial: true) { _, requested in
+            guard requested else { return }
+            isFocused = true
+            focusRequest?.wrappedValue = false
+        }
         .sheet(isPresented: $showsPaywall) { PaywallView() }
         .photosPicker(isPresented: $showsPhotoPicker, selection: $photoItem, matching: .images)
         .fileImporter(isPresented: $showsFileImporter, allowedContentTypes: [.pdf]) { result in

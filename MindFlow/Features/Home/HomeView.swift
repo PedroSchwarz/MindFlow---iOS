@@ -2,6 +2,10 @@ import SwiftData
 import SwiftUI
 
 struct HomeView: View {
+    /// Set by the Ask widget: Home comes back to the top and focuses the
+    /// question field.
+    @Binding var asksQuestion: Bool
+
     @Environment(\.modelContext) private var modelContext
     @Environment(ProfileStore.self) private var profile
     @Environment(SubscriptionStore.self) private var subscriptions
@@ -87,7 +91,8 @@ struct HomeView: View {
                     text: $draft,
                     mode: $mode,
                     attachment: $attachment,
-                    placeholder: selectedTopic.map { "Ask about \(String(localized: $0.name))" } ?? "Ask anything"
+                    placeholder: selectedTopic.map { "Ask about \(String(localized: $0.name))" } ?? "Ask anything",
+                    focusRequest: $asksQuestion
                 ) {
                     start(draft, topic: selectedTopic, file: attachment)
                 }
@@ -98,6 +103,13 @@ struct HomeView: View {
             }
             .navigationDestination(isPresented: $showsSettings) {
                 SettingsView()
+            }
+            // The question field is only on Home itself.
+            .onChange(of: asksQuestion, initial: true) { _, asks in
+                guard asks else { return }
+                path = []
+                showsSettings = false
+                sheet = nil
             }
             #if DEBUG
             // Launch with `-ShowSettings YES` to open on Settings, or
@@ -211,7 +223,7 @@ struct HomeView: View {
 #Preview {
     let profile = ProfileStore(defaults: UserDefaults(suiteName: "preview")!, cloud: nil)
     profile.completeOnboarding(name: "Pedro", interestIDs: ["technology", "music", "food"])
-    return HomeView()
+    return HomeView(asksQuestion: .constant(false))
         .environment(AIRouter(cloud: nil))
         .environment(profile)
         .environment(SubscriptionStore(listen: false))

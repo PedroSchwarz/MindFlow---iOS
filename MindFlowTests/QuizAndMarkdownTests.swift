@@ -27,6 +27,29 @@ import Testing
         #expect(QuizQuestion(draft(options: ["A", " ", "B", "C"])) == nil)
     }
 
+    @Test func dropsMarkdownTheModelCopiedFromTheLesson() throws {
+        let question = try #require(QuizQuestion(QuizDraftQuestion(
+            question: "How does a **CartProvider** use a *custom singleton*?",
+            options: ["**One**", "Two", "Three", "Four"],
+            correctIndex: 0,
+            explanation: "Because `notifyListeners()` runs."
+        )))
+        #expect(question.question == "How does a CartProvider use a custom singleton?")
+        #expect(question.correctAnswer == "One")
+        #expect(question.explanation == "Because notifyListeners() runs.")
+    }
+
+    @Test func dropsLettersBeforeOptionsThatShufflingWouldMismatch() throws {
+        let question = try #require(QuizQuestion(draft(options: ["A) One", "B) Two", "C) Three", "D. Four"])))
+        #expect(Set(question.options) == ["One", "Two", "Three", "Four"])
+        #expect(question.correctAnswer == "Three")
+    }
+
+    @Test func keepsAnOptionThatOnlyLooksLettered() throws {
+        let question = try #require(QuizQuestion(draft(options: ["A. Lincoln", "Grant", "Lee", "Davis"])))
+        #expect(question.options.contains("A. Lincoln"))
+    }
+
     private func spoken(_ answer: String, marked: Bool? = nil) -> QuizDraftQuestion {
         QuizDraftQuestion(
             question: "How do you say it?",

@@ -128,7 +128,9 @@ enum Prompts {
         return "You write quizzes that check what a learner understood from a conversation. "
             + "Write \(quizLength) multiple-choice questions for \(mode.audience) about the most "
             + "important ideas in it, from recall to applying them. Each has four plausible options "
-            + "with exactly one correct, and a one-sentence explanation of why. \(language)\(spoken)" + safety
+            + "with exactly one correct, and a one-sentence explanation of why. Write them as plain "
+            + "text, without Markdown such as **bold**, and without letters or numbers before the "
+            + "options. \(language)\(spoken)" + safety
     }
 
     /// Asks for the questions a learner of `language` answers aloud.

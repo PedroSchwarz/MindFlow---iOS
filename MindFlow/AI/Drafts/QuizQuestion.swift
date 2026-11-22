@@ -22,11 +22,11 @@ struct QuizQuestion: Identifiable, Equatable {
     var correctAnswer: String { options[correctIndex] }
 
     /// `nil` when the model's question can't be used. Options are tapped and
-    /// spoken answers compared as plain text, so speak links are dropped.
+    /// spoken answers compared as plain text, so speak links and Markdown
+    /// are dropped.
     init?(_ draft: QuizDraftQuestion) {
-        let options = draft.options
-            .map { SpeakLinks.stripped($0).trimmingCharacters(in: .whitespacesAndNewlines) }
-        let question = SpeakLinks.stripped(draft.question).trimmingCharacters(in: .whitespacesAndNewlines)
+        let options = Self.unlettered(draft.options.map(Self.plain))
+        let question = Self.plain(draft.question)
         guard !question.isEmpty,
               options.count >= 2,
               !options.contains(where: \.isEmpty),
@@ -40,8 +40,26 @@ struct QuizQuestion: Identifiable, Equatable {
         self.question = question
         self.options = shuffled
         self.correctIndex = correctIndex
-        self.explanation = SpeakLinks.stripped(draft.explanation).trimmingCharacters(in: .whitespacesAndNewlines)
+        self.explanation = Self.plain(draft.explanation)
         self.isSpoken = draft.spoken == true
+    }
+
+    /// `text` as it reads, without the Markdown the model copies from the
+    /// lesson, like `**bold**`.
+    private static func plain(_ text: String) -> String {
+        let text = SpeakLinks.stripped(text)
+        let options = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
+        let plain = (try? AttributedString(markdown: text, options: options)).map { String($0.characters) } ?? text
+        return plain.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// `options` without the "A)" to "D)" the model sometimes writes before
+    /// them, which would no longer match their letters once shuffled. Only
+    /// when all of them have one, so an answer like "A. Lincoln" stays.
+    private static func unlettered(_ options: [String]) -> [String] {
+        let letter = /^[A-Da-d][).:]\s+/
+        guard options.allSatisfy({ $0.contains(letter) }) else { return options }
+        return options.map { $0.replacing(letter, with: "", maxReplacements: 1) }
     }
 
     /// The usable questions, up to `limit`. Without `phrases` (a lesson not

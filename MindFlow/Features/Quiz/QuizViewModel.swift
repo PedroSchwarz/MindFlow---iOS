@@ -28,7 +28,10 @@ final class QuizViewModel {
         phase = .loading
         let messages = conversation.orderedMessages
         let speaking = canCheckSpeech ? conversation.practiceLanguage : nil
-        let transcript = Prompts.transcript(messages, keepingPhrases: speaking != nil)
+        let transcript = Prompts.quizMaterial(
+            messages.filter { $0.role == .model }.map(\.text),
+            keepingPhrases: speaking != nil
+        )
         do {
             let provider = try router.provider(for: .quiz, inputLength: transcript.count)
             source = provider.kind

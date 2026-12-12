@@ -4,7 +4,7 @@ import UIKit
 import Vision
 
 /// A photo or PDF sent with a question, with the text read from it on the
-/// device. The on-device model only reads text; Gemini also sees the file.
+/// device. The on-device model only reads text; the cloud also sees photos.
 nonisolated struct Attachment: Equatable, Sendable {
     enum Kind: String, Sendable {
         case image, pdf
@@ -21,12 +21,12 @@ nonisolated struct Attachment: Equatable, Sendable {
     /// Photos are scaled to this on their longer side: plenty to read, and
     /// small enough to send and sync.
     static let maxImageSide: CGFloat = 1_600
-    /// Gemini takes up to 20 MB in a request.
+    /// Read whole on the device, so kept to a size it handles quickly.
     static let maxPDFSize = 15_000_000
     /// Kept from a long document, for the on-device model and follow-ups.
     static let maxTextLength = 20_000
     /// Less text than this and a photo is a picture, not a page: only
-    /// Gemini can make sense of it.
+    /// the cloud can make sense of it.
     static let minReadableText = 40
 
     /// A photo whose words can't carry the question.

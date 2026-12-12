@@ -4,20 +4,20 @@ import Testing
 
 @Suite struct AIRouterTests {
     private func router(
-        onDevice: OnDeviceProvider.Status,
+        onDevice: AppleModelProvider.Status,
         premium: Bool = false,
         allowsCloud: Bool = true,
-        cloudConfigured: Bool = true,
+        cloudAvailable: Bool = true,
         freeLeft: Int = CloudAllowance.monthlyLimit
     ) -> AIRouter {
         let defaults = UserDefaults(suiteName: "AIRouterTests-\(UUID().uuidString)")!
         let allowance = CloudAllowance(defaults: defaults)
         for _ in 0..<(CloudAllowance.monthlyLimit - freeLeft) { allowance.consume() }
         let router = AIRouter(
-            cloud: cloudConfigured ? GeminiProvider(modelName: "gemini-test") : nil,
             defaults: defaults,
             allowance: allowance,
-            onDeviceStatus: { onDevice }
+            onDeviceStatus: { onDevice },
+            cloudAvailable: { cloudAvailable }
         )
         router.hasPremium = premium
         router.allowsCloud = allowsCloud
@@ -26,9 +26,9 @@ import Testing
 
     @Test func cloudWaitsForTheLearnersChoice() throws {
         let router = AIRouter(
-            cloud: GeminiProvider(modelName: "gemini-test"),
             defaults: UserDefaults(suiteName: "AIRouterTests-\(UUID().uuidString)")!,
-            onDeviceStatus: { .available }
+            onDeviceStatus: { .available },
+            cloudAvailable: { true }
         )
         router.hasPremium = true
         #expect(!router.allowsCloud)
@@ -42,20 +42,20 @@ import Testing
 
     @Test func remembersTheChoice() {
         let defaults = UserDefaults(suiteName: "AIRouterTests-\(UUID().uuidString)")!
-        AIRouter(cloud: nil, defaults: defaults, onDeviceStatus: { .available }).allowsCloud = false
-        let later = AIRouter(cloud: nil, defaults: defaults, onDeviceStatus: { .available })
+        AIRouter(defaults: defaults, onDeviceStatus: { .available }, cloudAvailable: { false }).allowsCloud = false
+        let later = AIRouter(defaults: defaults, onDeviceStatus: { .available }, cloudAvailable: { false })
         #expect(later.hasChosenCloud)
         #expect(!later.allowsCloud)
     }
 
     // MARK: Premium
 
-    @Test func premiumLessonsGoToGemini() throws {
+    @Test func premiumLessonsGoToTheCloud() throws {
         let provider = try router(onDevice: .available, premium: true).provider(for: .answer(.student), inputLength: 100)
         #expect(provider.kind == .cloud)
     }
 
-    @Test func premiumPlansPathsWithGemini() throws {
+    @Test func premiumPlansPathsInTheCloud() throws {
         let provider = try router(onDevice: .available, premium: true).provider(for: .plan, inputLength: 40)
         #expect(provider.kind == .cloud)
     }
@@ -71,13 +71,13 @@ import Testing
         #expect(provider.kind == .onDevice)
     }
 
-    @Test func premiumSendsLongInputToGemini() throws {
+    @Test func premiumSendsLongInputToTheCloud() throws {
         let provider = try router(onDevice: .available, premium: true)
-            .provider(for: .quiz, inputLength: OnDeviceProvider.inputBudget + 1)
+            .provider(for: .quiz, inputLength: AppleModelProvider.onDeviceInputBudget + 1)
         #expect(provider.kind == .cloud)
     }
 
-    @Test func premiumWithoutAppleIntelligenceUsesGeminiWithoutSpending() throws {
+    @Test func premiumWithoutTheDeviceModelUsesTheCloudWithoutSpending() throws {
         let router = router(onDevice: .deviceNotEligible, premium: true)
         #expect(try router.provider(for: .quiz, inputLength: 100).kind == .cloud)
         #expect(router.allowance.remaining == CloudAllowance.monthlyLimit)
@@ -99,7 +99,7 @@ import Testing
 
     @Test func freeLongInputStaysOnDevice() throws {
         let provider = try router(onDevice: .available)
-            .provider(for: .followUp, inputLength: OnDeviceProvider.inputBudget * 3)
+            .provider(for: .followUp, inputLength: AppleModelProvider.onDeviceInputBudget * 3)
         #expect(provider.kind == .onDevice, "it trims history rather than spending cloud answers")
     }
 
@@ -117,7 +117,7 @@ import Testing
 
     // MARK: Photos without text
 
-    @Test func aPictureGoesToGeminiEvenWithAppleIntelligence() throws {
+    @Test func aPictureGoesToTheCloudEvenWithTheDeviceModel() throws {
         let router = router(onDevice: .available)
         #expect(try router.provider(for: .answer(.quick), inputLength: 10, needsVision: true).kind == .cloud)
         #expect(router.allowance.remaining == CloudAllowance.monthlyLimit - 1, "free learners spend an answer")
@@ -151,10 +151,35 @@ import Testing
         #expect(router.allowance.remaining == CloudAllowance.monthlyLimit)
     }
 
-    @Test func pronunciationRespectsCloudBeingOff() {
+    @Test func pronunciationFallsBackToTheDeviceWithCloudOff() throws {
+        let provider = try router(onDevice: .available, premium: true, allowsCloud: false).pronunciationProvider()
+        #expect(provider.model == .onDevice)
+    }
+
+    @Test func pronunciationPrefersTheCloud() throws {
+        #expect(try router(onDevice: .available, premium: true).pronunciationProvider().model == .privateCloud)
+    }
+
+    @Test func pronunciationNeedsSomeModel() {
         #expect(throws: AIError.unavailable) {
-            try router(onDevice: .available, premium: true, allowsCloud: false).pronunciationProvider()
+            try router(onDevice: .deviceNotEligible, premium: true, cloudAvailable: false).pronunciationProvider()
         }
+    }
+
+    // MARK: Private Cloud Compute
+
+    @Test func theCloudIsPrivateCloudCompute() throws {
+        let router = router(onDevice: .available, premium: true)
+        let lesson = try router.provider(for: .answer(.student), inputLength: 100)
+        #expect((lesson as? AppleModelProvider)?.model == .privateCloud)
+        let picture = try router.provider(for: .followUp, inputLength: 10, needsVision: true)
+        #expect((picture as? AppleModelProvider)?.model == .privateCloud)
+    }
+
+    @Test func withoutPrivateCloudComputeLessonsStayOnDevice() throws {
+        let router = router(onDevice: .available, premium: true, cloudAvailable: false)
+        #expect(!router.isCloudAvailable)
+        #expect(try router.provider(for: .answer(.student), inputLength: 100).kind == .onDevice)
     }
 
     // MARK: Nothing can take it
@@ -164,7 +189,7 @@ import Testing
             try router(onDevice: .appleIntelligenceOff, allowsCloud: false).provider(for: .quiz, inputLength: 100)
         }
         #expect(throws: AIError.unavailable) {
-            try router(onDevice: .deviceNotEligible, premium: true, cloudConfigured: false)
+            try router(onDevice: .deviceNotEligible, premium: true, cloudAvailable: false)
                 .provider(for: .answer(.expert), inputLength: 100)
         }
     }

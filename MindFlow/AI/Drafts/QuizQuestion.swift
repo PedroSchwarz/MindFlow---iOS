@@ -9,6 +9,8 @@ struct QuizQuestion: Identifiable, Equatable {
     /// The answer to a spoken question that wasn't said well enough: no
     /// option, so it counts as missed.
     static let missedSpoken = -1
+    /// Fewer and it's hardly a choice.
+    static let minimumOptions = 3
 
     let id = UUID()
     let question: String
@@ -25,16 +27,21 @@ struct QuizQuestion: Identifiable, Equatable {
     /// spoken answers compared as plain text, so speak links and Markdown
     /// are dropped.
     init?(_ draft: QuizDraftQuestion) {
-        let options = Self.unlettered(draft.options.map(Self.plain))
+        // The small model sometimes repeats a wrong answer, or the right
+        // one, among the wrong answers: repeats and blanks are dropped, and
+        // the question stays while it has three distinct options.
+        var options: [String] = []
+        for option in Self.unlettered(([draft.answer] + draft.wrongAnswers).map(Self.plain))
+        where !option.isEmpty && !options.contains(where: { $0.caseInsensitiveCompare(option) == .orderedSame }) {
+            options.append(option)
+        }
         let question = Self.plain(draft.question)
         guard !question.isEmpty,
-              options.count >= 2,
-              !options.contains(where: \.isEmpty),
-              Set(options).count == options.count,
-              options.indices.contains(draft.correctIndex)
+              !Self.plain(draft.answer).isEmpty,
+              options.count >= Self.minimumOptions
         else { return nil }
 
-        let correct = options[draft.correctIndex]
+        let correct = options[0]
         let shuffled = options.shuffled()
         guard let correctIndex = shuffled.firstIndex(of: correct) else { return nil }
         self.question = question

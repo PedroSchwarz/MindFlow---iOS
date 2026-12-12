@@ -21,7 +21,7 @@ struct CloudConsentSheet: View {
                             .accessibilityHidden(true)
                         Text("Use cloud AI?")
                             .font(.title.bold())
-                        Text("MindFlow answers on your device whenever it can. Full lessons, photos, pronunciation feedback and questions your device can't handle are sent to Google's Gemini to be answered.")
+                        Text("MindFlow answers on your device whenever it can. Full lessons, photos and questions your device can't handle are sent to Apple's Private Cloud Compute to be answered.")
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -30,19 +30,19 @@ struct CloudConsentSheet: View {
                         FeatureRow(
                             symbol: "text.bubble",
                             title: "Only what's needed",
-                            detail: "The conversation you're in, any photo, PDF or recording you add, and the interests and language you picked so answers fit you. Never your name, Apple Account or location."
+                            detail: "The conversation you're in, any photo or document text you add, and the interests and language you picked so answers fit you. Never your name, Apple Account or location. Recordings never leave your device."
                         )
                         Divider().padding(.vertical, 16)
                         FeatureRow(
                             symbol: "lock.shield",
-                            title: "Not used for training",
-                            detail: "Google doesn't use your requests to train its models."
+                            title: "Not stored or seen",
+                            detail: "Private Cloud Compute uses your request only to answer it. It isn't stored, and not even Apple can see it."
                         )
                         Divider().padding(.vertical, 16)
                         FeatureRow(
                             symbol: "hand.raised",
                             title: "Keep private details out",
-                            detail: "Don't put things like your address, phone number or passwords in a lesson, since it may be sent to Gemini."
+                            detail: "Don't put things like your address, phone number or passwords in a lesson, since it may be sent to the cloud."
                         )
                         Divider().padding(.vertical, 16)
                         FeatureRow(
@@ -104,5 +104,5 @@ struct CloudConsentSheet: View {
 
 #Preview {
     CloudConsentSheet()
-        .environment(AIRouter(cloud: nil))
+        .environment(AIRouter(cloudAvailable: { false }))
 }

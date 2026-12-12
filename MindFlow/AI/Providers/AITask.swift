@@ -10,7 +10,7 @@ enum AITask {
     case starters
 
     /// Writing a lesson or planning a path from scratch leans on world
-    /// knowledge, which the small on-device model lacks: Gemini takes them
+    /// knowledge, which the small on-device model lacks: the cloud takes them
     /// for Premium learners.
     var prefersCloud: Bool {
         switch self {

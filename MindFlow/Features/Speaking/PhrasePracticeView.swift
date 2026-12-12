@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// One phrase in a language lesson: hear it with the on-device voice, say
-/// it, and (with Premium) hear from Gemini how close it came.
+/// it, and (with Premium) hear how close it came.
 struct PhrasePracticeView: View {
     let phrase: String
     let language: PracticeLanguage
@@ -147,6 +147,6 @@ struct PhrasePracticeView: View {
 
 #Preview {
     PhrasePracticeView(phrase: "Guten Morgen, wie geht's?", language: .german)
-        .environment(AIRouter(cloud: nil))
+        .environment(AIRouter(cloudAvailable: { false }))
         .environment(SubscriptionStore(listen: false))
 }

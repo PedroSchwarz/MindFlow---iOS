@@ -17,14 +17,31 @@ import Testing
         }
     }
 
-    @Test func rejectsAnOutOfRangeAnswer() {
-        #expect(QuizQuestion(draft(correctIndex: 4)) == nil)
-        #expect(QuizQuestion(draft(correctIndex: -1)) == nil)
+    @Test func rejectsABlankAnswer() {
+        let blank = QuizDraftQuestion(question: "Q?", answer: " ", wrongAnswers: ["A", "B", "C"], explanation: "Because.")
+        #expect(QuizQuestion(blank) == nil)
     }
 
-    @Test func rejectsDuplicateOrBlankOptions() {
-        #expect(QuizQuestion(draft(options: ["A", "A", "B", "C"])) == nil)
-        #expect(QuizQuestion(draft(options: ["A", " ", "B", "C"])) == nil)
+    @Test func theWrittenAnswerIsTheCorrectOne() throws {
+        let draft = QuizDraftQuestion(question: "Capital?", answer: "Canberra", wrongAnswers: ["Sydney", "Melbourne", "Hobart"], explanation: "Canberra.")
+        #expect(try #require(QuizQuestion(draft)).correctAnswer == "Canberra")
+    }
+
+    @Test func dropsRepeatedAndBlankOptions() throws {
+        let repeated = try #require(QuizQuestion(draft(options: ["A", "a", "B", "C"])))
+        #expect(Set(repeated.options) == ["A", "B", "C"])
+        let blank = try #require(QuizQuestion(draft(options: ["A", " ", "B", "C"])))
+        #expect(Set(blank.options) == ["A", "B", "C"])
+    }
+
+    @Test func needsThreeDistinctOptions() {
+        let bill = QuizDraftQuestion(
+            question: "How do you ask for the bill?",
+            answer: "Die Rechnung, bitte",
+            wrongAnswers: ["Die Rechnung, bitte", "Die Rechnung, bitte", "Danke"],
+            explanation: "That's how."
+        )
+        #expect(QuizQuestion(bill) == nil)
     }
 
     @Test func dropsMarkdownTheModelCopiedFromTheLesson() throws {
@@ -85,11 +102,12 @@ import Testing
     }
 
     @Test func validatedDropsBadQuestionsAndFailsWhenNoneAreLeft() throws {
-        let mixed = QuizDraft(questions: [draft(), draft(correctIndex: 9)])
+        let bad = draft(options: ["A", "A", "A", "B"], correctIndex: 0)
+        let mixed = QuizDraft(questions: [draft(), bad])
         #expect(try QuizQuestion.validated(mixed).count == 1)
 
         #expect(throws: AIError.invalidQuiz) {
-            try QuizQuestion.validated(QuizDraft(questions: [draft(correctIndex: 9)]))
+            try QuizQuestion.validated(QuizDraft(questions: [bad]))
         }
     }
 }

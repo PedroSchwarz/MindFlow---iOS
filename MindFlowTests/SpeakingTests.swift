@@ -54,9 +54,49 @@ import Testing
         #expect(feedback.tips == ["a", "b", "c"])
     }
 
-    @Test func decodesGeminisJSON() throws {
-        let json = #"{"heard":"hola","rating":"tryAgain","tips":["Roll the r"]}"#
-        let feedback = try JSONDecoder().decode(PronunciationFeedback.self, from: Data(json.utf8))
-        #expect(feedback.rating == .tryAgain)
+    @Test func tipsArePlainText() {
+        let feedback = PronunciationFeedback(heard: "", rating: .close, tips: [
+            "**Kaffee**: say `Kah-feh`. en-US",
+            "**Kaffee**: say `Kah-feh`.",
+            "Stress *hät*-te (en-US)",
+        ]).cleaned
+        #expect(feedback.tips == ["Kaffee: say Kah-feh.", "Stress hät-te"])
+    }
+}
+
+@Suite struct PronunciationCheckTests {
+    @Test func theSamePhraseIsGood() {
+        #expect(PronunciationCheck.rating(heard: "guten morgen, wie geht's", target: "Guten Morgen, wie geht's?", in: .german) == .good)
+    }
+
+    @Test func oneWordOffIsClose() {
+        #expect(PronunciationCheck.rating(heard: "guten morgan wie geht's", target: "Guten Morgen, wie geht's?", in: .german) == .close)
+    }
+
+    @Test func aDifferentPhraseIsTryAgain() {
+        #expect(PronunciationCheck.rating(heard: "good morning", target: "Guten Morgen, wie geht's?", in: .german) == .tryAgain)
+        #expect(PronunciationCheck.rating(heard: "", target: "Hola", in: .spanish) == .tryAgain)
+    }
+
+    @Test func accentsCount() {
+        #expect(PronunciationCheck.rating(heard: "tu es la", target: "Tu es là", in: .french) == .close)
+    }
+
+    @Test func extraWordsCountAgainstIt() {
+        #expect(PronunciationCheck.rating(heard: "hola hola hola amigo", target: "Hola amigo", in: .spanish) == .tryAgain)
+    }
+
+    @Test func findsTheWordsThatDidntComeThrough() {
+        #expect(PronunciationCheck.missedWords(heard: "Ich hatte gern einen Kaffee", target: "Ich hätte gern einen Kaffee", in: .german) == ["hätte"])
+        #expect(PronunciationCheck.missedWords(heard: "Sie", target: "Können Sie mir bitte helfen", in: .german) == ["Können", "mir", "bitte", "helfen"])
+        #expect(PronunciationCheck.missedWords(heard: "Donde esta la estacion", target: "¿Dónde está la estación?", in: .spanish) == ["Dónde", "está", "estación"])
+        #expect(PronunciationCheck.missedWords(heard: "ありがとございます", target: "ありがとうございます", in: .japanese) == ["う"])
+        #expect(PronunciationCheck.missedWords(heard: "hola hola amigo", target: "Hola amigo", in: .spanish).isEmpty)
+    }
+
+    @Test func comparesCharactersWithoutSpaces() {
+        #expect(PronunciationCheck.rating(heard: "おはようございます", target: "おはようございます。", in: .japanese) == .good)
+        #expect(PronunciationCheck.rating(heard: "おはようござえます", target: "おはようございます", in: .japanese) == .close)
+        #expect(PronunciationCheck.rating(heard: "こんにちは", target: "おはようございます", in: .japanese) == .tryAgain)
     }
 }

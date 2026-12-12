@@ -127,7 +127,7 @@ final class LessonViewModel {
                 for try await partial in provider.streamText(
                     instructions: instructions,
                     history: Array(history),
-                    prompt: prompt,
+                    prompt: Prompts.request(prompt, explainIn: conversation.explanationLanguage),
                     attachment: attachment
                 ) {
                     answer = partial
@@ -147,6 +147,9 @@ final class LessonViewModel {
                     streamingText = partial
                 }
                 answer = RepetitionGuard.repaired(answer)
+                if let language = conversation.practiceLanguage {
+                    answer = AnswerText.linkingBracketedPhrases(answer, in: language)
+                }
                 guard !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
                     throw AIError.emptyAnswer
                 }

@@ -98,7 +98,7 @@ private func question(_ text: String, correct: Int = 0) -> QuizDraftQuestion {
         )
         let lesson = Conversation(title: "Hallo", mode: .beginner)
         context.insert(lesson)
-        lesson.pathStep = try #require(path.orderedSteps.first)
+        lesson.pathStep = path.orderedSteps.first
         let answer = Message(role: .model, text: "Say [Guten Tag](speak:) to greet.", source: .cloud)
         context.insert(answer)
         answer.conversation = lesson

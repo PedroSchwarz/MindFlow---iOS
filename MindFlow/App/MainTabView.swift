@@ -43,9 +43,11 @@ struct MainTabView: View {
         // Right after onboarding, or on the next launch for anyone who never
         // chose: before anything can be sent to the cloud.
         .onChange(of: router.hasChosenCloud, initial: true) { _, hasChosen in
-            asksForCloudConsent = !hasChosen && router.isCloudConfigured
+            asksForCloudConsent = !hasChosen && router.isCloudAvailable
         }
-        .sheet(isPresented: $asksForCloudConsent) { CloudConsentSheet() }
+        // Passed on explicitly: on a Mac, a sheet shown on launch is built
+        // before it inherits the environment, and crashes without it.
+        .sheet(isPresented: $asksForCloudConsent) { CloudConsentSheet().environment(router) }
         #if DEBUG
         .onAppear(perform: seedLessons)
         #endif

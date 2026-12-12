@@ -177,7 +177,7 @@ extension View {
     LearningPath.insert(goal: "Understand how investing works", plan: plan, topic: nil, level: .beginner, into: container.mainContext)
     return PathsView()
         .modelContainer(container)
-        .environment(AIRouter(cloud: nil))
+        .environment(AIRouter(cloudAvailable: { false }))
         .environment(ProfileStore(defaults: UserDefaults(suiteName: "preview")!, cloud: nil))
         .environment(SubscriptionStore(listen: false))
 }

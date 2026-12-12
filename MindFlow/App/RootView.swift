@@ -21,7 +21,7 @@ struct RootView: View {
 
 #Preview {
     RootView()
-        .environment(AIRouter(cloud: nil))
+        .environment(AIRouter(cloudAvailable: { false }))
         .environment(ProfileStore(defaults: UserDefaults(suiteName: "preview")!, cloud: nil))
         .environment(SubscriptionStore(listen: false))
         .environment(ReviewReminders(center: nil))

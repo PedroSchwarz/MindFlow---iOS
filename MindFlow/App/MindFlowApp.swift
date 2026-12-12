@@ -26,8 +26,6 @@ struct MindFlowApp: App {
     }()
 
     init() {
-        // Before the router: its Gemini provider talks to Firebase.
-        Firebase.configure()
         _router = State(initialValue: AIRouter())
     }
 

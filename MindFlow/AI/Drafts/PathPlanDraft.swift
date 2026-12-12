@@ -1,9 +1,8 @@
 import Foundation
 import FoundationModels
 
-/// A learning path as a model plans it, before it's stored: the on-device
-/// model fills it through guided generation, Gemini through a schema of the
-/// same shape (see `GeminiProvider`).
+/// A learning path as a model plans it through guided generation, before
+/// it's stored.
 @Generable(description: "A learning path: a goal broken into lessons taken in order")
 nonisolated struct PathPlanDraft: Codable, Sendable {
     @Guide(description: "The path, under 40 characters")

@@ -66,14 +66,14 @@ struct SettingsView: View {
 
             Section {
                 Toggle(isOn: $router.allowsCloud) {
-                    Label("Cloud AI (Gemini)", systemImage: "cloud")
+                    Label("Cloud AI", systemImage: "cloud")
                 }
-                .disabled(!router.isCloudConfigured)
+                .disabled(!router.isCloudAvailable)
             } footer: {
-                if router.isCloudConfigured {
-                    Text("When on, full lessons and anything this device can't handle go to Gemini. Only the conversation you're in is sent, and answers show where they were written.")
+                if router.isCloudAvailable {
+                    Text("When on, full lessons and anything this device can't handle go to Apple's Private Cloud Compute. Only the conversation you're in is sent, and answers show where they were written.")
                 } else {
-                    Text("Cloud AI isn't set up in this build.")
+                    Text("Cloud AI needs Apple Intelligence on this device.")
                 }
             }
 

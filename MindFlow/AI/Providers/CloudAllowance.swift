@@ -1,11 +1,11 @@
 import Foundation
 import Observation
 
-/// Gemini requests a free learner gets each calendar month, for when the
+/// Cloud requests a free learner gets each calendar month, for when the
 /// device can't answer on its own.
 ///
-/// Counted on the device so the UI can show what's left; the proxy enforces
-/// the real limit per App Attest key before release.
+/// Counted on the device. Private Cloud Compute also has its own daily limit
+/// per learner, set by Apple.
 @Observable
 final class CloudAllowance {
     static let monthlyLimit = 5

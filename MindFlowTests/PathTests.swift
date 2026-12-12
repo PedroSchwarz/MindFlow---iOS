@@ -33,6 +33,36 @@ import Testing
         let plan = try PathPlan(draft(["A", "B", "C"], title: "  "), goal: " Learn to invest ")
         #expect(plan.title == "Learn to invest")
     }
+
+    @Test func longTitlesLoseTheirSubtitle() throws {
+        let plan = try PathPlan(
+            draft([
+                "Integration Techniques: Substitution and Partial Fractions",
+                "Numerical Differentiation and Symbolic Integration",
+                "Differential Equations in Physical Systems",
+                "Limits: The Idea",
+                "Series",
+            ]),
+            goal: "calculus"
+        )
+        #expect(plan.steps.map(\.title) == [
+            "Integration Techniques", "Numerical Differentiation", "Differential Equations", "Limits: The Idea", "Series",
+        ])
+    }
+
+    @Test func theGoalsOwnLanguageIsNotOneToPractice() throws {
+        let steps = ["A", "B", "C"].map { PathPlanDraftStep(title: $0, objective: "") }
+        let guitar = try PathPlan(
+            PathPlanDraft(title: "Violão", summary: "", steps: steps, practiceLanguage: "pt-BR"),
+            goal: "Aprender a tocar violão do zero"
+        )
+        #expect(guitar.practiceLanguage == nil)
+        let munich = try PathPlan(
+            PathPlanDraft(title: "Munich", summary: "", steps: steps, practiceLanguage: "de-DE"),
+            goal: "I'm moving to Munich and want to chat with my neighbors"
+        )
+        #expect(munich.practiceLanguage == .german)
+    }
 }
 
 @MainActor

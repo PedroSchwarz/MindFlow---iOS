@@ -77,7 +77,7 @@ final class PhrasePracticeModel: NSObject, AVSpeechSynthesizerDelegate {
         }
     }
 
-    /// Stops recording and sends the attempt to Gemini, then deletes it.
+    /// Stops recording and checks the attempt on the device, then deletes it.
     func finishRecording(phrase: String, language: PracticeLanguage, router: AIRouter) async {
         recorder?.stop()
         recorder = nil
@@ -88,12 +88,11 @@ final class PhrasePracticeModel: NSObject, AVSpeechSynthesizerDelegate {
 
         step = .checking
         do {
-            let recording = try Data(contentsOf: url)
-            let provider = try router.pronunciationProvider()
-            feedback = try await provider.pronunciation(
+            feedback = try await PronunciationCheck.feedback(
                 phrase: phrase,
                 language: language,
-                recording: recording,
+                recording: url,
+                provider: try router.pronunciationProvider(),
                 explainIn: Locale.preferredLanguages.first ?? "en"
             )
             step = .done

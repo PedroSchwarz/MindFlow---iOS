@@ -4,14 +4,17 @@ import Observation
 /// Picks the model for each request with explicit rules, never by asking a
 /// model whether it needs the cloud.
 ///
-/// 1. With Premium, lessons go to Gemini.
+/// 1. With Premium, lessons go to the cloud.
 /// 2. Everything else stays on the device when it's available and the input
 ///    fits its context window (or, with no Premium, even when it doesn't: it
 ///    trims history).
-/// 3. Otherwise Gemini: unlimited with Premium, or from the free monthly
+/// 3. Otherwise the cloud: unlimited with Premium, or from the free monthly
 ///    allowance.
 /// 4. Otherwise `AIError.needsPremium`, or `AIError.unavailable` when cloud AI
-///    is off or not configured.
+///    is off or this device can't reach it.
+///
+/// Both are Apple Foundation Models: "cloud" is Private Cloud Compute, which
+/// needs iOS 27 and an Apple Intelligence device.
 @Observable
 final class AIRouter: AIProviderSource {
     /// The learner's choice to let requests leave the device at all. Off
@@ -32,31 +35,36 @@ final class AIRouter: AIProviderSource {
 
     let allowance: CloudAllowance
 
-    private(set) var onDeviceStatus: OnDeviceProvider.Status
+    private(set) var onDeviceStatus: AppleModelProvider.Status
 
-    private let onDevice = OnDeviceProvider()
-    private let cloud: GeminiProvider?
+    private let onDevice = AppleModelProvider.onDevice
     private let defaults: UserDefaults
-    private let readOnDeviceStatus: () -> OnDeviceProvider.Status
+    private let readOnDeviceStatus: () -> AppleModelProvider.Status
+    private let readCloudAvailable: () -> Bool
     private static let allowsCloudKey = "allowsCloudAI"
 
     init(
-        cloud: GeminiProvider? = GeminiProvider(),
         defaults: UserDefaults = .standard,
         allowance: CloudAllowance? = nil,
-        onDeviceStatus: @escaping () -> OnDeviceProvider.Status = { OnDeviceProvider.status }
+        onDeviceStatus: @escaping () -> AppleModelProvider.Status = { AppleModelProvider.onDeviceStatus },
+        cloudAvailable: @escaping () -> Bool = { AppleModelProvider.isPrivateCloudAvailable }
     ) {
-        self.cloud = cloud
         self.defaults = defaults
         self.allowance = allowance ?? CloudAllowance(defaults: defaults)
         self.readOnDeviceStatus = onDeviceStatus
         self.onDeviceStatus = onDeviceStatus()
+        self.readCloudAvailable = cloudAvailable
         let choice = defaults.object(forKey: Self.allowsCloudKey) as? Bool
         self.allowsCloud = choice ?? false
         self.hasChosenCloud = choice != nil
     }
 
-    var isCloudConfigured: Bool { cloud != nil }
+    /// Whether this device can use cloud AI at all, whatever the learner chose.
+    var isCloudAvailable: Bool { cloud != nil }
+
+    private var cloud: AppleModelProvider? {
+        readCloudAvailable() ? .privateCloud : nil
+    }
 
     /// Re-reads on-device availability: the model can finish downloading, or
     /// Apple Intelligence be turned on, while the app runs.
@@ -65,22 +73,24 @@ final class AIRouter: AIProviderSource {
     }
 
     /// Starters cost nothing to skip, so they never spend the free cloud
-    /// allowance: on device, or Gemini with Premium.
+    /// allowance: on device, or the cloud with Premium.
     var canWriteStartersForFree: Bool {
         refreshStatus()
         return onDeviceStatus == .available || (hasPremium && allowsCloud && cloud != nil)
     }
 
-    /// Gemini for pronunciation feedback, which only it can hear: Premium
-    /// only, and never from the free allowance.
-    func pronunciationProvider() throws -> GeminiProvider {
-        guard allowsCloud, let cloud else { throw AIError.unavailable }
+    /// The model that explains pronunciation slips: the cloud when allowed,
+    /// otherwise the device. Premium only, and never from the free allowance.
+    func pronunciationProvider() throws -> AppleModelProvider {
         guard hasPremium else { throw AIError.premiumFeature }
-        return cloud
+        refreshStatus()
+        if allowsCloud, let cloud { return cloud }
+        if onDeviceStatus == .available { return onDevice }
+        throw AIError.unavailable
     }
 
-    /// Spends from the free allowance when it picks Gemini without Premium.
-    /// `needsVision` is a photo with no text to read: only Gemini can see it.
+    /// Spends from the free allowance when it picks the cloud without Premium.
+    /// `needsVision` is a photo with no text to read: only the cloud sees it.
     func provider(for task: AITask, inputLength: Int, needsVision: Bool = false) throws -> any AIProvider {
         refreshStatus()
         if needsVision {
@@ -91,7 +101,7 @@ final class AIRouter: AIProviderSource {
             return cloud
         }
         let isOnDeviceAvailable = onDeviceStatus == .available
-        let fitsOnDevice = isOnDeviceAvailable && inputLength <= OnDeviceProvider.inputBudget
+        let fitsOnDevice = isOnDeviceAvailable && inputLength <= AppleModelProvider.onDeviceInputBudget
         let cloud = allowsCloud ? self.cloud : nil
         let unlimitedCloud = hasPremium ? cloud : nil
 

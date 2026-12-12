@@ -122,7 +122,7 @@ struct HomeView: View {
             // After the cloud AI question, which the tab view asks first:
             // two sheets at once would leave only one on screen.
             .task(id: router.hasChosenCloud) {
-                guard !premiumOffered, router.hasChosenCloud || !router.isCloudConfigured else { return }
+                guard !premiumOffered, router.hasChosenCloud || !router.isCloudAvailable else { return }
                 // Let the move from onboarding, or the consent sheet, finish first.
                 try? await Task.sleep(for: .seconds(0.6))
                 guard !Task.isCancelled, !premiumOffered else { return }
@@ -224,7 +224,7 @@ struct HomeView: View {
     let profile = ProfileStore(defaults: UserDefaults(suiteName: "preview")!, cloud: nil)
     profile.completeOnboarding(name: "Pedro", interestIDs: ["technology", "music", "food"])
     return HomeView(asksQuestion: .constant(false))
-        .environment(AIRouter(cloud: nil))
+        .environment(AIRouter(cloudAvailable: { false }))
         .environment(profile)
         .environment(SubscriptionStore(listen: false))
         .environment(ReviewReminders(center: nil))

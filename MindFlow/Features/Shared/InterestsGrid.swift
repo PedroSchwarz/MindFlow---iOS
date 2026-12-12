@@ -55,5 +55,5 @@ struct InterestsGrid: View {
     }
     .background(.canvas)
     .environment(ProfileStore(defaults: UserDefaults(suiteName: "preview")!, cloud: nil))
-    .environment(AIRouter(cloud: nil))
+    .environment(AIRouter(cloudAvailable: { false }))
 }

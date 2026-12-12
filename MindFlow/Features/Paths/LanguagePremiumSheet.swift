@@ -88,5 +88,5 @@ struct LanguagePremiumSheet: View {
 #Preview {
     LanguagePremiumSheet(language: .german) {}
         .environment(SubscriptionStore(listen: false))
-        .environment(AIRouter(cloud: nil))
+        .environment(AIRouter(cloudAvailable: { false }))
 }

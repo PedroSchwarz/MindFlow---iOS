@@ -11,9 +11,6 @@
 		21AF706530B34E2A00651360 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 21AF706430B34E2A00651360 /* WidgetKit.framework */; };
 		21AF706730B34E2A00651360 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 21AF706630B34E2A00651360 /* SwiftUI.framework */; };
 		21AF707230B34E2C00651360 /* MindFlowWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 21AF706230B34E2900651360 /* MindFlowWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		C10000000000000000000005 /* FirebaseAILogic in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000002 /* FirebaseAILogic */; };
-		C10000000000000000000006 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000003 /* FirebaseAppCheck */; };
-		C10000000000000000000007 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000004 /* FirebaseCore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -23,6 +20,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 21AF706130B34E2900651360;
 			remoteInfo = MindFlowWidgetsExtension;
+		};
+		21B5C26230B889BA005D9E78 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000006;
+			remoteInfo = MindFlow;
 		};
 		B10000000000000000000007 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -52,6 +56,7 @@
 		21AF706230B34E2900651360 /* MindFlowWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MindFlowWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		21AF706430B34E2A00651360 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = /System/Library/Frameworks/WidgetKit.framework; sourceTree = "<absolute>"; };
 		21AF706630B34E2A00651360 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = /System/Library/Frameworks/SwiftUI.framework; sourceTree = "<absolute>"; };
+		21B5C25B30B889BA005D9E78 /* MindFlowEvaluations.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MindFlowEvaluations.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000004 /* MindFlow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MindFlow.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000010 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
 		A10000000000000000000012 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -78,6 +83,11 @@
 			path = MindFlowWidgets;
 			sourceTree = "<group>";
 		};
+		21B5C25C30B889BA005D9E78 /* MindFlowEvaluations */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MindFlowEvaluations;
+			sourceTree = "<group>";
+		};
 		A10000000000000000000005 /* MindFlow */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = MindFlow;
@@ -100,13 +110,17 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		21B5C25830B889BA005D9E78 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		A10000000000000000000008 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C10000000000000000000005 /* FirebaseAILogic in Frameworks */,
-				C10000000000000000000006 /* FirebaseAppCheck in Frameworks */,
-				C10000000000000000000007 /* FirebaseCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -136,6 +150,7 @@
 				A10000000000000000000011 /* Config */,
 				B10000000000000000000002 /* MindFlowTests */,
 				21AF706830B34E2A00651360 /* MindFlowWidgets */,
+				21B5C25C30B889BA005D9E78 /* MindFlowEvaluations */,
 				21AF706330B34E2A00651360 /* Frameworks */,
 				A10000000000000000000003 /* Products */,
 			);
@@ -147,6 +162,7 @@
 				A10000000000000000000004 /* MindFlow.app */,
 				B10000000000000000000001 /* MindFlowTests.xctest */,
 				21AF706230B34E2900651360 /* MindFlowWidgetsExtension.appex */,
+				21B5C25B30B889BA005D9E78 /* MindFlowEvaluations.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -187,6 +203,29 @@
 			productReference = 21AF706230B34E2900651360 /* MindFlowWidgetsExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		21B5C25A30B889BA005D9E78 /* MindFlowEvaluations */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 21B5C26130B889BA005D9E78 /* Build configuration list for PBXNativeTarget "MindFlowEvaluations" */;
+			buildPhases = (
+				21B5C25730B889BA005D9E78 /* Sources */,
+				21B5C25830B889BA005D9E78 /* Frameworks */,
+				21B5C25930B889BA005D9E78 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				21B5C26330B889BA005D9E78 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				21B5C25C30B889BA005D9E78 /* MindFlowEvaluations */,
+			);
+			name = MindFlowEvaluations;
+			packageProductDependencies = (
+			);
+			productName = MindFlowEvaluations;
+			productReference = 21B5C25B30B889BA005D9E78 /* MindFlowEvaluations.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		A10000000000000000000006 /* MindFlow */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = A1000000000000000000000A /* Build configuration list for PBXNativeTarget "MindFlow" */;
@@ -206,9 +245,6 @@
 			);
 			name = MindFlow;
 			packageProductDependencies = (
-				C10000000000000000000002 /* FirebaseAILogic */,
-				C10000000000000000000003 /* FirebaseAppCheck */,
-				C10000000000000000000004 /* FirebaseCore */,
 			);
 			productName = MindFlow;
 			productReference = A10000000000000000000004 /* MindFlow.app */;
@@ -250,6 +286,10 @@
 					21AF706130B34E2900651360 = {
 						CreatedOnToolsVersion = 27.2;
 					};
+					21B5C25A30B889BA005D9E78 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = A10000000000000000000006;
+					};
 					A10000000000000000000006 = {
 						CreatedOnToolsVersion = 26.5;
 					};
@@ -271,7 +311,6 @@
 			mainGroup = A10000000000000000000002;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				C10000000000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A10000000000000000000003 /* Products */;
@@ -281,12 +320,20 @@
 				A10000000000000000000006 /* MindFlow */,
 				B10000000000000000000006 /* MindFlowTests */,
 				21AF706130B34E2900651360 /* MindFlowWidgetsExtension */,
+				21B5C25A30B889BA005D9E78 /* MindFlowEvaluations */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		21AF706030B34E2900651360 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		21B5C25930B889BA005D9E78 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -318,6 +365,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		21B5C25730B889BA005D9E78 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		A10000000000000000000007 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -339,6 +393,11 @@
 			isa = PBXTargetDependency;
 			target = 21AF706130B34E2900651360 /* MindFlowWidgetsExtension */;
 			targetProxy = 21AF707030B34E2C00651360 /* PBXContainerItemProxy */;
+		};
+		21B5C26330B889BA005D9E78 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000006 /* MindFlow */;
+			targetProxy = 21B5C26230B889BA005D9E78 /* PBXContainerItemProxy */;
 		};
 		B10000000000000000000008 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -493,6 +552,50 @@
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				XROS_DEPLOYMENT_TARGET = 27.2;
+			};
+			name = Release;
+		};
+		21B5C25F30B889BA005D9E78 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = H6DH8Y24TS;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 2.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pedroschwarz.mindflowEvaluations;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MindFlow.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MindFlow";
+			};
+			name = Debug;
+		};
+		21B5C26030B889BA005D9E78 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = H6DH8Y24TS;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 2.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pedroschwarz.mindflowEvaluations;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MindFlow.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MindFlow";
 			};
 			name = Release;
 		};
@@ -692,6 +795,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		21B5C26130B889BA005D9E78 /* Build configuration list for PBXNativeTarget "MindFlowEvaluations" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				21B5C25F30B889BA005D9E78 /* Debug */,
+				21B5C26030B889BA005D9E78 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		A1000000000000000000000A /* Build configuration list for PBXNativeTarget "MindFlow" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -720,35 +832,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		C10000000000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 13.1.1;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		C10000000000000000000002 /* FirebaseAILogic */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C10000000000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAILogic;
-		};
-		C10000000000000000000003 /* FirebaseAppCheck */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C10000000000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAppCheck;
-		};
-		C10000000000000000000004 /* FirebaseCore */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C10000000000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseCore;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A10000000000000000000001 /* Project object */;
 }

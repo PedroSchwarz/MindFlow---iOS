@@ -3,8 +3,7 @@ import Observation
 import StoreKit
 
 /// Whether the learner has MindFlow Premium, from StoreKit's verified
-/// entitlements. The app trusts this for the UI; the Gemini proxy checks the
-/// signed transaction itself before release.
+/// entitlements.
 @Observable
 final class SubscriptionStore {
     /// Must match the products in App Store Connect and `MindFlow.storekit`.

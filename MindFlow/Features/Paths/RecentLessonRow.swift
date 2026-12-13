@@ -3,6 +3,7 @@ import SwiftUI
 /// A lesson taken in a path, with where it sits: its step and its path.
 struct RecentLessonRow: View {
     let conversation: Conversation
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var step: PathStep? { conversation.pathStep }
     private var tint: Color { step?.path?.topic?.color ?? .accentColor }
@@ -22,14 +23,14 @@ struct RecentLessonRow: View {
                         .foregroundStyle(tint)
                 }
             }
-            .frame(width: 34, height: 34)
+            .frame(width: 34 * dynamicTypeSize.iconScale, height: 34 * dynamicTypeSize.iconScale)
             .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(conversation.title)
                     .font(.body.weight(.medium))
                     .foregroundStyle(.primary)
-                    .lineLimit(1)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 1)
                 HStack(spacing: 4) {
                     if let path = step?.path {
                         Text(path.title)

@@ -5,6 +5,7 @@ struct ScoreRing: View {
     let ratio: Double
     let symbol: String
     @State private var shown = 0.0
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -25,7 +26,7 @@ struct ScoreRing: View {
                     .monospacedDigit()
             }
         }
-        .frame(width: 132, height: 132)
+        .frame(width: 132 * dynamicTypeSize.iconScale, height: 132 * dynamicTypeSize.iconScale)
         .padding(.top, 4)
         .onAppear {
             withAnimation(reduceMotion ? nil : .smooth(duration: 0.9).delay(0.15)) { shown = max(ratio, 0.001) }

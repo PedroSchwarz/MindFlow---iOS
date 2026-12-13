@@ -11,6 +11,7 @@ struct HomeView: View {
     @Environment(SubscriptionStore.self) private var subscriptions
     @Environment(AIRouter.self) private var router
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Query(sort: \Conversation.updatedAt, order: .reverse) private var conversations: [Conversation]
 
     @State private var path: [Conversation] = []
@@ -136,7 +137,9 @@ struct HomeView: View {
     /// question crossfades, so nothing slides across the grid.
     private var startersGrid: some View {
         // An even count, so the grid splits cleanly at iPhone Duo's fold.
-        let columns = sizeClass == .regular ? 4 : 2
+        // One per row on iPhone at the largest text sizes, so questions keep
+        // a readable width.
+        let columns = sizeClass == .regular ? 4 : dynamicTypeSize.isAccessibilitySize ? 1 : 2
         // Each starter carries its slot, so a stale row never indexes into
         // a shorter list (as when the interests are reset).
         let slots = starters.enumerated().map { StarterSlot(index: $0.offset, starter: $0.element) }

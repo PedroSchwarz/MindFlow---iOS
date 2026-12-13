@@ -3,6 +3,7 @@ import SwiftUI
 /// A recent conversation, as a card or a list row.
 struct ConversationRow: View {
     let conversation: Conversation
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var topic: Topic? { conversation.topic }
     private var tint: Color { topic?.color ?? .accentColor }
@@ -15,14 +16,14 @@ struct ConversationRow: View {
                 Text(conversation.title)
                     .font(.body.weight(.medium))
                     .foregroundStyle(.primary)
-                    .lineLimit(2)
-                HStack(spacing: 4) {
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 4 : 2)
+                AdaptiveStack(spacing: 4) {
                     if let topic {
                         Text(topic.name)
-                        Text("·").accessibilityHidden(true)
+                        separator
                     }
                     Text(conversation.mode.shortLabel)
-                    Text("·").accessibilityHidden(true)
+                    separator
                     Text(conversation.updatedAt, format: .relative(presentation: .named))
                 }
                 .font(.footnote)
@@ -31,5 +32,13 @@ struct ConversationRow: View {
             Spacer(minLength: 0)
         }
         .contentShape(.rect)
+    }
+
+    /// Between details on one line; they stack at the largest text sizes.
+    @ViewBuilder
+    private var separator: some View {
+        if !dynamicTypeSize.isAccessibilitySize {
+            Text("·").accessibilityHidden(true)
+        }
     }
 }

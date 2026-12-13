@@ -61,7 +61,7 @@ struct PhrasePracticeView: View {
 
     private var controls: some View {
         GlassEffectContainer(spacing: 12) {
-            HStack(spacing: 12) {
+            AdaptiveStack(spacing: 12) {
                 Button {
                     model.listen(to: phrase, in: language)
                 } label: {

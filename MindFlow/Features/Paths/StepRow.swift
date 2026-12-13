@@ -9,6 +9,7 @@ struct StepRow: View {
     let isCurrent: Bool
     let isLast: Bool
     let onOpen: () -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         HStack(alignment: .top, spacing: 16) {
@@ -88,7 +89,7 @@ struct StepRow: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .frame(width: 32, height: 32)
+        .frame(width: 32 * dynamicTypeSize.iconScale, height: 32 * dynamicTypeSize.iconScale)
     }
 
     private var markerFill: AnyShapeStyle {

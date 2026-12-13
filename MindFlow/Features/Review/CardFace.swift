@@ -7,7 +7,7 @@ struct CardFace: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            HStack(spacing: 10) {
+            AdaptiveStack(spacing: 10) {
                 if let topic = card.topic {
                     IconTile(symbol: topic.symbol, color: topic.color, size: 32)
                     Text(topic.name)

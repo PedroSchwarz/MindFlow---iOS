@@ -14,7 +14,7 @@ struct ResultPage: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 hero
-                HStack(spacing: 12) {
+                AdaptiveStack(spacing: 12) {
                     ResultStat(symbol: "checkmark", color: .green, value: score, label: "Correct")
                     ResultStat(symbol: "xmark", color: .orange, value: total - score, label: "Missed")
                 }

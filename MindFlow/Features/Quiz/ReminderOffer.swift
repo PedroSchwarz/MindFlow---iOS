@@ -12,7 +12,7 @@ struct ReminderOffer: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Label("Get a nudge when cards are due?", systemImage: "bell.badge")
                         .font(.headline)
-                    HStack(spacing: 10) {
+                    AdaptiveStack(spacing: 10) {
                         Button("Remind me") {
                             Task {
                                 await reminders.setEnabled(true)

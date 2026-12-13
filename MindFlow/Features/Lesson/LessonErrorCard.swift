@@ -9,7 +9,7 @@ struct LessonErrorCard: View {
         VStack(alignment: .leading, spacing: 12) {
             Label(error.localizedDescription, systemImage: error == .needsPremium ? "sparkles" : "exclamationmark.triangle")
                 .foregroundStyle(.secondary)
-            HStack {
+            AdaptiveStack {
                 if error == .needsPremium {
                     Button("Get MindFlow Premium") { showsPaywall = true }
                         .buttonStyle(.borderedProminent)

@@ -6,6 +6,7 @@ struct TopicCard: View {
     let topic: Topic
     let isSelected: Bool
     let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         Button(action: action) {
@@ -14,7 +15,7 @@ struct TopicCard: View {
                     Image(systemName: topic.symbol)
                         .font(.title3)
                         .foregroundStyle(isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(topic.color))
-                        .frame(width: 44, height: 44)
+                        .frame(width: 44 * dynamicTypeSize.iconScale, height: 44 * dynamicTypeSize.iconScale)
                         .background(isSelected ? topic.color : topic.color.opacity(0.14), in: .circle)
                         .accessibilityHidden(true)
                     Spacer(minLength: 0)

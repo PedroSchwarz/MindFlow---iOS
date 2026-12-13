@@ -30,7 +30,7 @@ struct PlanRow: View {
                 .contentTransition(.symbolEffect(.replace))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 8) {
+                AdaptiveStack(spacing: 8) {
                     Text(product.displayName)
                         .font(.headline)
                     if let savings {

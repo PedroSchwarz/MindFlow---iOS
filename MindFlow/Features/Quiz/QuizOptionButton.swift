@@ -7,6 +7,7 @@ struct QuizOptionButton: View {
     let letter: String
     let state: State
     let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         Button(action: action) {
@@ -14,7 +15,7 @@ struct QuizOptionButton: View {
                 Text(verbatim: letter)
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(state == .correct ? .green : state == .wrong ? .red : .accentColor)
-                    .frame(width: 30, height: 30)
+                    .frame(width: 30 * dynamicTypeSize.iconScale, height: 30 * dynamicTypeSize.iconScale)
                     .background(badge, in: .rect(cornerRadius: 9))
                     .accessibilityHidden(true)
                 Text(text)

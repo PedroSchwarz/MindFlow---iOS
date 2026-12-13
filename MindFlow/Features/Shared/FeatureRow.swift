@@ -6,6 +6,7 @@ struct FeatureRow: View {
     let symbol: String
     let title: LocalizedStringKey
     let detail: LocalizedStringKey
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -13,7 +14,7 @@ struct FeatureRow: View {
                 Image(systemName: symbol)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.tint)
-                    .frame(width: 30, height: 30)
+                    .frame(width: 30 * dynamicTypeSize.iconScale, height: 30 * dynamicTypeSize.iconScale)
                     .background(.tint.opacity(0.12), in: .rect(cornerRadius: 8))
                     .accessibilityHidden(true)
                 Text(title)

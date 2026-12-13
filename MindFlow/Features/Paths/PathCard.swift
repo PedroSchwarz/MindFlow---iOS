@@ -4,6 +4,7 @@ import SwiftUI
 /// a segment per step, and the step to take next.
 struct PathCard: View {
     let path: LearningPath
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var tint: Color { path.topic?.color ?? .accentColor }
 
@@ -14,14 +15,14 @@ struct PathCard: View {
                 Image(systemName: path.topic?.symbol ?? "map")
                     .font(.title3)
                     .foregroundStyle(tint)
-                    .frame(width: 44, height: 44)
+                    .frame(width: 44 * dynamicTypeSize.iconScale, height: 44 * dynamicTypeSize.iconScale)
                     .background(tint.opacity(0.15), in: .rect(cornerRadius: Theme.Radius.small))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(path.title)
                         .font(.headline)
                         .foregroundStyle(.primary)
-                        .lineLimit(2)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
                     Group {
                         if let topic = path.topic {
                             Text("\(Text(topic.name)) · \(Text(path.level.shortLabel))")
@@ -44,7 +45,7 @@ struct PathCard: View {
                 Text(path.summary)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                    .lineLimit(2)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -70,7 +71,7 @@ struct PathCard: View {
                         .foregroundStyle(.secondary)
                 }
                 .font(.footnote.weight(.medium))
-                .lineLimit(1)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
             }
         }
         .padding(18)

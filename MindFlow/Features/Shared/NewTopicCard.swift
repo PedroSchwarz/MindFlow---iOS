@@ -2,6 +2,7 @@ import SwiftUI
 
 struct NewTopicCard: View {
     let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         Button(action: action) {
@@ -9,7 +10,7 @@ struct NewTopicCard: View {
                 Image(systemName: "plus")
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(.tint)
-                    .frame(width: 44, height: 44)
+                    .frame(width: 44 * dynamicTypeSize.iconScale, height: 44 * dynamicTypeSize.iconScale)
                     .background(.tint.opacity(0.14), in: .circle)
                     .accessibilityHidden(true)
                 Text("New topic")

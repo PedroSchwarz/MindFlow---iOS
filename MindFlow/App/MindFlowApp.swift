@@ -31,7 +31,31 @@ struct MindFlowApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            #if DEBUG
+            // Launch with `-StoreShot 1` (to 7) to show an App Store page,
+            // `-StoreExport YES` to write them all as PNGs, or
+            // `-StorePaywall YES` to open the paywall alone.
+            if StoreExport.isRequested {
+                StoreExportScreen()
+            } else if UserDefaults.standard.bool(forKey: "StorePaywall") {
+                // The subscriptions' review screenshot. Run from Xcode, so
+                // the scheme's StoreKit configuration supplies the prices.
+                PaywallView()
+                    .environment(subscriptions)
+            } else if let page = StorePage.launched {
+                StorePageScreen(page: page)
+            } else {
+                app
+            }
+            #else
+            app
+            #endif
+        }
+        .modelContainer(container)
+    }
+
+    private var app: some View {
+        RootView()
                 .dismissesKeyboardOnTapOutside()
                 .environment(router)
                 .environment(profile)
@@ -43,7 +67,5 @@ struct MindFlowApp: App {
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active { Task { await subscriptions.refresh() } }
                 }
-        }
-        .modelContainer(container)
     }
 }

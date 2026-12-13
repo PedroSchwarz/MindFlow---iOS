@@ -100,6 +100,9 @@ enum StoreDevice: String, CaseIterable {
 
 extension EnvironmentValues {
     @Entry var storeDevice = StoreDevice.iPhone
+    /// The app screen drawn on its own, by the system, on a folded iPhone
+    /// Duo: with the tab bar and toolbars in its vertical bar.
+    @Entry var storeScreenSnapshot: UIImage? = nil
 }
 
 /// One App Store page: a headline over the brand gradient and the screen
@@ -180,6 +183,8 @@ private struct DeviceFrame<Screen: View>: View {
     let background: Color
     @ViewBuilder let screen: Screen
 
+    @Environment(\.storeScreenSnapshot) private var snapshot
+
     var body: some View {
         let outer = device.cornerRadii.grown(by: device.bezel)
         content
@@ -202,7 +207,11 @@ private struct DeviceFrame<Screen: View>: View {
     /// The screen between a status bar and the home indicator, or, on the
     /// folded Duo, filling the screen beside the status column.
     @ViewBuilder private var content: some View {
-        if device.hasSideStatus {
+        if device.hasSideStatus, let snapshot {
+            Image(uiImage: snapshot)
+                .resizable()
+                .overlay(alignment: .topTrailing) { SideStatus() }
+        } else if device.hasSideStatus {
             SafeAreaHost(insets: UIEdgeInsets(top: 20, left: 0, bottom: 16, right: 64)) {
                 screen
                     .environment(\.horizontalSizeClass, device.sizeClass)
@@ -597,7 +606,7 @@ enum StorePage: Int, CaseIterable {
     }
 
     /// Made once, so its sample data stays put.
-    @MainActor func makeView(for device: StoreDevice = .iPhone) -> AnyView {
+    @MainActor func makeView(for device: StoreDevice = .iPhone, snapshot: UIImage? = nil) -> AnyView {
         let container = StoreSample.container()
         return AnyView(
             StoreShot(
@@ -610,6 +619,7 @@ enum StorePage: Int, CaseIterable {
             }
             .storeEnvironment(container)
             .environment(\.storeDevice, device)
+            .environment(\.storeScreenSnapshot, snapshot)
         )
     }
 
@@ -946,12 +956,36 @@ enum StoreExport {
         guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene else { return }
         let root = URL.documentsDirectory.appending(path: "StoreScreenshots")
         try? FileManager.default.removeItem(at: root)
-        for device in StoreDevice.allCases {
+        // `-StoreDevice duoFolded` (or another case) writes only that size,
+        // without the banners and promos.
+        let only = UserDefaults.standard.string(forKey: "StoreDevice").flatMap(StoreDevice.init(rawValue:))
+        for device in StoreDevice.allCases where only == nil || device == only {
             let folder = root.appending(path: device.folder)
             try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            // On a folded iPhone Duo the system draws the screen as on the
+            // device, with the tab bar and toolbars in the vertical bar on
+            // its trailing edge, when its window fills the scene.
+            var usesSystemBars = false
+            if #available(iOS 27.1, *) {
+                usesSystemBars = device.hasSideStatus
+                    && scene.traitCollection.verticalBarEdge != .unspecified
+                    && scene.effectiveGeometry.coordinateSpace.bounds.size == device.size
+            }
             for page in StorePage.allCases {
+                var snapshot: UIImage?
+                if usesSystemBars {
+                    let container = StoreSample.container()
+                    snapshot = await image(
+                        of: AnyView(page.screen(in: container).storeEnvironment(container).environment(\.storeDevice, device)),
+                        size: device.size,
+                        scale: device.scale,
+                        sizeClass: device.sizeClass,
+                        keepsSafeArea: true,
+                        in: scene
+                    )
+                }
                 await write(
-                    page.makeView(for: device),
+                    page.makeView(for: device, snapshot: snapshot),
                     size: device.size,
                     scale: device.scale,
                     sizeClass: device.sizeClass,
@@ -960,7 +994,7 @@ enum StoreExport {
                 )
             }
         }
-        for banner in StoreBanner.allCases {
+        for banner in StoreBanner.allCases where only == nil {
             await write(
                 banner.makeView(),
                 size: banner.size,
@@ -972,7 +1006,7 @@ enum StoreExport {
         }
         let promos = root.appending(path: "Subscriptions")
         try? FileManager.default.createDirectory(at: promos, withIntermediateDirectories: true)
-        for promo in StorePromo.allCases {
+        for promo in StorePromo.allCases where only == nil {
             await write(
                 AnyView(StorePromoView(promo: promo)),
                 size: CGSize(width: 512, height: 512),
@@ -994,8 +1028,24 @@ enum StoreExport {
         to file: URL,
         in scene: UIWindowScene
     ) async {
-        let controller = UIHostingController(rootView: view.ignoresSafeArea())
-        controller.safeAreaRegions = []
+        let image = await image(of: view, size: size, scale: scale, sizeClass: sizeClass, in: scene)
+        try? image.pngData()?.write(to: file)
+    }
+
+    /// Draws `view` in a window of `size`. With `keepsSafeArea`, the view
+    /// keeps the system's safe area and bars.
+    private static func image(
+        of view: AnyView,
+        size: CGSize,
+        scale: CGFloat,
+        sizeClass: UserInterfaceSizeClass,
+        keepsSafeArea: Bool = false,
+        in scene: UIWindowScene
+    ) async -> UIImage {
+        let controller = UIHostingController(rootView: keepsSafeArea ? view : AnyView(view.ignoresSafeArea()))
+        if !keepsSafeArea {
+            controller.safeAreaRegions = []
+        }
         controller.traitOverrides.horizontalSizeClass = sizeClass == .regular ? .regular : .compact
         let window = UIWindow(windowScene: scene)
         window.frame = CGRect(origin: .zero, size: size)
@@ -1009,8 +1059,8 @@ enum StoreExport {
         let image = UIGraphicsImageRenderer(size: size, format: format).image { _ in
             window.drawHierarchy(in: window.bounds, afterScreenUpdates: false)
         }
-        try? image.pngData()?.write(to: file)
         window.isHidden = true
+        return image
     }
 }
 

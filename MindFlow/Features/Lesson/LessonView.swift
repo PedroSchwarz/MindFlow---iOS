@@ -4,6 +4,7 @@ import SwiftUI
 struct LessonView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(AIRouter.self) private var router
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var model: LessonViewModel
     @State private var followUp = ""
@@ -98,7 +99,7 @@ struct LessonView: View {
         .onChange(of: model.answerStarted) {
             // Read the new answer from its top while it streams in, rather
             // than chasing its last line.
-            withAnimation(Theme.Motion.standard) {
+            withAnimation(reduceMotion ? nil : Theme.Motion.standard) {
                 scroll.scrollTo(id: Self.streamingID, anchor: .top)
             }
         }

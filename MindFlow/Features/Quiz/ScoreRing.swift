@@ -5,6 +5,7 @@ struct ScoreRing: View {
     let ratio: Double
     let symbol: String
     @State private var shown = 0.0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
@@ -27,7 +28,7 @@ struct ScoreRing: View {
         .frame(width: 132, height: 132)
         .padding(.top, 4)
         .onAppear {
-            withAnimation(.smooth(duration: 0.9).delay(0.15)) { shown = max(ratio, 0.001) }
+            withAnimation(reduceMotion ? nil : .smooth(duration: 0.9).delay(0.15)) { shown = max(ratio, 0.001) }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(ratio, format: .percent.precision(.fractionLength(0))))

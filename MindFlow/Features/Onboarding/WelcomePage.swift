@@ -3,6 +3,7 @@ import SwiftUI
 struct WelcomePage: View {
     let onContinue: () -> Void
     @State private var appeared = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ScrollView {
@@ -44,7 +45,7 @@ struct WelcomePage: View {
                     )
                 }
                 .opacity(appeared ? 1 : 0)
-                .offset(y: appeared ? 0 : 12)
+                .offset(y: appeared || reduceMotion ? 0 : 12)
             }
             .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, alignment: .leading)

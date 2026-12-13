@@ -19,6 +19,7 @@ struct ComposeBar: View {
     let onSend: () -> Void
 
     @Environment(SubscriptionStore.self) private var subscriptions
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @FocusState private var isFocused: Bool
     @Namespace private var glass
     @State private var showsPaywall = false
@@ -43,7 +44,7 @@ struct ComposeBar: View {
                 AttachmentChip(attachment: attachment?.wrappedValue, isPreparing: isPreparing) {
                     withAnimation(Theme.Motion.standard) { attachment?.wrappedValue = nil }
                 }
-                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
             }
 
             GlassEffectContainer(spacing: 10) {

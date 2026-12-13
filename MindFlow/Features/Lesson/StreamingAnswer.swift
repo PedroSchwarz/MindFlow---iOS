@@ -3,6 +3,7 @@ import SwiftUI
 struct StreamingAnswer: View {
     let text: String
     let source: AIProviderKind?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -13,7 +14,7 @@ struct StreamingAnswer: View {
                     }
                 }
                 .redacted(reason: .placeholder)
-                .phaseAnimator([0.35, 0.8]) { content, opacity in
+                .phaseAnimator(reduceMotion ? [0.6] : [0.35, 0.8]) { content, opacity in
                     content.opacity(opacity)
                 } animation: { _ in .easeInOut(duration: 0.9) }
                 .accessibilityHidden(true)

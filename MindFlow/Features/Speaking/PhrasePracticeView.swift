@@ -8,6 +8,7 @@ struct PhrasePracticeView: View {
 
     @Environment(AIRouter.self) private var router
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var model = PhrasePracticeModel()
     @State private var showsPaywall = false
 
@@ -118,7 +119,7 @@ struct PhrasePracticeView: View {
         case .done:
             if let feedback = model.feedback {
                 FeedbackCard(feedback: feedback)
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
             }
         case .failed(let error):
             VStack(alignment: .leading, spacing: 12) {

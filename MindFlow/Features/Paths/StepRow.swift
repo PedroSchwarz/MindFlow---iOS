@@ -9,6 +9,7 @@ struct StepRow: View {
     let isCurrent: Bool
     let isLast: Bool
     let onOpen: () -> Void
+    @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
@@ -65,7 +66,7 @@ struct StepRow: View {
             }
             .padding(.bottom, isLast ? 0 : 12)
         }
-        .opacity(status == .locked ? 0.55 : 1)
+        .opacity(status == .locked ? (contrast == .increased ? 0.8 : 0.55) : 1)
         .accessibilityElement(children: .contain)
         .accessibilityValue(accessibilityStatus)
     }

@@ -6,6 +6,7 @@ struct TopicCard: View {
     let topic: Topic
     let isSelected: Bool
     let action: () -> Void
+    @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
@@ -21,7 +22,7 @@ struct TopicCard: View {
                     Spacer(minLength: 0)
                     Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                         .font(.title3)
-                        .foregroundStyle(isSelected ? AnyShapeStyle(topic.color) : AnyShapeStyle(.quaternary))
+                        .foregroundStyle(isSelected ? AnyShapeStyle(topic.color) : contrast == .increased ? AnyShapeStyle(.secondary) : AnyShapeStyle(.quaternary))
                         .contentTransition(.symbolEffect(.replace))
                         .accessibilityHidden(true)
                 }

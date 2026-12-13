@@ -7,6 +7,7 @@ struct QuizOptionButton: View {
     let letter: String
     let state: State
     let action: () -> Void
+    @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
@@ -36,7 +37,7 @@ struct QuizOptionButton: View {
                 RoundedRectangle(cornerRadius: Theme.Radius.medium)
                     .strokeBorder(border, lineWidth: 1.5)
             }
-            .opacity(state == .dimmed ? 0.55 : 1)
+            .opacity(state == .dimmed ? (contrast == .increased ? 0.8 : 0.55) : 1)
         }
         .buttonStyle(.plain)
         .disabled(state != .idle)

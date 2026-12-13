@@ -4,6 +4,7 @@ import SwiftUI
 struct Forecast: View {
     let cards: [ReviewCard]
     let now: Date
+    @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
@@ -20,7 +21,7 @@ struct Forecast: View {
                     VStack(spacing: 6) {
                         Text(day.count, format: .number)
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(day.count > 0 ? .primary : .tertiary)
+                            .foregroundStyle(day.count > 0 ? .primary : contrast == .increased ? .secondary : .tertiary)
                         RoundedRectangle(cornerRadius: 6)
                             .fill(day.count > 0 ? AnyShapeStyle(.tint) : AnyShapeStyle(.quaternary))
                             .frame(height: day.count > 0 ? max(10, 72 * Double(day.count) / Double(peak)) : 6)

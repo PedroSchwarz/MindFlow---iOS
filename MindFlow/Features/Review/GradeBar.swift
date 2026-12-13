@@ -5,6 +5,7 @@ struct GradeBar: View {
     let schedule: CardSchedule
     let now: Date
     let onGrade: (ReviewGrade) -> Void
+    @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
@@ -35,7 +36,7 @@ struct GradeBar: View {
                     .font(.subheadline.weight(.semibold))
                 Text(Self.interval(schedule.next(grade, now: now).dueAt.timeIntervalSince(now)))
                     .font(.caption)
-                    .opacity(0.75)
+                    .opacity(contrast == .increased ? 1 : 0.75)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 6)

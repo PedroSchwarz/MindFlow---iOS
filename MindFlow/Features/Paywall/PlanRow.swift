@@ -5,6 +5,7 @@ struct PlanRow: View {
     let option: SubscriptionStoreControlStyleConfiguration.PickerOption
     let months: Int?
     let savings: Int?
+    @Environment(\.colorSchemeContrast) private var contrast
 
     private var product: Product { option.subscription }
 
@@ -26,7 +27,7 @@ struct PlanRow: View {
         HStack(spacing: 14) {
             Image(systemName: option.isSelected ? "checkmark.circle.fill" : "circle")
                 .font(.title2)
-                .foregroundStyle(option.isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
+                .foregroundStyle(option.isSelected ? AnyShapeStyle(.tint) : contrast == .increased ? AnyShapeStyle(.secondary) : AnyShapeStyle(.tertiary))
                 .contentTransition(.symbolEffect(.replace))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {

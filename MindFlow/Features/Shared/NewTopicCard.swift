@@ -2,6 +2,7 @@ import SwiftUI
 
 struct NewTopicCard: View {
     let action: () -> Void
+    @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
@@ -21,7 +22,7 @@ struct NewTopicCard: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .overlay {
                 RoundedRectangle(cornerRadius: Theme.Radius.medium)
-                    .strokeBorder(.tint.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
+                    .strokeBorder(.tint.opacity(contrast == .increased ? 1 : 0.5), style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
             }
             .contentShape(.rect(cornerRadius: Theme.Radius.medium))
         }

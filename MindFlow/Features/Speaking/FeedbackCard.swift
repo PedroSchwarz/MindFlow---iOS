@@ -17,16 +17,26 @@ struct FeedbackCard: View {
                 .foregroundStyle(.secondary)
             ForEach(feedback.tips, id: \.self) { tip in
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    Text("•").foregroundStyle(color)
+                    Text("•").foregroundStyle(color).accessibilityHidden(true)
                     Text(tip).font(.subheadline)
                 }
             }
         }
         .card(padding: 18, cornerRadius: Theme.Radius.medium)
         .accessibilityElement(children: .combine)
+        .task {
+            // Said once the card is in place, so the result isn't missed.
+            try? await Task.sleep(for: .seconds(0.4))
+            guard !Task.isCancelled else { return }
+            let heard = feedback.heard.isEmpty
+                ? String(localized: "No speech was heard.")
+                : String(localized: "Heard: “\(feedback.heard)”")
+            let spoken = [String(localized: title), heard] + feedback.tips
+            AccessibilityNotification.Announcement(spoken.joined(separator: "\n")).post()
+        }
     }
 
-    private var title: LocalizedStringKey {
+    private var title: LocalizedStringResource {
         switch feedback.rating {
         case .good: "Sounds great"
         case .close: "Almost there"

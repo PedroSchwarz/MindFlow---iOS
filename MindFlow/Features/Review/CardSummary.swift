@@ -17,6 +17,7 @@ struct CardSummary: View {
             Spacer(minLength: 0)
         }
         .card(padding: 14, cornerRadius: Theme.Radius.medium)
+        .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder

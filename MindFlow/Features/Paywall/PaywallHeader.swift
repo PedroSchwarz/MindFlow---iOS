@@ -14,6 +14,7 @@ struct PaywallHeader: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("MindFlow \(Text("Premium").foregroundStyle(.tint))")
                         .font(.largeTitle.bold())
+                        .accessibilityAddTraits(.isHeader)
                     Text("Deeper lessons whenever you want them.")
                         .font(.title3)
                         .foregroundStyle(.secondary)

@@ -45,11 +45,13 @@ struct CaughtUpView: View {
                         Text(next.dueAt, format: .relative(presentation: .named))
                             .font(.subheadline.weight(.semibold))
                     }
+                    .accessibilityElement(children: .combine)
                 }
             }
             VStack(alignment: .leading, spacing: 4) {
                 Text(reviewedCount > 0 ? "Session done" : "All caught up")
                     .font(.title.bold())
+                    .accessibilityAddTraits(.isHeader)
                 Text(reviewedCount > 0
                      ? "^[\(reviewedCount) card](inflect: true) reviewed. Each one comes back just before you'd forget it."
                      : "No cards are waiting. Take a quiz after a lesson to add more.")

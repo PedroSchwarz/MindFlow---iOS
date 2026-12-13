@@ -10,6 +10,7 @@ struct PathOutcomeView: View {
                 .font(.title2)
                 .foregroundStyle(outcome.passed ? .green : .orange)
                 .symbolEffect(.bounce, options: .nonRepeating)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.headline)
                 Text(detail)

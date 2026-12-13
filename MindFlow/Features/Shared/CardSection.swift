@@ -11,6 +11,7 @@ struct CardSection<Content: View>: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
             content
             if let footer {
                 Text(footer)

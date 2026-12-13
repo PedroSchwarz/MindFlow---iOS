@@ -25,6 +25,7 @@ struct ReviewSession: View {
                         .foregroundStyle(.secondary)
                         .contentTransition(.numericText())
                 }
+                .accessibilityElement(children: .combine)
 
                 ZStack {
                     CardFace(card: card, isRevealed: isRevealed)

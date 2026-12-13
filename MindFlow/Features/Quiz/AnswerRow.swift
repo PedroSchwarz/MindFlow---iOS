@@ -37,6 +37,18 @@ struct AnswerRow: View {
         .card(padding: 14, cornerRadius: Theme.Radius.medium)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(isCorrect ? Text("Question \(number), correct") : Text("Question \(number), missed"))
-        .accessibilityValue(Text(question.question))
+        .accessibilityValue(Text(verbatim: spokenSummary))
+    }
+
+    /// The question, the answer given when it was wrong, and the right one.
+    private var spokenSummary: String {
+        var parts = [question.question]
+        if !isCorrect, let answer, question.options.indices.contains(answer) {
+            parts.append(String(localized: "Your answer: \(question.options[answer])"))
+        }
+        if question.options.indices.contains(question.correctIndex) {
+            parts.append(String(localized: "Correct answer: \(question.options[question.correctIndex])"))
+        }
+        return parts.joined(separator: "\n")
     }
 }

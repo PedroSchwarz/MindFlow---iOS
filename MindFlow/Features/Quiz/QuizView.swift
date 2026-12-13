@@ -45,6 +45,14 @@ struct QuizView: View {
             guard let selected, let current = model.current else { return nil }
             return selected == current.correctIndex ? .success : .error
         }
+        .onChange(of: model.selectedIndex) { _, selected in
+            // A spoken answer is announced by its feedback card instead.
+            guard let selected, let current = model.current, !current.isSpoken else { return }
+            let result = selected == current.correctIndex
+                ? String(localized: "Correct!")
+                : String(localized: "Incorrect. The correct answer is \(current.correctAnswer)")
+            AccessibilityNotification.Announcement(result).post()
+        }
     }
 
     /// Spoken questions only when an answer can be rated.

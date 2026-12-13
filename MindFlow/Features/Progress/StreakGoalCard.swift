@@ -36,6 +36,7 @@ struct StreakGoalCard: View {
                         .font(.caption.weight(.semibold).monospacedDigit())
                 }
                 .frame(width: 58, height: 58)
+                .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Today: \(snapshot.todayActions) of \(goal.actions)")
             }
 

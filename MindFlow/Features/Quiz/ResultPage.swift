@@ -56,6 +56,12 @@ struct ResultPage: View {
             .readableBar()
         }
         .sensoryFeedback(.success, trigger: true)
+        .task {
+            // Once the page has settled: VoiceOver drops what's said mid-transition.
+            try? await Task.sleep(for: .seconds(0.6))
+            guard !Task.isCancelled else { return }
+            AccessibilityNotification.Announcement(String(localized: "Quiz finished. \(score) of \(total) right.")).post()
+        }
     }
 
     private var hero: some View {
@@ -72,5 +78,6 @@ struct ResultPage: View {
         }
         .frame(maxWidth: .infinity)
         .card(padding: 24, cornerRadius: Theme.Radius.extraLarge)
+        .accessibilityElement(children: .combine)
     }
 }

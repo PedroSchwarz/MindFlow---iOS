@@ -178,7 +178,8 @@ struct ComposeBar: View {
         }
         .glassEffect(.regular.interactive(), in: .circle)
         .glassEffectID("mode", in: glass)
-        .accessibilityLabel(Text(mode.wrappedValue.label))
+        .accessibilityLabel("Answer style")
+        .accessibilityValue(Text(mode.wrappedValue.label))
     }
 
     private func attachPhoto(_ data: Data) {

@@ -15,6 +15,7 @@ struct AttachmentViewer: View {
                             .resizable()
                             .scaledToFit()
                             .containerRelativeFrame([.horizontal, .vertical])
+                            .accessibilityLabel("Attached photo")
                     }
                 } else {
                     PDFPreview(data: attachment.data)

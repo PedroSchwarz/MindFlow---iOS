@@ -7,6 +7,7 @@ struct TopicBars: View {
         VStack(alignment: .leading, spacing: 16) {
             Text("By topic")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
             if byTopic.isEmpty {
                 Text("Lessons on a topic show up here.")
                     .font(.subheadline)

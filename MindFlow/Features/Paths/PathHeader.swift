@@ -27,6 +27,7 @@ struct PathHeader: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text(path.title)
                     .font(.title.bold())
+                    .accessibilityAddTraits(.isHeader)
                     .fixedSize(horizontal: false, vertical: true)
                 if !path.summary.isEmpty {
                     Text(path.summary)

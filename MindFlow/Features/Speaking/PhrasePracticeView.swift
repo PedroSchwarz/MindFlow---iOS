@@ -22,7 +22,7 @@ struct PhrasePracticeView: View {
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(.tint)
                         }
-                        Text(phrase)
+                        Text(phrase, spokenIn: language.tag)
                             .font(.title.bold())
                             .textSelection(.enabled)
                             .fixedSize(horizontal: false, vertical: true)
@@ -89,6 +89,7 @@ struct PhrasePracticeView: View {
                 }
                 .buttonStyle(.glassProminent)
                 .tint(model.step == .recording ? .red : .accentColor)
+                .accessibilityValue(model.step == .recording ? Text("Recording") : Text(verbatim: ""))
                 .disabled(model.step == .checking)
             }
             .font(.headline)

@@ -22,6 +22,7 @@ struct PathLevelOption: View {
                     .foregroundStyle(isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(.tint))
                     .frame(width: 38, height: 38)
                     .background(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.tint.opacity(0.12)), in: .circle)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(mode.shortLabel)
                         .font(.subheadline.weight(.semibold))

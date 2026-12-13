@@ -16,6 +16,7 @@ struct MessageView: View {
                     .font(.largeTitle.bold())
                     .fontDesign(.serif)
                     .textSelection(.enabled)
+                    .accessibilityAddTraits(.isHeader)
             }
         case .user:
             VStack(alignment: .trailing, spacing: 8) {
@@ -28,6 +29,7 @@ struct MessageView: View {
                         .padding(.vertical, 11)
                         .background(.tint.opacity(0.14), in: .rect(cornerRadius: Theme.Radius.medium))
                         .textSelection(.enabled)
+                        .accessibilityLabel(Text("You asked: \(message.text)"))
                 }
             }
             .padding(.leading, 48)
@@ -39,6 +41,8 @@ struct MessageView: View {
                     SourceBadge(source: source)
                 }
             }
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel("MindFlow's answer")
         }
     }
 }

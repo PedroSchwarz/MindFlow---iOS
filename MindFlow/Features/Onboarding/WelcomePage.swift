@@ -16,6 +16,7 @@ struct WelcomePage: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Welcome to\n\(Text("MindFlow").foregroundStyle(.tint))")
                             .font(.largeTitle.bold())
+                            .accessibilityAddTraits(.isHeader)
                         Text("Learn anything, at your own pace.")
                             .font(.title3)
                             .foregroundStyle(.secondary)

@@ -53,6 +53,7 @@ struct SpokenAnswer: View {
             }
             .buttonStyle(.glassProminent)
             .tint(isRecording ? .red : .accentColor)
+            .accessibilityValue(isRecording ? Text("Recording") : Text(verbatim: ""))
             .controlSize(.large)
             .disabled(model.step == .checking)
 
@@ -65,7 +66,7 @@ struct SpokenAnswer: View {
     /// The phrase that was asked for, with a way to hear it.
     private var answer: some View {
         HStack(spacing: 12) {
-            Text(phrase)
+            Text(phrase, spokenIn: language.tag)
                 .font(.title3.bold())
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)

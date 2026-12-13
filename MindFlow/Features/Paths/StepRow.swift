@@ -21,11 +21,13 @@ struct StepRow: View {
                         .frame(maxHeight: .infinity)
                 }
             }
+            .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 6) {
                 Text("Step \(number)")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
+                    .accessibilityValue(accessibilityStatus)
                 Text(step.title)
                     .font(.headline)
                     .fixedSize(horizontal: false, vertical: true)

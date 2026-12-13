@@ -24,6 +24,7 @@ struct GradeBar: View {
                     .buttonStyle(.glass)
                     .tint(grade.tint)
                     .controlSize(.large)
+                    .accessibilityLabel(grade.title)
                     .accessibilityHint(Text("Comes back in \(Self.interval(schedule.next(grade, now: now).dueAt.timeIntervalSince(now)))"))
                 }
             }

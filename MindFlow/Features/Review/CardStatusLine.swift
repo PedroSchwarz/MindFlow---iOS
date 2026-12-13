@@ -9,6 +9,7 @@ struct CardStatusLine<Title: View>: View {
     var body: some View {
         HStack(spacing: 4) {
             Image(systemName: symbol)
+                .accessibilityHidden(true)
             title
         }
         .foregroundStyle(color)

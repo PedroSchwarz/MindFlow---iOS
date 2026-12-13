@@ -146,6 +146,7 @@ struct HomeView: View {
         return VStack(alignment: .leading, spacing: 12) {
             Text("What do you want to learn?")
                 .font(.title2.bold())
+                .accessibilityAddTraits(.isHeader)
             Grid(horizontalSpacing: 12, verticalSpacing: 12) {
                 ForEach(rows, id: \.first?.index) { row in
                     GridRow {

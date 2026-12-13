@@ -105,6 +105,11 @@ struct LessonView: View {
         .sensoryFeedback(.success, trigger: conversation.orderedMessages.count) { old, new in
             new > old && conversation.orderedMessages.last?.role == .model
         }
+        .onChange(of: conversation.orderedMessages.count) { old, new in
+            // Said once when the answer is complete, not as each word arrives.
+            guard new > old, conversation.orderedMessages.last?.role == .model else { return }
+            AccessibilityNotification.Announcement(String(localized: "Answer ready")).post()
+        }
         .task {
             model.answerPendingQuestion(router: router, context: modelContext)
         }

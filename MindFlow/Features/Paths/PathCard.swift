@@ -37,6 +37,7 @@ struct PathCard: View {
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.tertiary)
                     .padding(.top, 4)
+                    .accessibilityHidden(true)
             }
 
             if !path.summary.isEmpty {

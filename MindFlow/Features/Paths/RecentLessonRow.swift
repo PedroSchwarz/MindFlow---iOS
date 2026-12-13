@@ -34,7 +34,7 @@ struct RecentLessonRow: View {
                     if let path = step?.path {
                         Text(path.title)
                             .lineLimit(1)
-                        Text("·")
+                        Text("·").accessibilityHidden(true)
                     }
                     Text(conversation.updatedAt, format: .relative(presentation: .named))
                         .layoutPriority(1)

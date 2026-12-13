@@ -19,10 +19,10 @@ struct ConversationRow: View {
                 HStack(spacing: 4) {
                     if let topic {
                         Text(topic.name)
-                        Text("·")
+                        Text("·").accessibilityHidden(true)
                     }
                     Text(conversation.mode.shortLabel)
-                    Text("·")
+                    Text("·").accessibilityHidden(true)
                     Text(conversation.updatedAt, format: .relative(presentation: .named))
                 }
                 .font(.footnote)

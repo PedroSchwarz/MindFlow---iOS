@@ -11,6 +11,7 @@ struct NewTopicCard: View {
                     .foregroundStyle(.tint)
                     .frame(width: 44, height: 44)
                     .background(.tint.opacity(0.14), in: .circle)
+                    .accessibilityHidden(true)
                 Text("New topic")
                     .font(.headline)
                     .foregroundStyle(.tint)

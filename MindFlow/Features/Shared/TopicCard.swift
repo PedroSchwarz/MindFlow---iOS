@@ -16,11 +16,13 @@ struct TopicCard: View {
                         .foregroundStyle(isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(topic.color))
                         .frame(width: 44, height: 44)
                         .background(isSelected ? topic.color : topic.color.opacity(0.14), in: .circle)
+                        .accessibilityHidden(true)
                     Spacer(minLength: 0)
                     Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                         .font(.title3)
                         .foregroundStyle(isSelected ? AnyShapeStyle(topic.color) : AnyShapeStyle(.quaternary))
                         .contentTransition(.symbolEffect(.replace))
+                        .accessibilityHidden(true)
                 }
                 Text(topic.name)
                     .font(.headline)

@@ -13,5 +13,7 @@ struct ConversationLink: View {
             ConversationCard(conversation: conversation)
         }
         .matchedTransitionSource(id: conversation.id, in: zoom)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
     }
 }

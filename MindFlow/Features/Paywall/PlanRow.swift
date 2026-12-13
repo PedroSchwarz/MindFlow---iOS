@@ -61,5 +61,7 @@ struct PlanRow: View {
         .padding(.vertical, 6)
         .frame(maxWidth: .infinity, alignment: .leading)
         .animation(.snappy, value: option.isSelected)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(option.isSelected ? .isSelected : [])
     }
 }

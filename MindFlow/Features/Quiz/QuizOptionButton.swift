@@ -24,6 +24,7 @@ struct QuizOptionButton: View {
                     Image(systemName: symbol)
                         .font(.title3)
                         .symbolEffect(.bounce, value: state)
+                        .accessibilityHidden(true)
                 }
             }
             .padding(.horizontal, 14)

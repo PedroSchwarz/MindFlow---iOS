@@ -25,10 +25,12 @@ struct QuestionPage: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
+                .accessibilityElement(children: .combine)
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text(question.question)
                         .font(.title2.bold())
+                        .accessibilityAddTraits(.isHeader)
                     if spokenLanguage != nil {
                         Label("Say your answer aloud.", systemImage: "waveform")
                             .font(.subheadline)

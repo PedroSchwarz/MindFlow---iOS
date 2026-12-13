@@ -21,6 +21,7 @@ struct CloudConsentSheet: View {
                             .accessibilityHidden(true)
                         Text("Use cloud AI?")
                             .font(.title.bold())
+                            .accessibilityAddTraits(.isHeader)
                         Text("MindFlow answers on your device whenever it can. Full lessons, photos and questions your device can't handle are sent to Apple's Private Cloud Compute to be answered.")
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)

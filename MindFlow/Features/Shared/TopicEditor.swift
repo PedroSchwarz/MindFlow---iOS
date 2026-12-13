@@ -110,6 +110,7 @@ struct TopicEditor: View {
                                     .background(option == symbol ? color.color : color.color.opacity(0.12), in: .circle)
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel(Text(CustomTopic.symbolName(option)))
                             .accessibilityAddTraits(option == symbol ? .isSelected : [])
                         }
                     }
@@ -176,6 +177,51 @@ struct TopicEditor: View {
             if !starters.isEmpty {
                 profile.setStarters(starters, for: topic.id, name: topic.name)
             }
+        }
+    }
+}
+
+private extension CustomTopic {
+    /// For VoiceOver, like `TopicColor.name`.
+    static func symbolName(_ symbol: String) -> LocalizedStringResource {
+        switch symbol {
+        case "book": "Book"
+        case "books.vertical": "Books"
+        case "text.book.closed": "Closed book"
+        case "globe": "Globe"
+        case "globe.americas": "Americas"
+        case "atom": "Atom"
+        case "flask": "Flask"
+        case "function": "Function"
+        case "brain": "Brain"
+        case "chevron.left.forwardslash.chevron.right": "Code"
+        case "iphone": "Phone"
+        case "airplane": "Airplane"
+        case "leaf": "Leaf"
+        case "tree": "Tree"
+        case "pawprint": "Paw print"
+        case "mountain.2": "Mountains"
+        case "figure.run": "Running"
+        case "soccerball": "Soccer ball"
+        case "basketball": "Basketball"
+        case "figure.mind.and.body": "Meditation"
+        case "sparkles": "Sparkles"
+        case "paintpalette": "Palette"
+        case "paintbrush": "Paintbrush"
+        case "camera": "Camera"
+        case "theatermasks": "Theater masks"
+        case "pianokeys": "Piano keys"
+        case "puzzlepiece": "Puzzle piece"
+        case "heart": "Heart"
+        case "dollarsign.circle": "Money"
+        case "building.columns": "Bank"
+        case "chart.line.uptrend.xyaxis": "Chart"
+        case "scalemass": "Scale"
+        case "car": "Car"
+        case "map": "Map"
+        case "fork.knife": "Fork and knife"
+        case "cup.and.saucer": "Cup"
+        default: "Icon"
         }
     }
 }

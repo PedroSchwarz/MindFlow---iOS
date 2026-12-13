@@ -54,14 +54,29 @@ enum StoreDevice: String, CaseIterable {
         }
     }
 
-    /// The screen's corner radius.
+    /// The screen's corner radius, as in the simulator's screen masks.
     var cornerRadius: CGFloat {
         switch self {
         case .iPhone, .iPhoneMedium: 62
-        case .duoFolded, .duoUnfolded: 40
+        case .duoFolded: 59
+        case .duoUnfolded: 56
         case .iPad: 20
         }
     }
+
+    /// Each corner of the screen. Folded, the iPhone Duo's screen has
+    /// tight corners along the spine, on the left.
+    var cornerRadii: RectangleCornerRadii {
+        if self == .duoFolded {
+            return RectangleCornerRadii(topLeading: 8, bottomLeading: 8, bottomTrailing: 59, topTrailing: 59)
+        }
+        return RectangleCornerRadii(topLeading: cornerRadius, bottomLeading: cornerRadius, bottomTrailing: cornerRadius, topTrailing: cornerRadius)
+    }
+
+    /// Folded, the iPhone Duo's camera is a cutout in the top right corner,
+    /// with the time and icons in a column under it. The app fills the
+    /// screen and keeps its content clear of that column.
+    var hasSideStatus: Bool { self == .duoFolded }
 
     var bezel: CGFloat {
         switch self {
@@ -166,36 +181,53 @@ private struct DeviceFrame<Screen: View>: View {
     @ViewBuilder let screen: Screen
 
     var body: some View {
-        let outerRadius = device.cornerRadius + device.bezel
-        VStack(spacing: 0) {
-            StatusBar(device: device)
-            screen
-                .environment(\.horizontalSizeClass, device.sizeClass)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-            Capsule()
-                .fill(.black)
-                .frame(width: device == .iPad ? 300 : 140, height: 5)
-                .frame(height: 22)
-        }
-        .frame(width: device.size.width, height: device.size.height)
-        .background(background)
-        .padding(device.bezel)
-        .overlay {
-            Bezel(cornerRadius: device.cornerRadius, width: device.bezel)
-                .fill(.black, style: FillStyle(eoFill: true))
-        }
-        .overlay(alignment: .top) { camera }
-        .overlay {
-            RoundedRectangle(cornerRadius: outerRadius, style: .continuous)
-                .strokeBorder(.white.opacity(0.3), lineWidth: 2)
-        }
-        .clipShape(.rect(cornerRadius: outerRadius, style: .continuous))
-        .shadow(color: .black.opacity(0.35), radius: 30, y: 18)
+        let outer = device.cornerRadii.grown(by: device.bezel)
+        content
+            .frame(width: device.size.width, height: device.size.height)
+            .background(background)
+            .padding(device.bezel)
+            .overlay {
+                Bezel(radii: device.cornerRadii, width: device.bezel)
+                    .fill(.black, style: FillStyle(eoFill: true))
+            }
+            .overlay(alignment: .top) { camera }
+            .overlay {
+                UnevenRoundedRectangle(cornerRadii: outer, style: .continuous)
+                    .strokeBorder(.white.opacity(0.3), lineWidth: 2)
+            }
+            .clipShape(UnevenRoundedRectangle(cornerRadii: outer, style: .continuous))
+            .shadow(color: .black.opacity(0.35), radius: 30, y: 18)
     }
 
-    /// The Dynamic Island on iPhone; a lens in the frame elsewhere.
+    /// The screen between a status bar and the home indicator, or, on the
+    /// folded Duo, filling the screen beside the status column.
+    @ViewBuilder private var content: some View {
+        if device.hasSideStatus {
+            SafeAreaHost(insets: UIEdgeInsets(top: 20, left: 0, bottom: 16, right: 64)) {
+                screen
+                    .environment(\.horizontalSizeClass, device.sizeClass)
+            }
+            .overlay(alignment: .topTrailing) { SideStatus() }
+        } else {
+            VStack(spacing: 0) {
+                StatusBar(device: device)
+                screen
+                    .environment(\.horizontalSizeClass, device.sizeClass)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                Capsule()
+                    .fill(.black)
+                    .frame(width: device == .iPad ? 300 : 140, height: 5)
+                    .frame(height: 22)
+            }
+        }
+    }
+
+    /// The Dynamic Island on iPhone; a lens in the frame elsewhere. The
+    /// folded Duo's camera is in its status column.
     @ViewBuilder private var camera: some View {
-        if device.hasIsland {
+        if device.hasSideStatus {
+            EmptyView()
+        } else if device.hasIsland {
             Capsule()
                 .fill(.black)
                 .frame(width: 126, height: 37)
@@ -209,17 +241,79 @@ private struct DeviceFrame<Screen: View>: View {
     }
 }
 
-/// A rounded frame of `width` around a screen with `cornerRadius`
-/// corners; filled even-odd, the screen is a hole.
+/// A rounded frame of `width` around a screen with `radii` corners;
+/// filled even-odd, the screen is a hole.
 private nonisolated struct Bezel: Shape {
-    let cornerRadius: CGFloat
+    let radii: RectangleCornerRadii
     let width: CGFloat
 
     func path(in rect: CGRect) -> Path {
         var path = Path()
-        path.addRoundedRect(in: rect, cornerSize: CGSize(width: cornerRadius + width, height: cornerRadius + width), style: .continuous)
-        path.addRoundedRect(in: rect.insetBy(dx: width, dy: width), cornerSize: CGSize(width: cornerRadius, height: cornerRadius), style: .continuous)
+        path.addPath(UnevenRoundedRectangle(cornerRadii: radii.grown(by: width), style: .continuous).path(in: rect))
+        path.addPath(UnevenRoundedRectangle(cornerRadii: radii, style: .continuous).path(in: rect.insetBy(dx: width, dy: width)))
         return path
+    }
+}
+
+private extension RectangleCornerRadii {
+    /// The radii of a shape `amount` larger all round.
+    nonisolated func grown(by amount: CGFloat) -> RectangleCornerRadii {
+        RectangleCornerRadii(
+            topLeading: topLeading + amount,
+            bottomLeading: bottomLeading + amount,
+            bottomTrailing: bottomTrailing + amount,
+            topTrailing: topTrailing + amount
+        )
+    }
+}
+
+/// The folded iPhone Duo's camera cutout in the top right corner, with
+/// the time and icons stacked under it, as the device shows them.
+private struct SideStatus: View {
+    var body: some View {
+        VStack(spacing: 8) {
+            Circle()
+                .fill(.black)
+                .frame(width: 37, height: 37)
+            Text("9:41")
+                .font(.system(size: 15, weight: .semibold))
+                .padding(.top, 4)
+            Image(systemName: "wifi")
+                .font(.system(size: 15, weight: .semibold))
+            Image(systemName: "battery.100percent")
+                .font(.system(size: 19))
+        }
+        .foregroundStyle(.black)
+        .frame(width: 60)
+        // The cutout's center sits 49 points from the right and 48 down.
+        .padding(.top, 29.5)
+        .padding(.trailing, 19)
+        .allowsHitTesting(false)
+    }
+}
+
+/// Shows `content` in its own hosting controller with a UIKit safe area of
+/// `insets`, so navigation bars and toolbars keep clear of it too, as they
+/// do of the folded Duo's status column. The page's environment (its
+/// sample data) is passed along.
+private struct SafeAreaHost<Content: View>: UIViewControllerRepresentable {
+    let insets: UIEdgeInsets
+    @ViewBuilder let content: Content
+
+    func makeUIViewController(context: Context) -> UIHostingController<AnyView> {
+        let controller = UIHostingController(rootView: hosted(context))
+        controller.additionalSafeAreaInsets = insets
+        controller.view.backgroundColor = .clear
+        return controller
+    }
+
+    func updateUIViewController(_ controller: UIHostingController<AnyView>, context: Context) {
+        controller.rootView = hosted(context)
+        controller.additionalSafeAreaInsets = insets
+    }
+
+    private func hosted(_ context: Context) -> AnyView {
+        AnyView(content.environment(\.self, context.environment))
     }
 }
 

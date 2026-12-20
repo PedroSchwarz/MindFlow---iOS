@@ -4,6 +4,8 @@ import SwiftUI
 struct Forecast: View {
     let cards: [ReviewCard]
     let now: Date
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         let forecast = ReviewForecast(dueDates: cards.map(\.dueAt), now: now)
@@ -19,11 +21,14 @@ struct Forecast: View {
                     VStack(spacing: 6) {
                         Text(day.count, format: .number)
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(day.count > 0 ? .primary : .tertiary)
+                            .foregroundStyle(day.count > 0 ? .primary : contrast == .increased ? .secondary : .tertiary)
                         RoundedRectangle(cornerRadius: 6)
                             .fill(day.count > 0 ? AnyShapeStyle(.tint) : AnyShapeStyle(.quaternary))
                             .frame(height: day.count > 0 ? max(10, 72 * Double(day.count) / Double(peak)) : 6)
-                        (index == 0 ? Text("Today") : Text(day.date, format: .dateTime.weekday(.abbreviated)))
+                        // A letter per day at the largest sizes, where words don't fit.
+                        (index == 0 && !dynamicTypeSize.isAccessibilitySize
+                            ? Text("Today")
+                            : Text(day.date, format: .dateTime.weekday(dynamicTypeSize.isAccessibilitySize ? .narrow : .abbreviated)))
                             .font(.caption)
                             .foregroundStyle(index == 0 ? .primary : .secondary)
                             .lineLimit(1)
@@ -35,7 +40,7 @@ struct Forecast: View {
                     .accessibilityValue(Text("^[\(day.count) card](inflect: true)"))
                 }
             }
-            .frame(height: 112, alignment: .bottom)
+            .frame(height: 112 * dynamicTypeSize.iconScale, alignment: .bottom)
         }
     }
 }

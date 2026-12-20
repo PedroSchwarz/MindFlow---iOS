@@ -19,6 +19,7 @@ struct ComposeBar: View {
     let onSend: () -> Void
 
     @Environment(SubscriptionStore.self) private var subscriptions
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @FocusState private var isFocused: Bool
     @Namespace private var glass
     @State private var showsPaywall = false
@@ -43,7 +44,7 @@ struct ComposeBar: View {
                 AttachmentChip(attachment: attachment?.wrappedValue, isPreparing: isPreparing) {
                     withAnimation(Theme.Motion.standard) { attachment?.wrappedValue = nil }
                 }
-                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
             }
 
             GlassEffectContainer(spacing: 10) {
@@ -62,7 +63,10 @@ struct ComposeBar: View {
                         .onSubmit(send)
                         .padding(.horizontal, 18)
                         .padding(.vertical, 13)
-                        .glassEffect(.regular.interactive(), in: .rect(cornerRadius: Theme.Radius.large))
+                        // Not interactive glass: the menus' bottom rows open over
+                        // the bar, and interactive glass underneath swallows
+                        // their taps. The same goes for the attach button.
+                        .glassEffect(.regular, in: .rect(cornerRadius: Theme.Radius.large))
                         .glassEffectID("field", in: glass)
 
                     if canSend || isBusy {
@@ -134,7 +138,7 @@ struct ComposeBar: View {
             } label: {
                 attachLabel
             }
-            .glassEffect(.regular.interactive(), in: .circle)
+            .glassEffect(.regular, in: .circle)
             .glassEffectID("attach", in: glass)
             .accessibilityLabel("Attach a photo or PDF")
         } else {
@@ -144,7 +148,7 @@ struct ComposeBar: View {
                 attachLabel
             }
             .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: .circle)
+            .glassEffect(.regular, in: .circle)
             .glassEffectID("attach", in: glass)
             .accessibilityLabel("Attach a photo or PDF")
             .accessibilityHint("Photos and PDFs are part of MindFlow Premium")
@@ -178,7 +182,8 @@ struct ComposeBar: View {
         }
         .glassEffect(.regular.interactive(), in: .circle)
         .glassEffectID("mode", in: glass)
-        .accessibilityLabel(Text(mode.wrappedValue.label))
+        .accessibilityLabel("Answer style")
+        .accessibilityValue(Text(mode.wrappedValue.label))
     }
 
     private func attachPhoto(_ data: Data) {

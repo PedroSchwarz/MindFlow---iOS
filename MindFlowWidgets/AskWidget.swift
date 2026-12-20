@@ -59,6 +59,7 @@ struct AskTile: View {
                 .font(.title2)
                 .foregroundStyle(.tint)
                 .widgetAccentable()
+                .accessibilityHidden(true)
             Spacer(minLength: 0)
             Text("What do you want to learn?")
                 .font(.headline)
@@ -72,6 +73,7 @@ struct AskTile: View {
                 .background(.tint, in: .capsule)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 }
 

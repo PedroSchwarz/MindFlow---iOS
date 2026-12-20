@@ -13,6 +13,7 @@ struct SpokenAnswer: View {
     let onCantSpeak: () -> Void
 
     @Environment(AIRouter.self) private var router
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var model = PhrasePracticeModel()
 
     private var isRecording: Bool { model.step == .recording }
@@ -53,6 +54,7 @@ struct SpokenAnswer: View {
             }
             .buttonStyle(.glassProminent)
             .tint(isRecording ? .red : .accentColor)
+            .accessibilityValue(isRecording ? Text("Recording") : Text(verbatim: ""))
             .controlSize(.large)
             .disabled(model.step == .checking)
 
@@ -65,7 +67,7 @@ struct SpokenAnswer: View {
     /// The phrase that was asked for, with a way to hear it.
     private var answer: some View {
         HStack(spacing: 12) {
-            Text(phrase)
+            Text(phrase, spokenIn: language.tag)
                 .font(.title3.bold())
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)
@@ -102,7 +104,7 @@ struct SpokenAnswer: View {
         case .done:
             if let feedback = model.feedback {
                 FeedbackCard(feedback: feedback)
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
             }
         case .failed(let error):
             Label(error.localizedDescription, systemImage: "exclamationmark.triangle")

@@ -28,6 +28,7 @@ struct LanguagePremiumSheet: View {
                             .accessibilityHidden(true)
                         Text("Language paths are part of Premium")
                             .font(.title.bold())
+                            .accessibilityAddTraits(.isHeader)
                         Text("Learning \(languageName) takes accurate phrases, grammar and pronunciation. The AI on this device can get them wrong, so language paths use our advanced AI, included with MindFlow Premium.")
                             .font(.body)
                             .foregroundStyle(.secondary)

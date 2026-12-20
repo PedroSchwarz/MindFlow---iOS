@@ -5,14 +5,23 @@ import SwiftUI
 struct StepTrack: View {
     let path: LearningPath
     var height: CGFloat = 6
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
 
     private var tint: Color { path.topic?.color ?? .accentColor }
 
     var body: some View {
         HStack(spacing: 4) {
             ForEach(path.orderedSteps) { step in
+                let status = path.status(of: step)
+                // Locked steps are hollow when color alone shouldn't tell them apart.
+                let isHollow = differentiateWithoutColor && status == .locked
                 Capsule()
-                    .fill(style(path.status(of: step)))
+                    .fill(isHollow ? AnyShapeStyle(.clear) : style(status))
+                    .overlay {
+                        if isHollow {
+                            Capsule().strokeBorder(.secondary, lineWidth: 1)
+                        }
+                    }
                     .frame(height: height)
             }
         }

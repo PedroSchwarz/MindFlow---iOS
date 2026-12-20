@@ -9,6 +9,7 @@ struct QuizView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(AIRouter.self) private var router
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var model = QuizViewModel()
     @State private var showsPaywall = false
     @State private var pathOutcome: PathStepOutcome?
@@ -44,6 +45,14 @@ struct QuizView: View {
         .sensoryFeedback(trigger: model.selectedIndex) { _, selected in
             guard let selected, let current = model.current else { return nil }
             return selected == current.correctIndex ? .success : .error
+        }
+        .onChange(of: model.selectedIndex) { _, selected in
+            // A spoken answer is announced by its feedback card instead.
+            guard let selected, let current = model.current, !current.isSpoken else { return }
+            let result = selected == current.correctIndex
+                ? String(localized: "Correct!")
+                : String(localized: "Incorrect. The correct answer is \(current.correctAnswer)")
+            AccessibilityNotification.Announcement(result).post()
         }
     }
 
@@ -96,11 +105,11 @@ struct QuizView: View {
                 onNext: { withAnimation(Theme.Motion.standard) { model.next() } }
             )
             .id(index)
-            .transition(.asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)).combined(with: .opacity))
+            .transition(reduceMotion ? .opacity : .asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)).combined(with: .opacity))
 
         case .finished:
             ResultPage(questions: model.questions, answers: model.answers, score: model.score, pathOutcome: pathOutcome) { dismiss() }
-                .transition(.opacity.combined(with: .scale(scale: 0.95)))
+                .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.95)))
         }
     }
 }

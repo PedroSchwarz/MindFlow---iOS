@@ -4,6 +4,7 @@ import SwiftUI
 struct NewPathSpeakingPicker: View {
     @Bindable var model: NewPathModel
     @Environment(SubscriptionStore.self) private var subscriptions
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         CardSection(
@@ -25,8 +26,9 @@ struct NewPathSpeakingPicker: View {
                     Image(systemName: "waveform")
                         .font(.body.weight(.semibold))
                         .foregroundStyle(.tint)
-                        .frame(width: 36, height: 36)
+                        .frame(width: 36 * dynamicTypeSize.iconScale, height: 36 * dynamicTypeSize.iconScale)
                         .background(.tint.opacity(0.12), in: .rect(cornerRadius: 10))
+                        .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 1) {
                         Group {
                             if let practiceLanguage = model.practiceLanguage {
@@ -53,6 +55,7 @@ struct NewPathSpeakingPicker: View {
                     Image(systemName: "chevron.up.chevron.down")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.tertiary)
+                        .accessibilityHidden(true)
                 }
                 .padding(14)
                 .background(.surface, in: .rect(cornerRadius: Theme.Radius.medium))

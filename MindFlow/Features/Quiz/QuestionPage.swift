@@ -13,6 +13,8 @@ struct QuestionPage: View {
     var onCantSpeak: () -> Void = {}
     let onNext: () -> Void
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     private var spokenLanguage: PracticeLanguage? { question.isSpoken ? language : nil }
 
     var body: some View {
@@ -25,10 +27,12 @@ struct QuestionPage: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
+                .accessibilityElement(children: .combine)
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text(question.question)
                         .font(.title2.bold())
+                        .accessibilityAddTraits(.isHeader)
                     if spokenLanguage != nil {
                         Label("Say your answer aloud.", systemImage: "waveform")
                             .font(.subheadline)
@@ -66,7 +70,7 @@ struct QuestionPage: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .card(padding: 16, cornerRadius: Theme.Radius.medium)
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
                 }
             }
             .padding(Theme.Spacing.page)
@@ -86,7 +90,7 @@ struct QuestionPage: View {
                 .padding(.horizontal, Theme.Spacing.page)
                 .padding(.bottom, 8)
                 .readableBar()
-                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
             }
         }
     }

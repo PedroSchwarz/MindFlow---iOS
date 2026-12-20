@@ -2,13 +2,14 @@ import SwiftUI
 
 struct StreakGoalCard: View {
     let snapshot: StudySnapshot
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @AppStorage(DailyGoal.storageKey) private var goal = DailyGoal.initial
 
     private var share: Double { min(Double(snapshot.todayActions) / Double(goal.actions), 1) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            HStack(spacing: 16) {
+            AdaptiveStack(spacing: 16) {
                 Image(systemName: snapshot.streakDays > 0 ? "flame.fill" : "flame")
                     .font(.largeTitle)
                     .imageScale(.large)
@@ -35,13 +36,14 @@ struct StreakGoalCard: View {
                     Text("\(min(snapshot.todayActions, goal.actions))/\(goal.actions)")
                         .font(.caption.weight(.semibold).monospacedDigit())
                 }
-                .frame(width: 58, height: 58)
+                .frame(width: 58 * dynamicTypeSize.iconScale, height: 58 * dynamicTypeSize.iconScale)
+                .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Today: \(snapshot.todayActions) of \(goal.actions)")
             }
 
             WeekDots(actions: snapshot.weekActions, goal: goal.actions)
 
-            HStack {
+            AdaptiveStack {
                 Text("Questions, quizzes and card reviews count toward your goal.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)

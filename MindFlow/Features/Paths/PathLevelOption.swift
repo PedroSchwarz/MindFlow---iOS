@@ -5,6 +5,7 @@ struct PathLevelOption: View {
     let mode: LessonMode
     let isSelected: Bool
     let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var detail: LocalizedStringKey {
         switch mode {
@@ -20,8 +21,9 @@ struct PathLevelOption: View {
                 Image(systemName: mode.symbol)
                     .font(.title3)
                     .foregroundStyle(isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(.tint))
-                    .frame(width: 38, height: 38)
+                    .frame(width: 38 * dynamicTypeSize.iconScale, height: 38 * dynamicTypeSize.iconScale)
                     .background(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.tint.opacity(0.12)), in: .circle)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(mode.shortLabel)
                         .font(.subheadline.weight(.semibold))

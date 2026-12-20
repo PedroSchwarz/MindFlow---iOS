@@ -8,7 +8,7 @@ struct CloudConsentSheet: View {
     @Environment(AIRouter.self) private var router
     @Environment(\.dismiss) private var dismiss
 
-    private static let googlePrivacy = URL(string: "https://policies.google.com/privacy")!
+    private static let applePrivacy = URL(string: "https://www.apple.com/legal/privacy/data/en/intelligence-engine/")!
 
     var body: some View {
         NavigationStack {
@@ -21,6 +21,7 @@ struct CloudConsentSheet: View {
                             .accessibilityHidden(true)
                         Text("Use cloud AI?")
                             .font(.title.bold())
+                            .accessibilityAddTraits(.isHeader)
                         Text("MindFlow answers on your device whenever it can. Full lessons, photos and questions your device can't handle are sent to Apple's Private Cloud Compute to be answered.")
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -66,7 +67,7 @@ struct CloudConsentSheet: View {
 
                     VStack(alignment: .leading, spacing: 12) {
                         Link("Read the Privacy Policy", destination: AppLinks.privacy)
-                        Link("How Google Handles Data", destination: Self.googlePrivacy)
+                        Link("How Apple Handles Data", destination: Self.applePrivacy)
                     }
                     .font(.subheadline.weight(.medium))
                 }

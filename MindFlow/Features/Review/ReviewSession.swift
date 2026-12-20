@@ -9,6 +9,7 @@ struct ReviewSession: View {
     let now: Date
     let onReveal: () -> Void
     let onGrade: (ReviewGrade) -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var progress: Double {
         Double(reviewedCount) / Double(max(reviewedCount + dueCount, 1))
@@ -25,11 +26,12 @@ struct ReviewSession: View {
                         .foregroundStyle(.secondary)
                         .contentTransition(.numericText())
                 }
+                .accessibilityElement(children: .combine)
 
                 ZStack {
                     CardFace(card: card, isRevealed: isRevealed)
                         .id(card.id)
-                        .transition(.asymmetric(
+                        .transition(reduceMotion ? .opacity : .asymmetric(
                             insertion: .move(edge: .trailing).combined(with: .opacity),
                             removal: .move(edge: .leading).combined(with: .opacity)
                         ))
@@ -49,7 +51,7 @@ struct ReviewSession: View {
             Group {
                 if isRevealed {
                     GradeBar(schedule: card.schedule, now: now, onGrade: onGrade)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                        .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
                 } else {
                     Button(action: reveal) {
                         Text("Show answer")

@@ -7,6 +7,8 @@ struct QuizOptionButton: View {
     let letter: String
     let state: State
     let action: () -> Void
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         Button(action: action) {
@@ -14,7 +16,7 @@ struct QuizOptionButton: View {
                 Text(verbatim: letter)
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(state == .correct ? .green : state == .wrong ? .red : .accentColor)
-                    .frame(width: 30, height: 30)
+                    .frame(width: 30 * dynamicTypeSize.iconScale, height: 30 * dynamicTypeSize.iconScale)
                     .background(badge, in: .rect(cornerRadius: 9))
                     .accessibilityHidden(true)
                 Text(text)
@@ -24,6 +26,7 @@ struct QuizOptionButton: View {
                     Image(systemName: symbol)
                         .font(.title3)
                         .symbolEffect(.bounce, value: state)
+                        .accessibilityHidden(true)
                 }
             }
             .padding(.horizontal, 14)
@@ -34,7 +37,7 @@ struct QuizOptionButton: View {
                 RoundedRectangle(cornerRadius: Theme.Radius.medium)
                     .strokeBorder(border, lineWidth: 1.5)
             }
-            .opacity(state == .dimmed ? 0.55 : 1)
+            .opacity(state == .dimmed ? (contrast == .increased ? 0.8 : 0.55) : 1)
         }
         .buttonStyle(.plain)
         .disabled(state != .idle)

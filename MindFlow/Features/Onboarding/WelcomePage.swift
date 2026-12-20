@@ -3,6 +3,7 @@ import SwiftUI
 struct WelcomePage: View {
     let onContinue: () -> Void
     @State private var appeared = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ScrollView {
@@ -16,6 +17,7 @@ struct WelcomePage: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Welcome to\n\(Text("MindFlow").foregroundStyle(.tint))")
                             .font(.largeTitle.bold())
+                            .accessibilityAddTraits(.isHeader)
                         Text("Learn anything, at your own pace.")
                             .font(.title3)
                             .foregroundStyle(.secondary)
@@ -43,7 +45,7 @@ struct WelcomePage: View {
                     )
                 }
                 .opacity(appeared ? 1 : 0)
-                .offset(y: appeared ? 0 : 12)
+                .offset(y: appeared || reduceMotion ? 0 : 12)
             }
             .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, alignment: .leading)

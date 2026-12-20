@@ -3,6 +3,7 @@ import SwiftUI
 /// A card in the list: its topic, question and when it comes back.
 struct CardSummary: View {
     let card: ReviewCard
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
@@ -10,13 +11,14 @@ struct CardSummary: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(card.front)
                     .font(.body.weight(.medium))
-                    .lineLimit(2)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 4 : 2)
                 status
                     .font(.caption.weight(.medium))
             }
             Spacer(minLength: 0)
         }
         .card(padding: 14, cornerRadius: Theme.Radius.medium)
+        .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder

@@ -20,7 +20,7 @@ struct CaughtUpView: View {
                 }
                 .padding(.top, 8)
 
-                HStack(spacing: 12) {
+                AdaptiveStack(spacing: 12) {
                     ReviewStat(symbol: "rectangle.stack", color: .accentColor, value: cards.count, label: "Cards")
                     ReviewStat(symbol: "chart.line.uptrend.xyaxis", color: .teal, value: cards.count - masteredCount, label: "Learning")
                     ReviewStat(symbol: "checkmark.seal", color: .green, value: masteredCount, label: "Mastered")
@@ -45,11 +45,13 @@ struct CaughtUpView: View {
                         Text(next.dueAt, format: .relative(presentation: .named))
                             .font(.subheadline.weight(.semibold))
                     }
+                    .accessibilityElement(children: .combine)
                 }
             }
             VStack(alignment: .leading, spacing: 4) {
                 Text(reviewedCount > 0 ? "Session done" : "All caught up")
                     .font(.title.bold())
+                    .accessibilityAddTraits(.isHeader)
                 Text(reviewedCount > 0
                      ? "^[\(reviewedCount) card](inflect: true) reviewed. Each one comes back just before you'd forget it."
                      : "No cards are waiting. Take a quiz after a lesson to add more.")
@@ -58,7 +60,7 @@ struct CaughtUpView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             if reviewedCount > 0 {
-                HStack(spacing: 8) {
+                AdaptiveStack(spacing: 8) {
                     ForEach(ReviewGrade.allCases, id: \.self) { grade in
                         VStack(spacing: 2) {
                             Text(sessionGrades[grade, default: 0], format: .number)

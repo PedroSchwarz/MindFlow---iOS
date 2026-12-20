@@ -12,6 +12,7 @@ struct NewPathView: View {
     @Environment(SubscriptionStore.self) private var subscriptions
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var model = NewPathModel()
     @State private var showsPaywall = false
@@ -35,7 +36,7 @@ struct NewPathView: View {
                     NewPathSpeakingPicker(model: model)
                     if let error = model.error {
                         NewPathErrorCard(error: error, onGetPremium: showPaywall)
-                            .transition(.move(edge: .bottom).combined(with: .opacity))
+                            .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
                     }
                 }
                 .padding(.horizontal, Theme.Spacing.page)

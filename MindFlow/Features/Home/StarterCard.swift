@@ -8,6 +8,7 @@ struct StarterCard: View {
             Image(systemName: starter.topic.symbol)
                 .font(.title3)
                 .foregroundStyle(starter.topic.color)
+                .accessibilityHidden(true)
             Text(starter.question)
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.primary)

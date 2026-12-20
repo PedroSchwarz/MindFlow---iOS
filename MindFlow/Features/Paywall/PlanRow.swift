@@ -5,6 +5,7 @@ struct PlanRow: View {
     let option: SubscriptionStoreControlStyleConfiguration.PickerOption
     let months: Int?
     let savings: Int?
+    @Environment(\.colorSchemeContrast) private var contrast
 
     private var product: Product { option.subscription }
 
@@ -26,11 +27,11 @@ struct PlanRow: View {
         HStack(spacing: 14) {
             Image(systemName: option.isSelected ? "checkmark.circle.fill" : "circle")
                 .font(.title2)
-                .foregroundStyle(option.isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
+                .foregroundStyle(option.isSelected ? AnyShapeStyle(.tint) : contrast == .increased ? AnyShapeStyle(.secondary) : AnyShapeStyle(.tertiary))
                 .contentTransition(.symbolEffect(.replace))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 8) {
+                AdaptiveStack(spacing: 8) {
                     Text(product.displayName)
                         .font(.headline)
                     if let savings {
@@ -61,5 +62,7 @@ struct PlanRow: View {
         .padding(.vertical, 6)
         .frame(maxWidth: .infinity, alignment: .leading)
         .animation(.snappy, value: option.isSelected)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(option.isSelected ? .isSelected : [])
     }
 }

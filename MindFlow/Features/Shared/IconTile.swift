@@ -5,8 +5,10 @@ struct IconTile: View {
     let symbol: String
     var color: Color = .accentColor
     var size: CGFloat = 44
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
+        let size = self.size * dynamicTypeSize.iconScale
         Image(systemName: symbol)
             .font(size >= 40 ? .title3 : .body)
             .foregroundStyle(color)

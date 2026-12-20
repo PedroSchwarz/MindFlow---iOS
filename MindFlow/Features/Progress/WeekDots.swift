@@ -4,6 +4,13 @@ import SwiftUI
 struct WeekDots: View {
     let actions: [Int]
     let goal: Int
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    /// Around a day with no activity; stronger with Increase Contrast.
+    private var idleRing: AnyShapeStyle {
+        contrast == .increased ? AnyShapeStyle(.secondary) : AnyShapeStyle(.separator)
+    }
 
     var body: some View {
         let calendar = Calendar.current
@@ -21,11 +28,16 @@ struct WeekDots: View {
                         Circle()
                             .fill(met ? AnyShapeStyle(.orange) : AnyShapeStyle(.clear))
                         Circle()
-                            .strokeBorder(count > 0 || isToday ? AnyShapeStyle(.orange) : AnyShapeStyle(.separator), lineWidth: 2)
+                            .strokeBorder(count > 0 || isToday ? AnyShapeStyle(.orange) : idleRing, lineWidth: 2)
                         if met {
                             Image(systemName: "checkmark")
                                 .font(.caption.weight(.bold))
                                 .foregroundStyle(.white)
+                        } else if count > 0, differentiateWithoutColor {
+                            // Activity short of the goal, told apart by more than the ring's color.
+                            Circle()
+                                .fill(.orange)
+                                .frame(width: 8, height: 8)
                         }
                     }
                     .frame(width: 30, height: 30)

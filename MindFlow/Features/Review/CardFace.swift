@@ -3,10 +3,11 @@ import SwiftUI
 struct CardFace: View {
     let card: ReviewCard
     let isRevealed: Bool
+    @AccessibilityFocusState private var isAnswerFocused: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            HStack(spacing: 10) {
+            AdaptiveStack(spacing: 10) {
                 if let topic = card.topic {
                     IconTile(symbol: topic.symbol, color: topic.color, size: 32)
                     Text(topic.name)
@@ -26,6 +27,8 @@ struct CardFace: View {
                     Label("Answer", systemImage: "lightbulb.fill")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.secondary)
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityFocused($isAnswerFocused)
                     MarkdownView(text: card.back)
                 }
                 .padding(16)
@@ -38,6 +41,7 @@ struct CardFace: View {
                         .font(.title2)
                         .foregroundStyle(.tint)
                         .symbolEffect(.pulse, options: .repeating)
+                        .accessibilityHidden(true)
                     Text("Recall the answer, then tap to check.")
                         .font(.callout)
                         .foregroundStyle(.secondary)
@@ -51,10 +55,20 @@ struct CardFace: View {
                         .foregroundStyle(.quaternary)
                 }
                 .transition(.opacity)
+                // Activating it taps the card, which shows the answer.
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isButton)
+                .accessibilityHint("Double-tap to show the answer")
             }
         }
         .card(padding: 22, cornerRadius: Theme.Radius.extraLarge)
         .accessibilityElement(children: .contain)
-        .accessibilityHint(isRevealed ? "" : "Double-tap to show the answer")
+        .task(id: isRevealed) {
+            // VoiceOver lands on the answer once it's on screen.
+            guard isRevealed else { return }
+            try? await Task.sleep(for: .seconds(0.4))
+            guard !Task.isCancelled else { return }
+            isAnswerFocused = true
+        }
     }
 }

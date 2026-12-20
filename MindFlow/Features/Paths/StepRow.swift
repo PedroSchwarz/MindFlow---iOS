@@ -9,6 +9,8 @@ struct StepRow: View {
     let isCurrent: Bool
     let isLast: Bool
     let onOpen: () -> Void
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         HStack(alignment: .top, spacing: 16) {
@@ -21,11 +23,13 @@ struct StepRow: View {
                         .frame(maxHeight: .infinity)
                 }
             }
+            .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 6) {
                 Text("Step \(number)")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
+                    .accessibilityValue(accessibilityStatus)
                 Text(step.title)
                     .font(.headline)
                     .fixedSize(horizontal: false, vertical: true)
@@ -62,7 +66,7 @@ struct StepRow: View {
             }
             .padding(.bottom, isLast ? 0 : 12)
         }
-        .opacity(status == .locked ? 0.55 : 1)
+        .opacity(status == .locked ? (contrast == .increased ? 0.8 : 0.55) : 1)
         .accessibilityElement(children: .contain)
         .accessibilityValue(accessibilityStatus)
     }
@@ -86,7 +90,7 @@ struct StepRow: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .frame(width: 32, height: 32)
+        .frame(width: 32 * dynamicTypeSize.iconScale, height: 32 * dynamicTypeSize.iconScale)
     }
 
     private var markerFill: AnyShapeStyle {

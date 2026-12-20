@@ -80,6 +80,7 @@ struct ReviewWidgetView: View {
                 .font(.title2)
                 .foregroundStyle(.tint)
                 .widgetAccentable()
+                .accessibilityHidden(true)
             Spacer(minLength: 0)
             Text(entry.dueCount, format: .number)
                 .font(.system(size: 44, weight: .bold, design: .rounded))
@@ -90,6 +91,7 @@ struct ReviewWidgetView: View {
             nextDue
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 
     /// When nothing is due, when the next card is.

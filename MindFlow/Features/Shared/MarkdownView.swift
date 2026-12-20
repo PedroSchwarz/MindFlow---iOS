@@ -26,6 +26,7 @@ struct MarkdownView: View {
             inline(content)
                 .font(level == 1 ? .title2.bold() : level == 2 ? .title3.bold() : .headline)
                 .padding(.top, 4)
+                .accessibilityAddTraits(.isHeader)
         case .paragraph(let content):
             inline(content)
                 .lineSpacing(3)
@@ -33,7 +34,7 @@ struct MarkdownView: View {
             VStack(alignment: .leading, spacing: 8) {
                 ForEach(Array(items.enumerated()), id: \.offset) { _, item in
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        Text("•").foregroundStyle(.tint)
+                        Text("•").foregroundStyle(.tint).accessibilityHidden(true)
                         inline(item).lineSpacing(3)
                     }
                 }

@@ -12,7 +12,7 @@ struct PathHeader: View {
             HStack(spacing: 12) {
                 IconTile(symbol: path.topic?.symbol ?? "map", color: tint, size: 52)
                 VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
+                    AdaptiveStack(spacing: 6) {
                         if let topic = path.topic {
                             PathTag(title: Text(topic.name), symbol: nil, color: tint)
                         }
@@ -27,6 +27,7 @@ struct PathHeader: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text(path.title)
                     .font(.title.bold())
+                    .accessibilityAddTraits(.isHeader)
                     .fixedSize(horizontal: false, vertical: true)
                 if !path.summary.isEmpty {
                     Text(path.summary)

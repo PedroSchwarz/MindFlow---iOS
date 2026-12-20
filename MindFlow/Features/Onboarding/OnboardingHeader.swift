@@ -13,6 +13,7 @@ struct OnboardingHeader: View {
                 .foregroundStyle(.tint)
             Text(title)
                 .font(.largeTitle.bold())
+                .accessibilityAddTraits(.isHeader)
                 .foregroundStyle(.primary)
             Text(message)
                 .font(.body)

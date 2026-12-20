@@ -46,7 +46,12 @@ struct AppleModelProvider: AIProvider {
         case unavailable
     }
 
+    /// The watch has no on-device model: there, every request goes to
+    /// Private Cloud Compute.
     static var onDeviceStatus: Status {
+        #if os(watchOS)
+        return .deviceNotEligible
+        #else
         let model = SystemLanguageModel.default
         switch model.availability {
         case .available:
@@ -56,13 +61,14 @@ struct AppleModelProvider: AIProvider {
         case .unavailable(.modelNotReady): return .modelNotReady
         case .unavailable: return .unavailable
         }
+        #endif
     }
 
     /// iOS 27 and an Apple Intelligence device. Network reachability isn't
     /// part of this: a request that can't get through fails with
     /// `AIError.network`.
     static var isPrivateCloudAvailable: Bool {
-        guard #available(iOS 27.0, *) else { return false }
+        guard #available(iOS 27.0, watchOS 27.0, *) else { return false }
         return PrivateCloudComputeLanguageModel().isAvailable
     }
 
@@ -173,10 +179,14 @@ struct AppleModelProvider: AIProvider {
     /// The router only picks Private Cloud Compute where it's available, so
     /// the on-device fallback is for the compiler.
     private func session(instructions: String) -> LanguageModelSession {
+        #if os(watchOS)
+        return LanguageModelSession(model: PrivateCloudComputeLanguageModel(), instructions: instructions)
+        #else
         if model == .privateCloud, #available(iOS 27.0, *) {
             return LanguageModelSession(model: PrivateCloudComputeLanguageModel(), instructions: instructions)
         }
         return LanguageModelSession(instructions: instructions)
+        #endif
     }
 
     private static func stream(
@@ -222,7 +232,9 @@ struct AppleModelProvider: AIProvider {
     /// `GenerationError`.
     private static func isContextFull(_ error: Error) -> Bool {
         if #available(iOS 27.0, *), case LanguageModelError.contextSizeExceeded = error { return true }
+        #if !os(watchOS)
         if case LanguageModelSession.GenerationError.exceededContextWindowSize = error { return true }
+        #endif
         return false
     }
 
@@ -242,12 +254,15 @@ struct AppleModelProvider: AIProvider {
             default: break
             }
         }
+        #if !os(watchOS)
         switch error {
         case LanguageModelSession.GenerationError.guardrailViolation,
              LanguageModelSession.GenerationError.refusal:
             return AIError.blocked
         default:
-            return error
+            break
         }
+        #endif
+        return error
     }
 }

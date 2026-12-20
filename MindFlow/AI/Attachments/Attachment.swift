@@ -1,7 +1,9 @@
 import Foundation
-import PDFKit
 import UIKit
+#if !os(watchOS)
+import PDFKit
 import Vision
+#endif
 
 /// A photo or PDF sent with a question, with the text read from it on the
 /// device. The on-device model only reads text; the cloud also sees photos.
@@ -32,6 +34,18 @@ nonisolated struct Attachment: Equatable, Sendable {
     /// A photo whose words can't carry the question.
     var needsVision: Bool { kind == .image && text.count < Self.minReadableText }
 
+    /// How the file is described to a model that can't see it.
+    func describedText(limit: Int) -> String {
+        let label = kind == .image ? "Text read from the attached photo" : "Text of the attached document \"\(name)\""
+        guard !text.isEmpty else { return "(The learner attached a \(kind == .image ? "photo" : "document") with no readable text.)" }
+        let body = text.count > limit ? String(text.prefix(limit)) + "…" : text
+        return "\(label):\n\(body)"
+    }
+}
+
+// Files are attached on iPhone and iPad; the watch only reads what synced.
+#if !os(watchOS)
+extension Attachment {
     /// Scales and compresses the photo, then reads its text. Off the main
     /// actor: a full-size photo takes a noticeable moment to redraw.
     @concurrent
@@ -71,14 +85,6 @@ nonisolated struct Attachment: Equatable, Sendable {
             .joined(separator: "\n")
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
-
-    /// How the file is described to a model that can't see it.
-    func describedText(limit: Int) -> String {
-        let label = kind == .image ? "Text read from the attached photo" : "Text of the attached document \"\(name)\""
-        guard !text.isEmpty else { return "(The learner attached a \(kind == .image ? "photo" : "document") with no readable text.)" }
-        let body = text.count > limit ? String(text.prefix(limit)) + "…" : text
-        return "\(label):\n\(body)"
-    }
 }
 
 extension UIImage {
@@ -94,3 +100,4 @@ extension UIImage {
         }
     }
 }
+#endif

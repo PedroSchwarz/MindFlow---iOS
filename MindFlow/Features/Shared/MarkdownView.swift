@@ -15,7 +15,9 @@ struct MarkdownView: View {
                 view(for: block)
             }
         }
+        #if !os(watchOS)
         .textSelection(.enabled)
+        #endif
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
@@ -24,7 +26,7 @@ struct MarkdownView: View {
         switch block {
         case .heading(let level, let content):
             inline(content)
-                .font(level == 1 ? .title2.bold() : level == 2 ? .title3.bold() : .headline)
+                .font(Self.headingFont(level))
                 .padding(.top, 4)
                 .accessibilityAddTraits(.isHeader)
         case .paragraph(let content):
@@ -68,6 +70,15 @@ struct MarkdownView: View {
         case .table(let header, let rows):
             table(header: header, rows: rows)
         }
+    }
+
+    /// Smaller on the watch, where a title-sized heading fills the screen.
+    private static func headingFont(_ level: Int) -> Font {
+        #if os(watchOS)
+        level == 1 ? .title3.bold() : .headline
+        #else
+        level == 1 ? .title2.bold() : level == 2 ? .title3.bold() : .headline
+        #endif
     }
 
     /// Columns share the width and wrap, so a table never runs off screen.

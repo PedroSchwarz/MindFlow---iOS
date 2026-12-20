@@ -13,6 +13,9 @@ final class SubscriptionStore {
     ]
 
     private(set) var hasPremium = false
+    /// False until the entitlements have been read once, so a screen that
+    /// is Premium-only can wait instead of flashing its locked state.
+    private(set) var hasLoaded = false
 
     @ObservationIgnored private var updates: Task<Void, Never>?
 
@@ -47,6 +50,7 @@ final class SubscriptionStore {
             active = true
         }
         hasPremium = active
+        hasLoaded = true
     }
 
     /// How much a plan saves over paying for `months` of a shorter plan, in

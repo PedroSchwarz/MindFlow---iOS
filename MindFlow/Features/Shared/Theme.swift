@@ -33,6 +33,8 @@ enum Theme {
     }
 }
 
+// The watch has no grouped backgrounds: its screens sit on black.
+#if !os(watchOS)
 extension ShapeStyle where Self == Color {
     /// The background cards sit on.
     static var canvas: Color { Color(uiColor: .systemGroupedBackground) }
@@ -41,3 +43,4 @@ extension ShapeStyle where Self == Color {
     /// A box set into a card.
     static var inset: Color { Color(uiColor: .tertiarySystemGroupedBackground) }
 }
+#endif

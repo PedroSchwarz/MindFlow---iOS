@@ -8,12 +8,20 @@
 
 /* Begin PBXBuildFile section */
 		216A093C30A543A400A37933 /* MindFlow.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 216A093B30A543A400A37933 /* MindFlow.storekit */; };
+		219E029C30D850EC00166599 /* MindFlowWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 219E029B30D850EC00166599 /* MindFlowWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		21AF706530B34E2A00651360 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 21AF706430B34E2A00651360 /* WidgetKit.framework */; };
 		21AF706730B34E2A00651360 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 21AF706630B34E2A00651360 /* SwiftUI.framework */; };
 		21AF707230B34E2C00651360 /* MindFlowWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 21AF706230B34E2900651360 /* MindFlowWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		219E029D30D850EC00166599 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 219E029A30D850EC00166599;
+			remoteInfo = MindFlowWatch;
+		};
 		21AF707030B34E2C00651360 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = A10000000000000000000001 /* Project object */;
@@ -38,6 +46,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		219E02A930D850ED00166599 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				219E029C30D850EC00166599 /* MindFlowWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		21AF707330B34E2C00651360 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -53,6 +72,7 @@
 
 /* Begin PBXFileReference section */
 		216A093B30A543A400A37933 /* MindFlow.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = MindFlow.storekit; sourceTree = "<group>"; };
+		219E029B30D850EC00166599 /* MindFlowWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MindFlowWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		21AF706230B34E2900651360 /* MindFlowWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MindFlowWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		21AF706430B34E2A00651360 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = /System/Library/Frameworks/WidgetKit.framework; sourceTree = "<absolute>"; };
 		21AF706630B34E2A00651360 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = /System/Library/Frameworks/SwiftUI.framework; sourceTree = "<absolute>"; };
@@ -65,6 +85,72 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		219E02B030D850ED00166599 /* Exceptions for "MindFlow" folder in "MindFlowWatch" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				AI/Attachments/Attachment.swift,
+				AI/Attachments/AttachmentError.swift,
+				AI/Drafts/PathPlan.swift,
+				AI/Drafts/PathPlanDraft.swift,
+				AI/Drafts/PathPlanDraftStep.swift,
+				AI/Drafts/QuizDraft.swift,
+				AI/Drafts/QuizDraftQuestion.swift,
+				AI/Drafts/QuizQuestion.swift,
+				AI/Drafts/StartersDraft.swift,
+				AI/Providers/AIError.swift,
+				AI/Providers/AIProvider.swift,
+				AI/Providers/AIProviderKind.swift,
+				AI/Providers/AIProviderSource.swift,
+				AI/Providers/AITask.swift,
+				AI/Providers/AnswerText.swift,
+				AI/Providers/AppleModelProvider.swift,
+				AI/Providers/ChatTurn.swift,
+				AI/Providers/Prompts.swift,
+				AI/Providers/RepetitionGuard.swift,
+				AI/Providers/WrittenLanguage.swift,
+				AI/Speaking/PracticeLanguage.swift,
+				"AI/Speaking/PracticeLanguage+Goal.swift",
+				AI/Speaking/PronunciationTips.swift,
+				AI/Speaking/SpeakLinks.swift,
+				App/AppLinks.swift,
+				Features/Lesson/LessonViewModel.swift,
+				Features/Library/LessonAge.swift,
+				"Features/Review/ReviewGrade+Display.swift",
+				Features/Review/ReviewSessionModel.swift,
+				Features/Shared/MarkdownBlock.swift,
+				Features/Shared/MarkdownView.swift,
+				Features/Shared/Theme.swift,
+				MindFlow.icon,
+				Models/Lessons/Conversation.swift,
+				Models/Lessons/LessonMode.swift,
+				Models/Lessons/Message.swift,
+				Models/Lessons/MessageRole.swift,
+				Models/Paths/LearningPath.swift,
+				Models/Paths/PathStep.swift,
+				Models/Paths/PathStepOutcome.swift,
+				Models/Persistence/AppSchema.swift,
+				Models/Persistence/MindFlowMigrationPlan.swift,
+				"Models/Persistence/ModelContext+Save.swift",
+				Models/Persistence/SchemaV1.swift,
+				Models/Persistence/SchemaV2.swift,
+				Models/Profile/CloudKeyValueStore.swift,
+				Models/Profile/CustomTopic.swift,
+				Models/Profile/ProfileStore.swift,
+				Models/Profile/Starter.swift,
+				Models/Profile/Topic.swift,
+				Models/Profile/TopicCatalog.swift,
+				Models/Profile/TopicColor.swift,
+				Models/Progress/QuestionLog.swift,
+				Models/Progress/QuizResult.swift,
+				Models/Review/CardSchedule.swift,
+				Models/Review/ReviewCard.swift,
+				Models/Review/ReviewGrade.swift,
+				Models/Review/ReviewLog.swift,
+				PrivacyInfo.xcprivacy,
+				Store/SubscriptionStore.swift,
+			);
+			target = 219E029A30D850EC00166599 /* MindFlowWatch */;
+		};
 		21AF707630B34E2C00651360 /* Exceptions for "MindFlowWidgets" folder in "MindFlowWidgetsExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -75,6 +161,11 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		219E029F30D850EC00166599 /* MindFlowWatch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MindFlowWatch;
+			sourceTree = "<group>";
+		};
 		21AF706830B34E2A00651360 /* MindFlowWidgets */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -90,6 +181,9 @@
 		};
 		A10000000000000000000005 /* MindFlow */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				219E02B030D850ED00166599 /* Exceptions for "MindFlow" folder in "MindFlowWatch" target */,
+			);
 			path = MindFlow;
 			sourceTree = "<group>";
 		};
@@ -101,6 +195,13 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		219E029830D850EC00166599 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		21AF705F30B34E2900651360 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -151,6 +252,7 @@
 				B10000000000000000000002 /* MindFlowTests */,
 				21AF706830B34E2A00651360 /* MindFlowWidgets */,
 				21B5C25C30B889BA005D9E78 /* MindFlowEvaluations */,
+				219E029F30D850EC00166599 /* MindFlowWatch */,
 				21AF706330B34E2A00651360 /* Frameworks */,
 				A10000000000000000000003 /* Products */,
 			);
@@ -163,6 +265,7 @@
 				B10000000000000000000001 /* MindFlowTests.xctest */,
 				21AF706230B34E2900651360 /* MindFlowWidgetsExtension.appex */,
 				21B5C25B30B889BA005D9E78 /* MindFlowEvaluations.xctest */,
+				219E029B30D850EC00166599 /* MindFlowWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -181,6 +284,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		219E029A30D850EC00166599 /* MindFlowWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 219E02A630D850ED00166599 /* Build configuration list for PBXNativeTarget "MindFlowWatch" */;
+			buildPhases = (
+				219E029730D850EC00166599 /* Sources */,
+				219E029830D850EC00166599 /* Frameworks */,
+				219E029930D850EC00166599 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				219E029F30D850EC00166599 /* MindFlowWatch */,
+			);
+			name = MindFlowWatch;
+			packageProductDependencies = (
+			);
+			productName = MindFlowWatch;
+			productReference = 219E029B30D850EC00166599 /* MindFlowWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 		21AF706130B34E2900651360 /* MindFlowWidgetsExtension */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 21AF707730B34E2C00651360 /* Build configuration list for PBXNativeTarget "MindFlowWidgetsExtension" */;
@@ -234,11 +359,13 @@
 				A10000000000000000000008 /* Frameworks */,
 				A10000000000000000000009 /* Resources */,
 				21AF707330B34E2C00651360 /* Embed Foundation Extensions */,
+				219E02A930D850ED00166599 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				21AF707130B34E2C00651360 /* PBXTargetDependency */,
+				219E029E30D850EC00166599 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				A10000000000000000000005 /* MindFlow */,
@@ -283,6 +410,9 @@
 				LastSwiftUpdateCheck = 2720;
 				LastUpgradeCheck = 2650;
 				TargetAttributes = {
+					219E029A30D850EC00166599 = {
+						CreatedOnToolsVersion = 27.2;
+					};
 					21AF706130B34E2900651360 = {
 						CreatedOnToolsVersion = 27.2;
 					};
@@ -321,11 +451,19 @@
 				B10000000000000000000006 /* MindFlowTests */,
 				21AF706130B34E2900651360 /* MindFlowWidgetsExtension */,
 				21B5C25A30B889BA005D9E78 /* MindFlowEvaluations */,
+				219E029A30D850EC00166599 /* MindFlowWatch */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		219E029930D850EC00166599 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		21AF706030B34E2900651360 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -358,6 +496,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		219E029730D850EC00166599 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		21AF705E30B34E2900651360 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -389,6 +534,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		219E029E30D850EC00166599 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 219E029A30D850EC00166599 /* MindFlowWatch */;
+			targetProxy = 219E029D30D850EC00166599 /* PBXContainerItemProxy */;
+		};
 		21AF707130B34E2C00651360 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 21AF706130B34E2900651360 /* MindFlowWidgetsExtension */;
@@ -407,6 +557,142 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		219E02A730D850ED00166599 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = MindFlow;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/MindFlowWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = H6DH8Y24TS;
+				ENABLE_PREVIEWS = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MindFlow;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKBackgroundModes = "remote-notification";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.pedroschwarz.mindflow;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pedroschwarz.mindflow.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Debug;
+		};
+		219E02A830D850ED00166599 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = MindFlow;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/MindFlowWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = H6DH8Y24TS;
+				ENABLE_PREVIEWS = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MindFlow;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKBackgroundModes = "remote-notification";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.pedroschwarz.mindflow;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pedroschwarz.mindflow.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Release;
+		};
 		21AF707430B34E2C00651360 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -451,7 +737,7 @@
 				INFOPLIST_FILE = MindFlowWidgets/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = MindFlow;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -525,7 +811,7 @@
 				INFOPLIST_FILE = MindFlowWidgets/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = MindFlow;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -621,6 +907,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -660,6 +947,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -747,7 +1035,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = H6DH8Y24TS;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.pedroschwarz.mindflowTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -769,7 +1057,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = H6DH8Y24TS;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.pedroschwarz.mindflowTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -786,6 +1074,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		219E02A630D850ED00166599 /* Build configuration list for PBXNativeTarget "MindFlowWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				219E02A730D850ED00166599 /* Debug */,
+				219E02A830D850ED00166599 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		21AF707730B34E2C00651360 /* Build configuration list for PBXNativeTarget "MindFlowWidgetsExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

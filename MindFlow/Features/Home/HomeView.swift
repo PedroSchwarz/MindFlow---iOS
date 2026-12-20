@@ -73,6 +73,7 @@ struct HomeView: View {
             .scrollContentBackground(.hidden)
             .cardBackground()
             .navigationTitle(profile.displayName.isEmpty ? "MindFlow" : "Hi, \(profile.displayName)")
+            .tabBarShownAtRoot(path.isEmpty)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     StreakChip { sheet = .progress }

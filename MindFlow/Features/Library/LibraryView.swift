@@ -41,6 +41,7 @@ struct LibraryView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .cardBackground()
             .navigationTitle("Library")
+            .tabBarShownAtRoot(route.isEmpty)
             // The last lesson on a topic was deleted: show them all again.
             .onChange(of: topics) {
                 if let selectedTopicID, !topics.contains(where: { $0.id == selectedTopicID }) {

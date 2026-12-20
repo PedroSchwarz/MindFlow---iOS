@@ -5,6 +5,7 @@ struct SearchView: View {
     @Query(sort: \Conversation.updatedAt, order: .reverse) private var conversations: [Conversation]
     @State private var query = ""
     @Namespace private var zoom
+    @State private var route: [Conversation] = []
 
     private var results: [Conversation] {
         let query = query.trimmingCharacters(in: .whitespaces)
@@ -16,7 +17,7 @@ struct SearchView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $route) {
             Group {
                 if results.isEmpty {
                     if query.isEmpty {
@@ -35,6 +36,7 @@ struct SearchView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .cardBackground()
             .navigationTitle("Search")
+            .tabBarShownAtRoot(route.isEmpty)
             .navigationDestination(for: Conversation.self) { conversation in
                 LessonView(conversation: conversation)
                     .navigationTransition(.zoom(sourceID: conversation.id, in: zoom))

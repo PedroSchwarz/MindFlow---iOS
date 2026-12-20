@@ -8,7 +8,7 @@ struct CloudConsentSheet: View {
     @Environment(AIRouter.self) private var router
     @Environment(\.dismiss) private var dismiss
 
-    private static let googlePrivacy = URL(string: "https://policies.google.com/privacy")!
+    private static let applePrivacy = URL(string: "https://www.apple.com/legal/privacy/data/en/intelligence-engine/")!
 
     var body: some View {
         NavigationStack {
@@ -67,7 +67,7 @@ struct CloudConsentSheet: View {
 
                     VStack(alignment: .leading, spacing: 12) {
                         Link("Read the Privacy Policy", destination: AppLinks.privacy)
-                        Link("How Google Handles Data", destination: Self.googlePrivacy)
+                        Link("How Apple Handles Data", destination: Self.applePrivacy)
                     }
                     .font(.subheadline.weight(.medium))
                 }

@@ -5745,18 +5745,18 @@
         }
       }
     },
-    "How Google Handles Data" : {
+    "How Apple Handles Data" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cómo trata Google los datos"
+            "value" : "Cómo trata Apple los datos"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Como o Google trata os dados"
+            "value" : "Como a Apple trata os dados"
           }
         }
       }
